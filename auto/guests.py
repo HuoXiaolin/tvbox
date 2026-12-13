@@ -25,6 +25,10 @@ def android(sites, work, jar):
         raise RuntimeError("Android 测试未完成")
     print("Android guest", len(sites), "项，取得媒体候选",
           sum(bool(r.get("examples")) for r in result.values()), flush=True)
+    issues = Counter(r["issue"] for r in result.values() if isinstance(r.get("issue"), str)
+                     and re.fullmatch(r"[A-Za-z0-9.$_]{1,150}", r["issue"]))
+    if issues:
+        print("Android guest diagnostics", issues.most_common(12), flush=True)
     if all(r.get("reason") == "loadError" for r in result.values()):
         raise RuntimeError("Android 插件未能加载")
     return result

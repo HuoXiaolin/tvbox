@@ -16,6 +16,7 @@ public final class Probe extends Activity {
     private final JSONObject answers = new JSONObject();
     private final ExecutorService workers = Executors.newFixedThreadPool(7);
     private final ScheduledExecutorService clock = Executors.newScheduledThreadPool(1);
+    private static final ThreadLocal<String> issue = new ThreadLocal<>();
     private ClassLoader loader;
 
     @Override public void onCreate(Bundle bundle) {
@@ -34,9 +35,25 @@ public final class Probe extends Activity {
     private synchronized void record(String key, JSONObject result) {
         try {
             if (answers.has(key)) return;
+            if (issue.get() != null && result.has("reason")) result.put("issue", issue.get());
             answers.put(key, result);
             save("results", answers.toString());
         } catch (Exception ignored) {}
+    }
+
+    // Retain only a dependency or error class, never request URLs or exception text.
+    private static void note(Throwable error) {
+        for (int depth=0; error!=null && depth<5; depth++, error=error.getCause()) {
+            if (error instanceof LinkageError || error instanceof ClassNotFoundException) {
+                String detail = String.valueOf(error.getMessage());
+                java.util.regex.Matcher m = java.util.regex.Pattern.compile(
+                    "L((?:com/|org/|androidx/|okhttp3/|okio/|kotlin/)[A-Za-z0-9/$_]{1,110});").matcher(detail);
+                issue.set(error.getClass().getSimpleName() + (m.find() ? "." + m.group(1).replace('/','.') : ""));
+                return;
+            }
+            if (issue.get() == null && !(error instanceof JSONException))
+                issue.set(error.getClass().getSimpleName());
+        }
     }
 
     private static JSONObject failure(String reason) {
@@ -70,12 +87,13 @@ public final class Probe extends Activity {
             JSONObject item = sites.getJSONObject(i);
             String key = item.getString("key");
             workers.submit(() -> {
+                issue.remove();
                 Thread t = Thread.currentThread();
                 ScheduledFuture<?> timer = clock.schedule(() -> {
                     record(key, failure("timeout")); t.interrupt();
                 }, 35, TimeUnit.SECONDS);
                 try { record(key, open(item)); }
-                catch (Throwable ignored) { record(key, failure("runtimeError")); }
+                catch (Throwable e) { note(e); record(key, failure("runtimeError")); }
                 finally { timer.cancel(false); done.countDown(); Thread.interrupted(); }
             });
         }
@@ -91,13 +109,13 @@ public final class Probe extends Activity {
         try {
             String name = "com.github.catvod.spider." + site.getString("api").substring(4);
             spider = (Spider)loader.loadClass(name).getConstructor().newInstance();
-        } catch (Throwable e) { return failure("loadError"); }
+        } catch (Throwable e) { note(e); return failure("loadError"); }
         try {
             spider.siteKey = key;
             try { spider.net = new Net(null, key); } catch (Throwable ignored) {}
             try { spider.local = new Local(key); } catch (Throwable ignored) {}
             try { spider.init(getApplicationContext(), site.optString("ext", "")); }
-            catch (Throwable e) { return failure("initError"); }
+            catch (Throwable e) { note(e); return failure("initError"); }
             return explore(spider);
         } finally {
             try { spider.destroy(); } catch (Throwable ignored) {}
@@ -110,7 +128,7 @@ public final class Probe extends Activity {
     private static JSONObject read(Get get) {
         try {
             if (!Thread.currentThread().isInterrupted()) return new JSONObject(get.get());
-        } catch (Throwable ignored) {}
+        } catch (Throwable e) { note(e); }
         return new JSONObject();
     }
 
@@ -136,6 +154,7 @@ public final class Probe extends Activity {
             collect(ids, read(() -> s.categoryContent(category, "1", false, new HashMap<>())));
         }
         if (ids.isEmpty()) collect(ids, read(() -> s.searchContent("纪录片", false, "1")));
+        if (ids.isEmpty()) collect(ids, read(() -> s.searchContent("纪录片", false)));
         if (ids.isEmpty()) return failure("noCatalog");
         JSONArray examples = new JSONArray();
         for (String id : ids) {

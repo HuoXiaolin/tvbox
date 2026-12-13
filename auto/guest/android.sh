@@ -26,10 +26,11 @@ lib com/google/code/gson gson 2.12.1
 lib com/google/guava guava 33.4.0-android
 lib com/google/guava failureaccess 1.0.2
 lib com/google/zxing core 3.5.3
+lib com/google/re2j re2j 1.8
 lib org/brotli dec 0.1.2
 lib org/jsoup jsoup 1.18.3
 lib org/slf4j slf4j-api 2.0.16
-javac -proc:none --release 17 -encoding UTF-8 -d cls -cp "$android:deps/*" "$src/Probe.java" "$src/OkHttp.java"
+javac -proc:none --release 17 -encoding UTF-8 -d cls -cp "$android:deps/*" "$src"/*.java
 jar cf probe.jar -C cls .
 d8 --min-api 28 --lib "$android" --output apk probe.jar deps/*.jar
 aapt package -f -M "$src/AndroidManifest.xml" -I "$android" -A assets -F unsigned.apk
