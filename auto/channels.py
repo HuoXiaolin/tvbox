@@ -111,13 +111,8 @@ def playlists(sources, limit):
         if last != group:
             txt.append(group + ",#genre#")
             last = group
-        # A second host is usually more helpful than five variants on one host.
-        main, mirrors, hosts = [], [], set()
-        for url in lines[group, name]:
-            host = urlsplit(url).hostname
-            (mirrors if host in hosts else main).append(url)
-            hosts.add(host)
-        urls = (main + mirrors)[:limit]
+        # Keep precisely the measured order for TXT and M3U.
+        urls = lines[group, name][:limit]
         txt.append(name + "," + "#".join(urls))
         for url in urls:
             m3u.extend([f'#EXTINF:-1 group-title="{group}",{name}', url])

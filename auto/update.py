@@ -1,4 +1,4 @@
-"""Build the two TVBox feeds. Only data is read from upstream. No third-party runtime."""
+"""Build the TVBox feeds with the Python standard library and FFprobe."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -14,7 +14,8 @@ from urllib.parse import quote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 import xml.etree.ElementTree as ET
 
-from channels import parse_playlist, playlists, usable_url
+from channels import order, parse_playlist, playlists, usable_url
+from streamcheck import rank_sources
 
 HERE = Path(__file__).resolve().parent
 FEED_BRANCH = "tvbox-feed"
@@ -152,37 +153,13 @@ def get_lines(source):
         return []
 
 
-def manifest_ok(row):
-    try:
-        url = row[2]
-        with build_opener(NoRedirect).open(url, timeout=5) as response:
-            data = response.read(32768).lstrip()
-            return (response.status == 200 and data.startswith(b"#EXTM3U") and
-                    (b"#EXTINF:" in data or b"#EXT-X-STREAM-INF:" in data))
-    except Exception:
-        return False
-
-
-def sample_hls(lists, hosts, pool):
-    # Only check a small sample of public HLS manifests. No media or IP scans.
-    counts, sample = {}, {}
-    for rows in lists:
-        for row in rows:
-            url = row[2]
-            p = urlsplit(url)
-            if (p.scheme == "https" and p.hostname in hosts and p.port in (None, 443)
-                    and p.path.endswith(".m3u8") and url not in sample
-                    and counts.get(p.hostname, 0) < 2 and len(sample) < 20):
-                sample[url] = row
-                counts[p.hostname] = counts.get(p.hostname, 0) + 1
-    good = [r for r, ok in zip(sample.values(), pool.map(manifest_ok, sample.values())) if ok]
-    return len(sample), good
-
-
 def check_counts(status, settings, previous=None):
     for field, minimum in (("cms", settings["minCms"]), ("channels", settings["minChannels"]),
                            ("sites", settings["minCms"]), ("lines", settings["minChannels"])):
-        if status[field] < minimum or (previous and status[field] < 0.6 * previous[field]):
+        # Pre-migration counts included untested URLs and cannot be used as a baseline.
+        comparable = previous and (field in ("cms", "sites") or
+                                   previous.get("liveCheck", {}).get("mode") == "full")
+        if status[field] < minimum or (comparable and status[field] < 0.6 * previous[field]):
             raise ValueError(f"{field} 数量异常 ({status[field]})，保留已发布版本")
 
 
@@ -207,14 +184,15 @@ def build(settings, target, previous):
         lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
                  for rows in pool.map(get_lines, sources)]
         cms, plugins = prepare_sites(config["sites"], settings, pool)
-        sampled, good = sample_hls(lists, settings["hlsSampleHosts"], pool)
-    txt, m3u, channels, lines = playlists([custom, good] + lists, settings["maxLinesPerChannel"])
+    ranked, stats, report = rank_sources([custom] + lists, settings)
+    txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
+    report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
     status = {
         "repository": target, "upstream": upstream, "revision": sha,
         "jarSha256": jar_sha, "sites": len(cms) + len(plugins), "cms": len(cms),
         "channels": channels, "lines": lines,
         "playlists": {src["name"]: len(rows) for src, rows in zip(sources, lists)},
-        "customLines": len(custom), "hlsSampled": sampled, "hlsPassed": len(good)
+        "customLines": len(custom), "liveCheck": stats
     }
     print(dumps(status))
     check_counts(status, settings, previous)
@@ -227,13 +205,16 @@ def build(settings, target, previous):
     safe_keys = ("name", "type", "key", "api", "categories", "searchable", "quickSearch", "filterable")
     lite = {"sites": [{k: s[k] for k in safe_keys if k in s} for s in cms],
             "lives": lives, "parses": [], "flags": [], "ads": []}
-    files = {"config.json": dumps(config), "lite.json": dumps(lite),
+    files = {"config.json": dumps(config), "lite.json": dumps(lite), "quality.json": dumps(report),
              "live.m3u": m3u, "live.txt": txt, "status.json": dumps(status)}
     for data in files.values():
         if len(data.encode()) > 8*MiB or "\x00" in data:
             raise ValueError("生成文件无效")
-    if len(list(parse_playlist(txt))) != lines or len(list(parse_playlist(m3u))) != lines:
-        raise ValueError("两种直播格式的线路数量不一致")
+    rows = list(parse_playlist(txt))
+    if (len(rows) != lines or rows != list(parse_playlist(m3u)) or
+            [hashlib.sha256(url.encode()).hexdigest()[:16] for _, _, url in rows] !=
+            [item["id"] for item in report]):
+        raise ValueError("两种直播格式与测速结果的线路顺序不一致")
     return files
 
 

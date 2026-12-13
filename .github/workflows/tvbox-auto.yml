@@ -3,12 +3,7 @@ name: TVBox 自动订阅
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 0,6,12,18 * * *'
-  push:
-    branches: [master]
-    paths:
-      - 'auto/**'
-      - '.github/workflows/tvbox-auto.yml'
+    - cron: '23 18 * * *' # 02:23 Asia/Shanghai
 
 permissions:
   contents: write
@@ -21,7 +16,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       FEED: tvbox-feed
@@ -33,6 +28,14 @@ jobs:
           sparse-checkout: |
             /auto/
           sparse-checkout-cone-mode: false
+
+      - name: 准备视频解码工具
+        run: |
+          if ! command -v ffprobe || ! command -v ffmpeg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffprobe -version
 
       - name: 运行离线测试
         run: python3 -m unittest discover -s auto -v
@@ -56,7 +59,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 auto/update.py --output "$RUNNER_TEMP/feed"
+          python3 -u auto/update.py --output "$RUNNER_TEMP/feed"
           {
             echo '### 本次订阅检查'
             echo '~~~json'
@@ -71,7 +74,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/feed"
-          git add -- config.json lite.json live.txt live.m3u status.json
+          git add -- config.json lite.json live.txt live.m3u status.json quality.json
           if git diff --cached --quiet; then
             echo '订阅内容没有变化，保留现有版本。'
             exit 0

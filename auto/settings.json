@@ -14,16 +14,15 @@
     "api.wujinapi.com", "caiji.moduapi.cc", "360zy.com", "api.zuidapi.com"
   ],
   "preferredSite": "量子",
-  "hlsSampleHosts": [
-    "fastlive.cctvplus.com", "ali-m-l.cztv.com", "l.cztvcloud.com",
-    "jwcdnqx.hebyun.com.cn", "play-live-hls.jxtvcn.com.cn",
-    "live3.tdm.com.mo", "playtv-live.ifeng.com", "live.astradamy.com",
-    "gcalic.v.myalicdn.com", "idclive.hljtv.com"
-  ],
+  "liveCheck": {
+    "workers": 20,
+    "perHost": 3,
+    "timeoutSeconds": 18
+  },
   "excludeGroups": ["DJ音乐", "历届春晚", "纪录片频道", "斗鱼"],
   "excludeSites": [],
   "extraSites": [],
   "minCms": 3,
-  "minChannels": 80,
+  "minChannels": 10,
   "maxLinesPerChannel": 5
 }

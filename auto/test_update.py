@@ -1,5 +1,4 @@
 """Offline regression tests for both TVBox profiles."""
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import unittest
@@ -7,6 +6,7 @@ from unittest.mock import patch
 
 from channels import parse_playlist, playlists, usable_url
 import update
+import streamcheck
 
 
 class Playlists(unittest.TestCase):
@@ -27,8 +27,8 @@ class Playlists(unittest.TestCase):
         txt, _, n, k = playlists([rows], 2)
         self.assertEqual((n, k), (2, 3))
         self.assertLess(txt.index("CCTV2"), txt.index("CCTV10"))
-        self.assertNotIn("a.example/2", txt)
-        self.assertIn("b.example/1", txt)
+        self.assertIn("a.example/2", txt)
+        self.assertNotIn("b.example/1", txt)
 
     def test_drop_invalid_or_sensitive(self):
         for url in ("http://127.0.0.1/x", "http://[::1]/x", "http://10.1.2.3/",
@@ -43,16 +43,6 @@ class Playlists(unittest.TestCase):
         text = ("#EXTM3U\n#EXTINF:-1,WithHeaders\n#EXTVLCOPT:http-referrer=abc\n"
                 "https://video.example/1\n#EXTINF:-1,Channel\nhttps://video.example/2")
         self.assertEqual(list(parse_playlist(text)), [("其他", "Channel", "https://video.example/2")])
-
-    def test_hls_sample_is_bounded(self):
-        rows = [("测试", str(n), "https://video.example/%d.m3u8" % n) for n in range(7)]
-        rows += [("其他", "a", "http://video.example/1.m3u8"),
-                 ("其他", "b", "https://other.example/2.m3u8")]
-        with patch.object(update, "manifest_ok", return_value=True), ThreadPoolExecutor(2) as pool:
-            size, good = update.sample_hls([rows], ["video.example"], pool)
-        self.assertEqual(size, 2)
-        self.assertEqual(good, rows[:2])
-
 
 class Feeds(unittest.TestCase):
     def test_relative_references(self):
@@ -74,13 +64,18 @@ class Feeds(unittest.TestCase):
 
     def test_empty_or_sudden_drop(self):
         settings = {"minCms": 3, "minChannels": 80}
-        state = {"cms": 10, "sites": 130, "channels": 500, "lines": 1000}
+        state = {"cms": 10, "sites": 130, "channels": 500, "lines": 1000,
+                 "liveCheck": {"mode": "full"}}
         update.check_counts(state, settings, state)
-        for field in state:
+        for field in ("cms", "sites", "channels", "lines"):
             with self.assertRaises(ValueError):
                 update.check_counts({**state, field: state[field] // 2}, settings, state)
         with self.assertRaises(ValueError):
             update.check_counts({**state, "channels": 0}, settings)
+        legacy = dict(state, liveCheck={}, hlsSampled=17)
+        update.check_counts(dict(state, channels=100, lines=100), settings, legacy)
+        with self.assertRaises(ValueError):
+            update.check_counts(dict(state, channels=0, lines=0), settings, legacy)
 
     def test_jar_mismatch(self):
         url = "https://example.org/"
@@ -100,12 +95,15 @@ class Feeds(unittest.TestCase):
                     "list.txt": b'TV,#genre#\nExample,https://video.example/channel'}
         settings = dict(upstream="source/tvbox", branch="master", cmsHosts=["api.example"],
                         preferredSite="", minCms=1, minChannels=1, maxLinesPerChannel=3,
-                        playlists=[dict(name="test", url="./list.txt")], hlsSampleHosts=[],
+                        playlists=[dict(name="test", url="./list.txt")], liveCheck={},
                         excludeGroups=[], excludeSites=[], extraSites=[])
         def data(url, *_):
             return fixtures[url.rsplit("/", 1)[1]]
         tree = {"js/test.js", "jar/spider.jar", "list.txt"}
+        def checked(urls, options):
+            return {url: streamcheck.Result(1280, 720, 6, 500, 2, "HLS") for url in urls}
         with patch.object(update, "snapshot", return_value=("abc", tree)), \
+                patch.object(streamcheck, "inspect_all", side_effect=checked), \
                 patch.object(update, "download", side_effect=data):
             result = update.build(settings, "person/tvbox", None)
         full = json.loads(result["config.json"])
@@ -117,6 +115,7 @@ class Feeds(unittest.TestCase):
         self.assertTrue(lite["lives"][0]["url"].endswith("/person/tvbox/tvbox-feed/live.txt"))
         self.assertIn("source/tvbox/abc/js/test.js", full["sites"][1]["api"])
         self.assertEqual(json.loads(result["status.json"])["cms"], 1)
+        self.assertTrue(json.loads(result["quality.json"])[0]["smooth"])
 
 
 if __name__ == "__main__":
