@@ -23,6 +23,8 @@ def android(sites, work, jar):
     result = json.loads((work / "guest.json").read_text(encoding="utf8"))
     if not isinstance(result, dict) or any(site["key"] not in result for site in sites):
         raise RuntimeError("Android 测试未完成")
+    print("Android guest", len(sites), "项，取得媒体候选",
+          sum(bool(r.get("examples")) for r in result.values()), flush=True)
     if all(r.get("reason") == "loadError" for r in result.values()):
         raise RuntimeError("Android 插件未能加载")
     return result
@@ -102,6 +104,8 @@ def scripts(sites, work, base, tree, download):
                 result[site["key"]] = reply
     finally:
         subprocess.run(["docker", "stop", "-t", "1", net], capture_output=True, timeout=15)
+    print("Script guest", len(sites), "项，取得媒体候选",
+          sum(bool(r.get("examples")) for r in result.values()), flush=True)
     return result
 
 

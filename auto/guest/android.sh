@@ -13,6 +13,9 @@ mkdir -p deps cls apk avd
 curl -fsSL --retry 2 --max-time 35 -o deps/sdk.jar \
   https://raw.githubusercontent.com/FongMi/CatVodSpider/fc5c71e6853c92c399bd3655937d8b15924f5cf0/app/libs/catvod-api.jar
 echo '71d7a1d6038edf5b19e8806dc769526037d4568b9a4b757ddbf96c4ee20623cd  deps/sdk.jar' | sha256sum -c -
+# The compile-only SDK omits Decoder$Content. The guest consumes plain JSON
+# supplied by the driver, so it never needs the optional config decoder.
+zip -qd deps/sdk.jar com/github/catvod/utils/Decoder.class
 lib() {
     curl -fsSL --retry 2 --max-time 40 -o "deps/$2.jar" "https://repo.maven.apache.org/maven2/$1/$2/$3/$2-$3.jar"
 }
@@ -37,13 +40,16 @@ zipalign -f 4 unsigned.apk aligned.apk
 apksigner sign --ks test.p12 --ks-pass pass:changeit --out probe.apk aligned.apk
 
 image='system-images;android-33;default;x86_64'
-sdkmanager --install "$image" > sdk.log
-echo no | avdmanager create avd -f -n trial -k "$image" > avd.log
-if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+sdkmanager --install "$image" > sdk.log || { tail -c 1000 sdk.log; exit 1; }
+echo no | avdmanager create avd -f -n trial -k "$image" > avd.log || { tail -c 1000 avd.log; exit 1; }
+if ! test -w /dev/kvm; then
+    if ! command -v setfacl >/dev/null; then sudo apt-get install -y acl; fi
+    sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+fi
 emulator -avd trial -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect \
   -cores 2 -memory 2560 -no-metrics >emulator.log 2>&1 &
 trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-timeout 100 adb wait-for-device
+timeout 100 adb wait-for-device || { tail -20 emulator.log; exit 1; }
 for _ in $(seq 1 90); do
     if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
     sleep 2
@@ -67,10 +73,16 @@ iptables -A VODTEST -p tcp --dport 80 -j ACCEPT
 iptables -A VODTEST -j REJECT'
 echo "Android guest ready"
 adb shell am start -n tvbox.check/.Probe >/dev/null
-for _ in $(seq 1 260); do
-    if adb shell run-as tvbox.check test -f files/done; then break; fi
-    if adb shell run-as tvbox.check test -f files/error; then
+for tick in $(seq 1 260); do
+    if adb shell run-as tvbox.check ls files/done >/dev/null 2>&1; then break; fi
+    if adb shell run-as tvbox.check ls files/error >/dev/null 2>&1; then
         echo "Android adapter initialization failed"
+        adb exec-out run-as tvbox.check cat files/error | head -c 80 | tr -cd 'A-Za-z'
+        exit 2
+    fi
+    if (( tick % 10 == 0 )) && ! adb shell pidof tvbox.check >/dev/null; then
+        echo "Android test client stopped"
+        adb logcat -b crash -d | grep -oE '([a-zA-Z0-9.]+(Exception|Error)|tvbox\.check\.Probe[.a-zA-Z]+)' | tail -12 || true
         exit 2
     fi
     sleep 2
