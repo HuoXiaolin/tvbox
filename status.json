@@ -3,8 +3,8 @@
   "upstream": "qist/tvbox",
   "revision": "3385af8f08231a9c6c2f60f749e2158a94603c85",
   "jarSha256": "0bbbded6ca367b663dbccfda522d30bdba239dc61b6b6624c0c34653c5ac6108",
-  "sites": 27,
-  "cms": 3,
+  "sites": 28,
+  "cms": 4,
   "vodCheck": {
     "mode": "playback",
     "candidates": 152,
@@ -16,15 +16,15 @@
       "JS": 15,
       "XML": 1
     },
-    "tested": 59,
-    "passed": 27,
+    "tested": 60,
+    "passed": 28,
     "audio": 1,
     "rejected": 32,
-    "unverified": 93,
+    "unverified": 92,
     "hd": 23,
     "smoothHd": 15,
-    "titlesTested": 174,
-    "titlesDecoded": 77,
+    "titlesTested": 177,
+    "titlesDecoded": 80,
     "titlesRetried": 18,
     "reasons": {
       "noEpisodes": 8,
@@ -40,15 +40,15 @@
       "emptyPlayer": 3,
       "unstable": 1,
       "nonHttp": 1,
-      "accountRequired": 8,
-      "http4xx": 1
+      "accountRequired": 8
     },
     "recheck": {
       "entries": 100,
-      "tested": 7,
-      "recovered": 7,
+      "tested": 8,
+      "recovered": 8,
       "rejected": 0,
-      "unverified": 93
+      "unverified": 92,
+      "localRecovered": 1
     }
   },
   "channels": 317,

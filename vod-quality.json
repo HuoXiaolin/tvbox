@@ -1101,6 +1101,52 @@
     "rank": 26
   },
   {
+    "key": "百度",
+    "name": "百度",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "http4xx",
+    "state": "passed",
+    "probeLocation": "local",
+    "cloudReason": "http4xx",
+    "failures": {},
+    "mbps": 1.016,
+    "startupMs": 2812,
+    "height": 540,
+    "headroom": 0.739,
+    "hd": false,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 960,
+        "height": 540,
+        "mbps": 0.429,
+        "startup_ms": 2844,
+        "margin": 0.739,
+        "kind": "HLS"
+      },
+      {
+        "width": 960,
+        "height": 540,
+        "mbps": 1.016,
+        "startup_ms": 2812,
+        "margin": 0.977,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.307,
+        "startup_ms": 2313,
+        "margin": 0.635,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "rank": 27
+  },
+  {
     "key": "呦呦DJ",
     "name": "呦呦 • DJ",
     "engine": "JAR",
@@ -1135,7 +1181,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 27
+    "rank": 28
   },
   {
     "key": "drpy_js_豆瓣",
@@ -2269,16 +2315,6 @@
     },
     "state": "rejected",
     "reason": "noPlayback"
-  },
-  {
-    "key": "百度",
-    "name": "百度",
-    "engine": "JSON",
-    "tested": 0,
-    "decoded": 0,
-    "previousReason": "http4xx",
-    "state": "unverified",
-    "reason": "http4xx"
   },
   {
     "key": "暴風",
