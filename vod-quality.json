@@ -1,5 +1,93 @@
 [
   {
+    "key": "一起影视",
+    "name": "一起 • APP",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "timeout",
+    "failures": {},
+    "state": "passed",
+    "mbps": 21.704,
+    "startupMs": 210,
+    "height": 720,
+    "headroom": 18.956,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 21.704,
+        "startup_ms": 277,
+        "margin": 23.025,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 21.846,
+        "startup_ms": 210,
+        "margin": 18.956,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 21.531,
+        "startup_ms": 201,
+        "margin": 15.915,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "rank": 1
+  },
+  {
+    "key": "金牌影视",
+    "name": "金牌 • 影视",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "noDirectMedia",
+    "failures": {},
+    "state": "passed",
+    "mbps": 11.572,
+    "startupMs": 508,
+    "height": 960,
+    "headroom": 4.8,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 960,
+        "mbps": 10.097,
+        "startup_ms": 782,
+        "margin": 3.959,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 804,
+        "mbps": 11.572,
+        "startup_ms": 508,
+        "margin": 4.8,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1038,
+        "mbps": 12.406,
+        "startup_ms": 498,
+        "margin": 5.455,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "rank": 2
+  },
+  {
     "key": "独播影视",
     "name": "独播 • 影视",
     "engine": "JAR",
@@ -40,7 +128,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 1
+    "rank": 3
   },
   {
     "key": "师兄",
@@ -83,7 +171,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 2
+    "rank": 4
   },
   {
     "key": "Ncat",
@@ -126,7 +214,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 3
+    "rank": 5
   },
   {
     "key": "急救教学",
@@ -169,7 +257,51 @@
       }
     ],
     "smoothHd": true,
-    "rank": 4
+    "rank": 6
+  },
+  {
+    "key": "瓜子影视",
+    "name": "瓜子 • 影视",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "noDirectMedia",
+    "failures": {},
+    "state": "passed",
+    "mbps": 5.996,
+    "startupMs": 184,
+    "height": 1080,
+    "headroom": 5.207,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 2580,
+        "height": 1080,
+        "mbps": 5.893,
+        "startup_ms": 555,
+        "margin": 4.796,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 5.996,
+        "startup_ms": 184,
+        "margin": 5.207,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 6.791,
+        "startup_ms": 147,
+        "margin": 7.81,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "rank": 7
   },
   {
     "key": "modu",
@@ -212,7 +344,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 5
+    "rank": 8
   },
   {
     "key": "OleLive",
@@ -255,7 +387,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 6
+    "rank": 9
   },
   {
     "key": "好看短剧",
@@ -298,7 +430,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 7
+    "rank": 10
   },
   {
     "key": "星芽短剧",
@@ -341,7 +473,51 @@
       }
     ],
     "smoothHd": true,
-    "rank": 8
+    "rank": 11
+  },
+  {
+    "key": "围观短剧",
+    "name": "围观 • 短剧",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "noDirectMedia",
+    "failures": {},
+    "state": "passed",
+    "mbps": 2.474,
+    "startupMs": 771,
+    "height": 1920,
+    "headroom": 2.536,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 1.466,
+        "startup_ms": 1655,
+        "margin": 2.536,
+        "kind": "mov"
+      },
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 2.474,
+        "startup_ms": 771,
+        "margin": 2.402,
+        "kind": "mov"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 2.647,
+        "startup_ms": 703,
+        "margin": 5.552,
+        "kind": "mov"
+      }
+    ],
+    "smoothHd": true,
+    "rank": 12
   },
   {
     "key": "漫国动漫",
@@ -384,7 +560,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 9
+    "rank": 13
   },
   {
     "key": "河马短剧",
@@ -427,7 +603,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 10
+    "rank": 14
   },
   {
     "key": "兔小贝",
@@ -470,7 +646,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 11
+    "rank": 15
   },
   {
     "key": "drpy_js_网易公版影像",
@@ -513,7 +689,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 12
+    "rank": 16
   },
   {
     "key": "量子",
@@ -556,7 +732,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 13
+    "rank": 17
   },
   {
     "key": "巴士动漫",
@@ -593,7 +769,51 @@
       }
     ],
     "smoothHd": false,
-    "rank": 14
+    "rank": 18
+  },
+  {
+    "key": "ACFun",
+    "name": "ACFun • 合集",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "noDirectMedia",
+    "failures": {},
+    "state": "passed",
+    "mbps": 3.647,
+    "startupMs": 1301,
+    "height": 1080,
+    "headroom": 1.175,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.219,
+        "startup_ms": 3285,
+        "margin": 0.238,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 3.647,
+        "startup_ms": 787,
+        "margin": 1.175,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 4.838,
+        "startup_ms": 1301,
+        "margin": 1.179,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "rank": 19
   },
   {
     "key": "球通体育",
@@ -636,7 +856,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 15
+    "rank": 20
   },
   {
     "key": "jsdb",
@@ -679,7 +899,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 16
+    "rank": 21
   },
   {
     "key": "drpy_js_A8音乐",
@@ -722,7 +942,51 @@
       }
     ],
     "smoothHd": false,
-    "rank": 17
+    "rank": 22
+  },
+  {
+    "key": "移动",
+    "name": "移动 • 4K",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "previousReason": "noDirectMedia",
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.52,
+    "startupMs": 3293,
+    "height": 1080,
+    "headroom": 0.296,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 860,
+        "mbps": 0.52,
+        "startup_ms": 3293,
+        "margin": 0.262,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.345,
+        "startup_ms": 3895,
+        "margin": 0.482,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.742,
+        "startup_ms": 2941,
+        "margin": 0.296,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "rank": 23
   },
   {
     "key": "cupfox_in",
@@ -759,7 +1023,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 18
+    "rank": 24
   },
   {
     "key": "戏曲多多",
@@ -797,7 +1061,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 19
+    "rank": 25
   },
   {
     "key": "xkyk_4k_pan",
@@ -834,7 +1098,44 @@
       }
     ],
     "smoothHd": false,
-    "rank": 20
+    "rank": 26
+  },
+  {
+    "key": "呦呦DJ",
+    "name": "呦呦 • DJ",
+    "engine": "JAR",
+    "tested": 2,
+    "decoded": 2,
+    "previousReason": "noDirectMedia",
+    "media": "audio",
+    "failures": {},
+    "state": "passed",
+    "mbps": 3.498,
+    "startupMs": 871,
+    "height": 0,
+    "headroom": 51.639,
+    "hd": false,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 0,
+        "height": 0,
+        "mbps": 3.666,
+        "startup_ms": 879,
+        "margin": 54.116,
+        "kind": "audio"
+      },
+      {
+        "width": 0,
+        "height": 0,
+        "mbps": 3.33,
+        "startup_ms": 863,
+        "margin": 49.161,
+        "kind": "audio"
+      }
+    ],
+    "smoothHd": false,
+    "rank": 27
   },
   {
     "key": "drpy_js_豆瓣",
@@ -842,8 +1143,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "配置中心",
@@ -852,7 +1154,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "clientTool"
+    "reason": "clientTool",
+    "previousReason": "clientTool"
   },
   {
     "key": "本地",
@@ -861,7 +1164,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "clientTool"
+    "reason": "clientTool",
+    "previousReason": "clientTool"
   },
   {
     "key": "预告",
@@ -869,8 +1173,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "emptyCategory"
   },
   {
     "key": "新闪雷",
@@ -878,6 +1183,7 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -887,8 +1193,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "italkbbtv",
@@ -896,8 +1203,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "华数",
@@ -905,8 +1213,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "timeout"
   },
   {
     "key": "华谊影视",
@@ -914,8 +1223,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "noCatalog"
   },
   {
     "key": "Didahd",
@@ -923,8 +1233,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "TVB云播",
@@ -932,8 +1243,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "红果短剧",
@@ -941,8 +1253,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "localPlayer"
   },
   {
     "key": "热播影视",
@@ -950,6 +1263,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -959,17 +1273,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
-  },
-  {
-    "key": "一起影视",
-    "name": "一起 • APP",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "timeout"
   },
   {
     "key": "咕噜",
@@ -977,8 +1283,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "布布",
@@ -987,7 +1294,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "sensitiveConfig"
+    "reason": "sensitiveConfig",
+    "previousReason": "sensitiveConfig"
   },
   {
     "key": "马猴影视",
@@ -996,7 +1304,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "sensitiveConfig"
+    "reason": "sensitiveConfig",
+    "previousReason": "sensitiveConfig"
   },
   {
     "key": "韩圈",
@@ -1016,6 +1325,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1025,6 +1335,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1034,8 +1345,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "橘汁",
@@ -1055,8 +1367,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "苹果",
@@ -1064,8 +1377,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "蓝鹰",
@@ -1073,6 +1387,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1082,6 +1397,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1091,17 +1407,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
-  },
-  {
-    "key": "ACFun",
-    "name": "ACFun • 合集",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
   },
   {
     "key": "哔哩合集",
@@ -1109,8 +1417,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "哔哩视频",
@@ -1118,8 +1427,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "localPlayer"
   },
   {
     "key": "玩偶",
@@ -1127,6 +1437,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1136,6 +1447,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1145,6 +1457,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1154,6 +1467,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1163,6 +1477,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1172,8 +1487,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "虎斑",
@@ -1181,6 +1497,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1190,8 +1507,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "种子",
@@ -1199,8 +1517,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "七味",
@@ -1208,8 +1527,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "立播",
@@ -1217,8 +1537,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "搬运",
@@ -1226,8 +1547,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "指南",
@@ -1235,8 +1557,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "茉莉",
@@ -1244,8 +1567,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "泡沫",
@@ -1253,8 +1577,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "爱盼",
@@ -1262,17 +1587,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
-  },
-  {
-    "key": "移动",
-    "name": "移动 • 4K",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noEpisodes"
   },
   {
     "key": "即刻",
@@ -1280,8 +1597,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "双星",
@@ -1289,8 +1607,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "emptyCategory"
   },
   {
     "key": "卡卡",
@@ -1298,8 +1617,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "七猫短剧",
@@ -1314,22 +1634,14 @@
     "reason": "noPlayback"
   },
   {
-    "key": "围观短剧",
-    "name": "围观 • 短剧",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
-  },
-  {
     "key": "果果短剧",
     "name": "果果 • 短剧",
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "看剧",
@@ -1361,8 +1673,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "emptyCategory"
   },
   {
     "key": "旺旺影视",
@@ -1370,17 +1683,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
-  },
-  {
-    "key": "瓜子影视",
-    "name": "瓜子 • 影视",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
   },
   {
     "key": "厂长影视",
@@ -1388,17 +1693,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
-  },
-  {
-    "key": "金牌影视",
-    "name": "金牌 • 影视",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
   },
   {
     "key": "爱看机器人",
@@ -1419,8 +1716,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "emptyPlayer"
   },
   {
     "key": "番社动漫",
@@ -1428,8 +1726,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "赏月动漫",
@@ -1437,8 +1736,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "emptyCategory"
   },
   {
     "key": "稀饭动漫",
@@ -1471,8 +1771,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "emptyPlayer"
   },
   {
     "key": "荐片",
@@ -1492,8 +1793,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "美剧迷",
@@ -1501,8 +1803,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "迅雷吧",
@@ -1510,8 +1813,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "nonHttp"
   },
   {
     "key": "电影港",
@@ -1519,8 +1823,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "emptyPlayer"
   },
   {
     "key": "阿里云盘",
@@ -1529,7 +1834,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "夸克网盘",
@@ -1538,7 +1844,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "UC网盘",
@@ -1547,7 +1854,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "百度网盘",
@@ -1556,7 +1864,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "迅雷云盘",
@@ -1565,7 +1874,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "光鸭云盘",
@@ -1574,7 +1884,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "天翼云盘",
@@ -1583,7 +1894,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "123云盘",
@@ -1592,7 +1904,8 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "accountRequired"
+    "reason": "accountRequired",
+    "previousReason": "accountRequired"
   },
   {
     "key": "觅盘",
@@ -1600,6 +1913,7 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
     "reason": "noCatalog"
   },
@@ -1609,8 +1923,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noCatalog"
   },
   {
     "key": "酷乐",
@@ -1618,8 +1933,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noDetails"
   },
   {
     "key": "百酷",
@@ -1627,8 +1943,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noDetails"
   },
   {
     "key": "趣盘",
@@ -1636,8 +1953,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "88看球",
@@ -1645,8 +1963,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "飞球体育",
@@ -1654,8 +1973,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "瓜子体育",
@@ -1680,15 +2000,6 @@
     },
     "state": "rejected",
     "reason": "noPlayback"
-  },
-  {
-    "key": "呦呦DJ",
-    "name": "呦呦 • DJ",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noDirectMedia"
   },
   {
     "key": "蜻蜓FM",
@@ -1721,8 +2032,9 @@
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "timeout",
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "noEpisodes"
   },
   {
     "key": "堇夏听书",
@@ -1730,8 +2042,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "博看听书",
@@ -1763,8 +2076,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "哔哩哔哩听书",
@@ -1772,8 +2086,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "哔哩哔哩相声",
@@ -1781,8 +2096,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "哔哩哔哩小品",
@@ -1790,8 +2106,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "哔哩哔哩戏曲",
@@ -1799,8 +2116,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "少儿教育",
@@ -1808,8 +2126,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "小学课堂",
@@ -1817,8 +2136,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "初中课堂",
@@ -1826,8 +2146,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "高中课堂",
@@ -1835,8 +2156,9 @@
     "engine": "JAR",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "noDetails"
   },
   {
     "key": "养生堂",
@@ -1954,6 +2276,7 @@
     "engine": "JSON",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "http4xx",
     "state": "unverified",
     "reason": "http4xx"
   },
@@ -2025,8 +2348,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "drpy_js_百忙无果",
@@ -2034,8 +2358,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "drpy_js_腾云驾雾",
@@ -2043,8 +2368,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "drpy_js_奇珍异兽",
@@ -2052,8 +2378,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "drpy_js_优酷",
@@ -2061,8 +2388,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noDirectMedia",
     "state": "unverified",
-    "reason": "noDirectMedia"
+    "reason": "needsParser"
   },
   {
     "key": "drpy_js_去看吧",
@@ -2070,8 +2398,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "drpy_js_DJ音乐",
@@ -2116,8 +2445,9 @@
     "engine": "JS",
     "tested": 0,
     "decoded": 0,
+    "previousReason": "noCatalog",
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "emptyCategory"
   },
   {
     "key": "push_agent",
@@ -2126,6 +2456,7 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "clientTool"
+    "reason": "clientTool",
+    "previousReason": "clientTool"
   }
 ]

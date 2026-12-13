@@ -4,6 +4,22 @@
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
     {
+      "key": "一起影视",
+      "name": "一起 • APP",
+      "type": 3,
+      "api": "csp_AppYQK",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "金牌影视",
+      "name": "金牌 • 影视",
+      "type": 3,
+      "api": "csp_Jpys",
+      "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
+    },
+    {
       "key": "独播影视",
       "name": "独播 • 影视",
       "type": 3,
@@ -52,6 +68,25 @@
       "gridview": "0-0-4.1"
     },
     {
+      "key": "瓜子影视",
+      "name": "瓜子 • 影视",
+      "type": 3,
+      "api": "csp_Gz360",
+      "ext": {
+        "site": [
+          "https://sdapi.wjwyms.com",
+          "https://apinew.uozvr.com",
+          "https://api.w32z7vtd.com",
+          "https://apinew.qksov.com",
+          "https://apinew.qwepe.com",
+          "https://gzapi.45366fut.com",
+          "https://gzapi.n55zw7th.com",
+          "https://gzapi.tt9butrf.com",
+          "https://gzapi.unggfd5u.com"
+        ]
+      }
+    },
+    {
       "key": "modu",
       "name": "影视 • 魔都",
       "type": 1,
@@ -83,6 +118,13 @@
       "name": "星芽 • 短剧",
       "type": 3,
       "api": "csp_ShortXingya",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "围观短剧",
+      "name": "围观 • 短剧",
+      "type": 3,
+      "api": "csp_ShortWeiguan",
       "genre": "shortdrama"
     },
     {
@@ -163,6 +205,20 @@
       "api": "csp_AnimeBashi"
     },
     {
+      "key": "ACFun",
+      "name": "ACFun • 合集",
+      "type": 3,
+      "api": "csp_ACFun",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.433
+      }
+    },
+    {
       "key": "球通体育",
       "name": "球通 • 体育",
       "type": 3,
@@ -189,6 +245,15 @@
       "name": "音频 • A8音乐",
       "type": 3,
       "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/js/A8%E9%9F%B3%E4%B9%90.js"
+    },
+    {
+      "key": "移动",
+      "name": "移动 • 4K",
+      "type": 3,
+      "api": "csp_Yidong4K",
+      "searchable": 1,
+      "quickSearch": 1,
+      "timeout": 60
     },
     {
       "key": "cupfox_in",
@@ -231,6 +296,18 @@
         "综艺",
         "纪录片"
       ]
+    },
+    {
+      "key": "呦呦DJ",
+      "name": "呦呦 • DJ",
+      "type": 3,
+      "api": "csp_Djuu",
+      "searchable": 1,
+      "quickSearch": 0,
+      "changeable": 0,
+      "style": {
+        "type": "list"
+      }
     }
   ],
   "parses": [
