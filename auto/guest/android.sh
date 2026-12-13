@@ -30,6 +30,10 @@ lib com/google/re2j re2j 1.8
 lib org/brotli dec 0.1.2
 lib org/jsoup jsoup 1.18.3
 lib org/slf4j slf4j-api 2.0.16
+curl -fsSL --retry 2 --max-time 35 -o logger.aar \
+  https://repo.maven.apache.org/maven2/com/orhanobut/logger/2.2.0/logger-2.2.0.aar
+echo '1c45993d39d899c14055c5b182d760583d1167dbb10aed4e4c12f20c1fdb53db  logger.aar' | sha256sum -c -
+unzip -p logger.aar classes.jar > deps/logger.jar
 javac -proc:none --release 17 -encoding UTF-8 -d cls -cp "$android:deps/*" "$src"/*.java
 jar cf probe.jar -C cls .
 d8 --min-api 28 --lib "$android" --output apk probe.jar deps/*.jar

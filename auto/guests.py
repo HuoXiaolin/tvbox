@@ -34,6 +34,15 @@ def android(sites, work, jar):
     return result
 
 
+def stop_guest(label):
+    # Both guests also have their own time limit and --rm. Slow daemon cleanup
+    # must not turn one script timeout into a failure of an entire daily check.
+    try:
+        subprocess.run(["docker", "stop", "-t", "1", label], capture_output=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        print("临时容器清理超时，等待容器内置时限或托管运行器回收", flush=True)
+
+
 def run_script(job):
     i, site, scripts, network, name = job
     label = "vod-test-%d" % i
@@ -48,7 +57,7 @@ def run_script(job):
     ]
     try:
         with tempfile.TemporaryFile() as out:
-            proc = subprocess.run(command, timeout=45, stdout=out, stderr=subprocess.DEVNULL)
+            proc = subprocess.run(command, timeout=75, stdout=out, stderr=subprocess.DEVNULL)
             if proc.returncode == 124:
                 return {"reason": "timeout"}
             if proc.returncode == 125:
@@ -59,7 +68,7 @@ def run_script(job):
                 raise ValueError
             return value
     except subprocess.TimeoutExpired:
-        subprocess.run(["docker", "stop", "-t", "1", label], capture_output=True, timeout=10)
+        stop_guest(label)
         return {"reason": "timeout"}
     except (IndexError, ValueError, RecursionError):
         return {"reason": "runtimeError"}
@@ -102,12 +111,12 @@ def scripts(sites, work, base, tree, download):
         rules += ["-A OUTPUT -p tcp -m multiport --dports 80,443 -j ACCEPT", "COMMIT", ""]
         subprocess.run(prefix + ["iptables-restore"], text=True, input="\n".join(rules), check=True)
         subprocess.run(prefix + ["ip6tables", "-P", "OUTPUT", "DROP"], check=True)
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             tasks = [(i, site, work, net, path) for i, site, path in jobs]
             for (_, site, _), reply in zip(jobs, pool.map(run_script, tasks)):
                 result[site["key"]] = reply
     finally:
-        subprocess.run(["docker", "stop", "-t", "1", net], capture_output=True, timeout=15)
+        stop_guest(net)
     print("Script guest", len(sites), "项，取得媒体候选",
           sum(bool(r.get("examples")) for r in result.values()), flush=True)
     return result

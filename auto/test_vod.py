@@ -1,8 +1,10 @@
 """VOD checks use fixture data only. No network or upstream code runs in unit tests."""
 import json
+import subprocess
 import unittest
 from unittest.mock import patch
 from dash import dash_segments
+import guests
 from media_http import Rejected, Sample
 import streamcheck as sc
 import update
@@ -12,6 +14,13 @@ OPTIONS = {"titles": 3, "minDecoded": 2, "timeoutSeconds": 15}
 
 
 class VOD(unittest.TestCase):
+    def test_one_script_and_cleanup_timing_out(self):
+        job = (6, {}, "/test/scripts", "network", "py/mock.py")
+        with patch("guests.subprocess.run", side_effect=subprocess.TimeoutExpired("docker", 75)) as run:
+            self.assertEqual(guests.run_script(job), {"reason": "timeout"})
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual(run.call_args.args[0][-1], "vod-test-6")
+
     def test_mac_json_xml(self):
         j = b'{"class":[1],"list":[{"vod_id":"5","vod_name":"title","vod_play_url":"1$https://media.example/a.m3u8"}]}'
         x = b'<rss><list><video><id>5</id><name>title</name><dl><dd><![CDATA[1$https://media.example/a.m3u8]]></dd></dl></video></list><class><ty id="1"/></class></rss>'
