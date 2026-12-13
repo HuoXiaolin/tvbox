@@ -1,19 +1,44 @@
 {
   "repository": "HuoXiaolin/tvbox",
   "upstream": "qist/tvbox",
-  "revision": "a374d1244fe803ba4f6bc873b5157a8d90285bfe",
+  "revision": "3385af8f08231a9c6c2f60f749e2158a94603c85",
   "jarSha256": "0bbbded6ca367b663dbccfda522d30bdba239dc61b6b6624c0c34653c5ac6108",
-  "sites": 145,
-  "cms": 12,
+  "sites": 10,
+  "cms": 3,
+  "vodCheck": {
+    "mode": "playback",
+    "candidates": 152,
+    "evaluated": 152,
+    "byEngine": {
+      "Python": 10,
+      "JAR": 110,
+      "JSON": 16,
+      "JS": 15,
+      "XML": 1
+    },
+    "tested": 26,
+    "passed": 10,
+    "rejected": 16,
+    "unverified": 126,
+    "hd": 9,
+    "smoothHd": 3,
+    "titlesTested": 77,
+    "titlesDecoded": 27,
+    "reasons": {
+      "noDirectMedia": 10,
+      "clientTool": 3,
+      "timeout": 5,
+      "noCatalog": 58,
+      "initError": 28,
+      "sensitiveConfig": 2,
+      "loadError": 11,
+      "accountRequired": 8,
+      "noPlayback": 16,
+      "http4xx": 1
+    }
+  },
   "channels": 317,
   "lines": 329,
-  "playlists": {
-    "央视卫视": 271,
-    "中文频道": 202,
-    "仓库 M3U": 514,
-    "仓库 TXT": 202,
-    "地区频道": 430
-  },
   "customLines": 0,
   "liveCheck": {
     "mode": "full",
@@ -37,5 +62,13 @@
     },
     "hd": 279,
     "smoothHd": 154
-  }
+  },
+  "playlists": {
+    "央视卫视": 271,
+    "中文频道": 202,
+    "仓库 M3U": 514,
+    "仓库 TXT": 202,
+    "地区频道": 430
+  },
+  "liveRevision": "a374d1244fe803ba4f6bc873b5157a8d90285bfe"
 }
