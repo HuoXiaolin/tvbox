@@ -8,12 +8,7 @@
     {"name": "仓库 TXT", "url": "./list.txt"},
     {"name": "地区频道", "url": "./tvboxtv.txt"}
   ],
-  "cmsHosts": [
-    "xkykmovie.com", "cj.lziapi.com", "suoniapi.com", "api.ukuapi.com",
-    "jszyapi.com", "api.apibdzy.com", "bfzyapi.com", "api.juliang.live",
-    "api.wujinapi.com", "caiji.moduapi.cc", "360zy.com", "api.zuidapi.com"
-  ],
-  "preferredSite": "量子",
+  "vodCheck": {"titles": 3, "minDecoded": 2, "timeoutSeconds": 18},
   "liveCheck": {
     "workers": 20,
     "perHost": 3,
@@ -22,7 +17,7 @@
   "excludeGroups": ["DJ音乐", "历届春晚", "纪录片频道", "斗鱼"],
   "excludeSites": [],
   "extraSites": [],
-  "minCms": 3,
+  "minCms": 1,
   "minChannels": 10,
   "maxLinesPerChannel": 5
 }

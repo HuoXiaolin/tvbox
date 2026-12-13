@@ -1,0 +1,127 @@
+"""Launch anonymous test clients on a temporary, read-only GitHub-hosted runner."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent / "guest"
+IMAGE = "tvbox-vod-trial"
+LIMIT = 128 * 1024
+
+
+def android(sites, work, jar):
+    assets = work / "assets"
+    assets.mkdir(parents=True)
+    (assets / "spider.jar").write_bytes(jar)
+    (assets / "sites.json").write_text(json.dumps(sites, ensure_ascii=False), encoding="utf8")
+    subprocess.run(["bash", str(HERE / "android.sh"), str(work)], timeout=1050, check=True)
+    result = json.loads((work / "guest.json").read_text(encoding="utf8"))
+    if not isinstance(result, dict) or any(site["key"] not in result for site in sites):
+        raise RuntimeError("Android 测试未完成")
+    if all(r.get("reason") == "loadError" for r in result.values()):
+        raise RuntimeError("Android 插件未能加载")
+    return result
+
+
+def run_script(job):
+    i, site, scripts, network, name = job
+    label = "vod-test-%d" % i
+    engine = ["node", "js_trial.mjs"] if name.endswith(".js") else ["python", "python_trial.py"]
+    command = [
+        "docker", "run", "--rm", "--name", label, "--log-driver=none",
+        "--network", "container:" + network, "--user=65534:65534", "--read-only",
+        "--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=64",
+        "--cpus=0.75", "--memory=256m", "--tmpfs=/tmp:rw,noexec,nosuid,size=12m",
+        "--mount", f"type=bind,source={scripts},target=/check/scripts,readonly",
+        IMAGE, "timeout", "-k", "2", "35", *engine, "/check/scripts/" + name,
+    ]
+    try:
+        with tempfile.TemporaryFile() as out:
+            proc = subprocess.run(command, timeout=45, stdout=out, stderr=subprocess.DEVNULL)
+            if proc.returncode == 124:
+                return {"reason": "timeout"}
+            if proc.returncode == 125:
+                raise RuntimeError("脚本隔离环境不可用")
+            out.seek(max(0, out.tell() - LIMIT))
+            value = json.loads(out.read().rsplit(b"\nTVBOX_TRIAL=", 1)[1].splitlines()[0])
+            if not isinstance(value, dict):
+                raise ValueError
+            return value
+    except subprocess.TimeoutExpired:
+        subprocess.run(["docker", "stop", "-t", "1", label], capture_output=True, timeout=10)
+        return {"reason": "timeout"}
+    except (IndexError, ValueError, RecursionError):
+        return {"reason": "runtimeError"}
+
+
+def scripts(sites, work, base, tree, download):
+    work.mkdir()
+    subprocess.run(["docker", "build", "-q", "-t", IMAGE, str(HERE)], check=True, timeout=300)
+    jobs, result = [], {}
+    imports = {"lib/dual.js", "lib/gbk.js", "js/_shanglei.js"}
+    for i, site in enumerate(sites):
+        path = unquote(site["api"].removeprefix(base))
+        if (not site["api"].startswith(base) or path not in tree or
+                not re.fullmatch(r"(js|py)/[\w .-]+\.(?:py|js)", path)):
+            result[site["key"]] = {"reason": "unsupported"}
+            continue
+        imports.add(path)
+        jobs.append((i, site, path))
+
+    def copy(name):
+        if name not in tree:
+            return
+        from urllib.parse import quote
+        file = work / name
+        file.parent.mkdir(exist_ok=True)
+        file.write_bytes(download(base + quote(name), 3*1024*1024))
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(copy, sorted(imports)))
+    # Egress rules apply inside an empty container's network namespace only.
+    net = subprocess.check_output(["docker", "run", "-d", "--rm", "--cap-drop=ALL", "--read-only",
+                                   IMAGE, "sleep", "900"], text=True).strip()
+    try:
+        pid = subprocess.check_output(["docker", "inspect", "-f", "{{.State.Pid}}", net], text=True).strip()
+        prefix = ["sudo", "nsenter", "-t", pid, "-n", "--"]
+        rules = ["*filter", ":OUTPUT DROP [0:0]", "-A OUTPUT -p udp --dport 53 -j ACCEPT"]
+        for block in ("0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "168.63.129.16/32",
+                      "169.254.0.0/16", "172.16.0.0/12", "192.168.0.0/16", "198.18.0.0/15", "224.0.0.0/3"):
+            rules.append(f"-A OUTPUT -d {block} -j REJECT")
+        rules += ["-A OUTPUT -p tcp -m multiport --dports 80,443 -j ACCEPT", "COMMIT", ""]
+        subprocess.run(prefix + ["iptables-restore"], text=True, input="\n".join(rules), check=True)
+        subprocess.run(prefix + ["ip6tables", "-P", "OUTPUT", "DROP"], check=True)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            tasks = [(i, site, work, net, path) for i, site, path in jobs]
+            for (_, site, _), reply in zip(jobs, pool.map(run_script, tasks)):
+                result[site["key"]] = reply
+    finally:
+        subprocess.run(["docker", "stop", "-t", "1", net], capture_output=True, timeout=15)
+    return result
+
+
+def collect(items, base, tree, jar, download):
+    if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted":
+        raise RuntimeError("扩展试播需使用 GitHub 托管的临时运行器")
+    eligible = [(row, site) for row, site in items if site.get("type") == 3 and "reason" not in row]
+    jars = [s for r, s in eligible if r["engine"] == "JAR"]
+    files = [s for r, s in eligible if r["engine"] in ("JS", "Python")]
+    results = {}
+    with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=2) as pool:
+        tasks = []
+        if jars:
+            tasks.append(pool.submit(android, jars, Path(tmp)/"device", jar))
+        if files:
+            tasks.append(pool.submit(scripts, files, Path(tmp)/"scripts", base, tree, download))
+        for task in tasks:
+            results.update(task.result())
+    if any(s["key"] not in results for _, s in eligible):
+        raise RuntimeError("扩展检查有遗漏")
+    print("扩展测试", len(eligible), "项，取得媒体候选",
+          sum(bool(r.get("examples")) for r in results.values()), flush=True)
+    return results

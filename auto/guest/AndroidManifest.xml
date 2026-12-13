@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="tvbox.check">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="33"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <application android:debuggable="true" android:usesCleartextTraffic="true" android:allowBackup="false">
+        <activity android:name=".Probe" android:exported="true"/>
+    </application>
+</manifest>

@@ -78,10 +78,15 @@ def connect(url, deadline):
     raise last
 
 
-def fetch(url, deadline, limit=CHUNK, byte_range=None):
+def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers=None):
     """Follow a bounded number of redirects. Validate every hop including media URLs."""
     start = time.monotonic()
-    headers = {"User-Agent": "TVBoxSubscription/2.0", "Accept-Encoding": "identity"}
+    public = {"User-Agent": "TVBoxSubscription/2.0", "Accept-Encoding": "identity"}
+    for k, v in (headers or {}).items():
+        if (k.lower() in ("user-agent", "referer") and isinstance(v, str)
+                and len(v) <= 512 and v.isascii() and v.isprintable()):
+            public[k.title()] = v
+    headers = public
     if byte_range:
         offset, length = byte_range
         limit = min(length, limit)
@@ -102,7 +107,7 @@ def fetch(url, deadline, limit=CHUNK, byte_range=None):
                 if byte_range and (r.status != 206 or not r.getheader("Content-Range", "").startswith(
                         f"bytes {byte_range[0]}-")):
                     raise Rejected("byteRange")
-                if r.getheader("Content-Type", "").lower().startswith(("text/html", "application/json")):
+                if not catalog and r.getheader("Content-Type", "").lower().startswith(("text/html", "application/json")):
                     raise Rejected("notMedia")
                 size = byte_range[1] if byte_range else (r.length or 0)
                 data = bytearray()

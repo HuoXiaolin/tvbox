@@ -2,21 +2,30 @@ name: TVBox 自动订阅
 
 on:
   workflow_dispatch:
+    inputs:
+      vod_only:
+        description: 只重测点播，沿用最近一次已验证的直播列表
+        type: boolean
+        default: false
+      preview:
+        description: 仅检测，暂不发布
+        type: boolean
+        default: false
   schedule:
     - cron: '23 18 * * *' # 02:23 Asia/Shanghai
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: tvbox-feed
   cancel-in-progress: false
 
 jobs:
-  publish:
+  test:
     if: github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       FEED: tvbox-feed
@@ -55,11 +64,16 @@ jobs:
             git -C "$dest" remote add origin "$remote"
           fi
 
-      - name: 更新点播与直播，检查质量
+      - name: 隔离试播并验证订阅
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+          VOD_ONLY: ${{ inputs.vod_only }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 -u auto/update.py --output "$RUNNER_TEMP/feed"
+          args=()
+          if [[ "$VOD_ONLY" == true ]]; then args+=(--vod-only); fi
+          python3 -u auto/update.py --output "$RUNNER_TEMP/feed" "${args[@]}"
           {
             echo '### 本次订阅检查'
             echo '~~~json'
@@ -67,14 +81,57 @@ jobs:
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: 交付已验证的配置文件
+        if: ${{ !inputs.preview }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checked
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/feed/config.json
+            ${{ runner.temp }}/feed/lite.json
+            ${{ runner.temp }}/feed/live.txt
+            ${{ runner.temp }}/feed/live.m3u
+            ${{ runner.temp }}/feed/status.json
+            ${{ runner.temp }}/feed/quality.json
+            ${{ runner.temp }}/feed/vod-quality.json
+
+  publish:
+    needs: test
+    if: ${{ !inputs.preview }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - name: 获取本次全检产物
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: checked
+          path: ${{ runner.temp }}/checked
       - name: 只在内容变化时发布
         env:
           GH_TOKEN: ${{ github.token }}
+          FEED: tvbox-feed
         shell: bash
         run: |
           set -euo pipefail
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          ref=$(git ls-remote --heads "$remote" "refs/heads/$FEED")
+          if [[ -n "$ref" ]]; then
+            git clone -q --depth=1 --single-branch -b "$FEED" "$remote" "$RUNNER_TEMP/feed"
+          else
+            git init -q -b "$FEED" "$RUNNER_TEMP/feed"
+            git -C "$RUNNER_TEMP/feed" remote add origin "$remote"
+          fi
           cd "$RUNNER_TEMP/feed"
-          git add -- config.json lite.json live.txt live.m3u status.json quality.json
+          for f in config.json lite.json live.txt live.m3u status.json quality.json vod-quality.json; do
+            test -s "$RUNNER_TEMP/checked/$f"
+            test ! -L "$f"
+            cp "$RUNNER_TEMP/checked/$f" "$f"
+          done
+          git add -- config.json lite.json live.txt live.m3u status.json quality.json vod-quality.json
           if git diff --cached --quiet; then
             echo '订阅内容没有变化，保留现有版本。'
             exit 0

@@ -10,9 +10,10 @@ import subprocess
 import tempfile
 import time
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote
 from urllib.request import build_opener, HTTPRedirectHandler, Request
-import xml.etree.ElementTree as ET
+import guests
+import vod
 
 from channels import order, parse_playlist, playlists, usable_url
 from streamcheck import rank_sources
@@ -85,28 +86,7 @@ def verify_jar(config, base):
     jar = download(url, 12*MiB)
     if not jar.startswith(b"PK") or hashlib.md5(jar, usedforsecurity=False).hexdigest() != digest.lower():
         raise ValueError("spider.jar 与配置校验值不一致")
-    return hashlib.sha256(jar).hexdigest()
-
-
-def cms_ok(kind, data):
-    if kind == 1:
-        doc = json.loads(data)
-        return bool(isinstance(doc, dict) and isinstance(doc.get("class"), list) and
-                    doc["class"] and isinstance(doc.get("list"), list) and
-                    any(isinstance(row, dict) and row.get("vod_name") and row.get("vod_id")
-                        for row in doc["list"]))
-    if kind == 0 and b"<!DOCTYPE" not in data.upper():
-        doc = ET.fromstring(data)
-        return doc.find(".//ty") is not None and doc.find(".//video/name") is not None
-    return False
-
-
-def probe(site):
-    try:
-        return cms_ok(site["type"], download(site["api"], 2*MiB))
-    except Exception as exc:
-        print("点播检查未通过", site["key"], type(exc).__name__)
-        return False
+    return jar
 
 
 def contains_credentials(value):
@@ -120,25 +100,6 @@ def contains_credentials(value):
     if isinstance(value, list):
         return any(map(contains_credentials, value))
     return False
-
-
-def prepare_sites(sites, settings, pool):
-    checked, plugins, keys = [], [], set()
-    for site in settings["extraSites"] + sites:
-        key, name, api = (site.get(k) for k in ("key", "name", "api"))
-        if not all(isinstance(s, str) and s.strip() for s in (key, name, api)):
-            continue
-        if key in keys or key in settings["excludeSites"] or contains_credentials(site):
-            continue
-        keys.add(key)
-        if site.get("type") == 3:
-            plugins.append(site)
-        elif (site.get("type") in (0, 1) and api.startswith("https://") and usable_url(api)
-              and urlsplit(api).hostname in settings["cmsHosts"] and urlsplit(api).port in (None, 443)):
-            checked.append(site)
-    cms = [s for s, ok in zip(checked, pool.map(probe, checked)) if ok]
-    cms.sort(key=lambda s: s["key"] != settings["preferredSite"])
-    return cms, plugins
 
 
 def get_lines(source):
@@ -157,8 +118,10 @@ def check_counts(status, settings, previous=None):
     for field, minimum in (("cms", settings["minCms"]), ("channels", settings["minChannels"]),
                            ("sites", settings["minCms"]), ("lines", settings["minChannels"])):
         # Pre-migration counts included untested URLs and cannot be used as a baseline.
-        comparable = previous and (field in ("cms", "sites") or
-                                   previous.get("liveCheck", {}).get("mode") == "full")
+        if field in ("cms", "sites"):
+            comparable = previous and previous.get("vodCheck", {}).get("mode") == "playback"
+        else:
+            comparable = previous and previous.get("liveCheck", {}).get("mode") == "full"
         if status[field] < minimum or (comparable and status[field] < 0.6 * previous[field]):
             raise ValueError(f"{field} 数量异常 ({status[field]})，保留已发布版本")
 
@@ -167,7 +130,26 @@ def dumps(doc):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
-def build(settings, target, previous):
+def build_live(settings, base, tree):
+    sources = resolve(settings["playlists"], base, tree)
+    custom = list(parse_playlist((HERE / "extra.txt").read_text(encoding="utf-8-sig")))
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
+                 for rows in pool.map(get_lines, sources)]
+    ranked, stats, report = rank_sources([custom] + lists, settings)
+    txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
+    report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
+    rows = list(parse_playlist(txt))
+    if (len(rows) != lines or rows != list(parse_playlist(m3u)) or
+            [hashlib.sha256(url.encode()).hexdigest()[:16] for _, _, url in rows] !=
+            [item["id"] for item in report]):
+        raise ValueError("两种直播格式与测速结果的线路顺序不一致")
+    counts = {"channels": channels, "lines": lines, "customLines": len(custom), "liveCheck": stats,
+              "playlists": {src["name"]: len(rows) for src, rows in zip(sources, lists)}}
+    return counts, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
+
+
+def build(settings, target, previous, *, vod_only=False):
     if not re.fullmatch(REPO, target):
         raise ValueError("目标仓库格式无效")
     upstream = settings["upstream"]
@@ -175,51 +157,56 @@ def build(settings, target, previous):
     base = f"{RAW}{upstream}/{sha}/"
     dest = f"{RAW}{target}/{FEED_BRANCH}/"
     config = json.loads(download(base + "jsm.json").decode("utf-8-sig"))
-    del config["lives"]
+    config.pop("lives", None)
     config = resolve(config, base, tree)
-    jar_sha = verify_jar(config, base)
-    sources = resolve(settings["playlists"], base, tree)
-    custom = list(parse_playlist((HERE / "extra.txt").read_text(encoding="utf-8-sig")))
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
-                 for rows in pool.map(get_lines, sources)]
-        cms, plugins = prepare_sites(config["sites"], settings, pool)
-    ranked, stats, report = rank_sources([custom] + lists, settings)
-    txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
-    report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
+    jar = verify_jar(config, base)
+    items = vod.classify(config["sites"], settings, contains_credentials)
+    runtime = guests.collect(items, base, tree, jar, download)
+    retained, stats, report = vod.assess(items, settings, runtime)
+    cms = [s for s in retained if s["type"] in (0, 1)]
+    if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
+        raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
+    if vod_only:
+        if not previous or previous.get("liveCheck", {}).get("mode") != "full":
+            raise ValueError("没有已验证的直播版本，请先完整运行")
+        counts = {field: previous[field] for field in ("channels", "lines", "customLines",
+                                                        "liveCheck", "playlists")}
+        counts["liveRevision"] = previous.get("liveRevision", previous["revision"])
+        files = {}
+    else:
+        counts, files = build_live(settings, base, tree)
+        counts["liveRevision"] = sha
     status = {
         "repository": target, "upstream": upstream, "revision": sha,
-        "jarSha256": jar_sha, "sites": len(cms) + len(plugins), "cms": len(cms),
-        "channels": channels, "lines": lines,
-        "playlists": {src["name"]: len(rows) for src, rows in zip(sources, lists)},
-        "customLines": len(custom), "liveCheck": stats
+        "jarSha256": hashlib.sha256(jar).hexdigest(), "sites": len(retained),
+        "cms": len(cms), "vodCheck": stats, **counts
     }
     print(dumps(status))
     check_counts(status, settings, previous)
     lives = [{"name": "自动更新 · 电视直播", "type": 0, "url": dest + "live.txt",
               "playerType": 1, "timeout": 15}]
-    config.update(sites=cms + plugins, lives=lives)
+    config.update(sites=retained, lives=lives)
+    if not any(s["type"] == 3 for s in retained):
+        config.pop("spider", None)
     if contains_credentials(config):
         raise ValueError("配置含疑似凭据，停止发布")
-    # Only copy data fields into the no-plugin profile.
-    safe_keys = ("name", "type", "key", "api", "categories", "searchable", "quickSearch", "filterable")
+    safe_keys = ("name", "type", "key", "api", "categories", "searchable", "quickSearch",
+                 "filterable", "playerType")
     lite = {"sites": [{k: s[k] for k in safe_keys if k in s} for s in cms],
             "lives": lives, "parses": [], "flags": [], "ads": []}
-    files = {"config.json": dumps(config), "lite.json": dumps(lite), "quality.json": dumps(report),
-             "live.m3u": m3u, "live.txt": txt, "status.json": dumps(status)}
+    if [s["key"] for s in retained] != [r["key"] for r in report if r["state"] == "passed"]:
+        raise ValueError("点播排序不一致")
+    files.update({"config.json": dumps(config), "lite.json": dumps(lite),
+                  "vod-quality.json": dumps(report), "status.json": dumps(status)})
     for data in files.values():
         if len(data.encode()) > 8*MiB or "\x00" in data:
             raise ValueError("生成文件无效")
-    rows = list(parse_playlist(txt))
-    if (len(rows) != lines or rows != list(parse_playlist(m3u)) or
-            [hashlib.sha256(url.encode()).hexdigest()[:16] for _, _, url in rows] !=
-            [item["id"] for item in report]):
-        raise ValueError("两种直播格式与测速结果的线路顺序不一致")
     return files
 
 
 def main():
     parser = argparse.ArgumentParser(description="更新 TVBox 双端订阅")
+    parser.add_argument("--vod-only", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repository", default=os.getenv("GITHUB_REPOSITORY", "HuoXiaolin/tvbox"))
     args = parser.parse_args()
@@ -229,7 +216,7 @@ def main():
     previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     if previous and previous["repository"] != args.repository:
         raise ValueError("已有成品属于其他仓库")
-    files = build(settings, args.repository, previous)
+    files = build(settings, args.repository, previous, vod_only=args.vod_only)
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (out / name).write_text(data, encoding="utf-8", newline="\n")

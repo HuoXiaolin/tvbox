@@ -16,7 +16,7 @@ def seconds(text):
     return int(h)*3600 + int(m)*60 + float(s)
 
 
-def dash_segments(sample):
+def dash_segments(sample, vod=False):
     if b"<!DOCTYPE" in sample.body.upper():
         raise Rejected("invalidMedia")
     try:
@@ -25,7 +25,8 @@ def dash_segments(sample):
         raise Rejected("invalidMedia") from exc
     for elem in root.iter():
         elem.tag = elem.tag.rsplit("}", 1)[-1]
-    if root.get("type") != "dynamic":
+    dynamic = root.get("type") == "dynamic"
+    if not dynamic and not vod:
         raise Rejected("recorded")
     period = root.findall("Period")[-1]
     choices = []
@@ -58,7 +59,7 @@ def dash_segments(sample):
         first = urljoin(base, init.get("sourceURL")), None
         length = int(segment_list.get("duration", 0)) / max(1, int(segment_list.get("timescale", 1)))
         return [(urljoin(base, s.attrib["media"]), length, None, first)
-                for s in segment_list.findall("SegmentURL")[-3:]], rate
+                for s in segment_list.findall("SegmentURL")[slice(-3, None) if dynamic else slice(3)]], rate
 
     def expand(pattern, n=0, t=0):
         text = pattern.replace("$RepresentationID$", rep.get("id", "")).replace("$Bandwidth$", str(rate))
@@ -78,16 +79,21 @@ def dash_segments(sample):
             count = 1 + int(s.get("r", 0))
             if count <= 0 or d <= 0:
                 raise Rejected("dashTiming")
-            for i in range(max(0, count-3), count):
+            for i in (range(max(0, count-3), count) if dynamic else range(min(3, count))):
                 points.append((number+i, t+i*d, d/scale))
+            if not dynamic and len(points) >= 3:
+                points = points[:3]
+                break
             points = points[-3:]
             number, t = number+count, t+count*d
     else:
         duration = int(attrs["duration"])
         if duration <= 0:
             raise Rejected("dashTiming")
-        start = datetime.fromisoformat(root.attrib["availabilityStartTime"].replace("Z", "+00:00"))
-        elapsed = time.time() - start.timestamp() - seconds(period.get("start", "PT0S"))
-        count = int(elapsed * scale / duration)
+        count = 3
+        if dynamic:
+            start = datetime.fromisoformat(root.attrib["availabilityStartTime"].replace("Z", "+00:00"))
+            elapsed = time.time() - start.timestamp() - seconds(period.get("start", "PT0S"))
+            count = int(elapsed * scale / duration)
         points = [(number+i, i*duration, duration/scale) for i in range(max(0, count-3), count)]
     return [(expand(attrs["media"], n, t), length, None, first) for n, t, length in points], rate

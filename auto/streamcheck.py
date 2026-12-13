@@ -33,7 +33,7 @@ class Result:
     @property
     def smooth(self):
         # Continuous HTTP sources can be paced by a live encoder.
-        target = 1.25 if self.kind in ("HLS", "DASH") else 0.95
+        target = 1.25 if self.kind in ("HLS", "DASH", "mov") else 0.95
         return self.margin >= target and self.startup_ms <= 4000
 
     def priority(self):
@@ -90,11 +90,11 @@ def parse_range(value, previous=0):
     return result
 
 
-def parse_hls(sample):
+def parse_hls(sample, vod=False):
     lines = [l.strip() for l in sample.body.decode("utf-8-sig").splitlines() if l.strip()]
     if not lines or lines[0] != "#EXTM3U":
         raise Rejected("notMedia")
-    if "#EXT-X-ENDLIST" in lines or "#EXT-X-PLAYLIST-TYPE:VOD" in lines:
+    if not vod and ("#EXT-X-ENDLIST" in lines or "#EXT-X-PLAYLIST-TYPE:VOD" in lines):
         raise Rejected("recorded")
     variants, segments = [], []
     variant = duration = init = span = None
@@ -138,19 +138,23 @@ def result(width, height, speed, first, start, margin, kind):
                   round(margin, 3), kind)
 
 
-def measure_segments(segments, start, deadline, bandwidth=0, kind="HLS"):
+def measure_segments(segments, start, deadline, bandwidth=0, kind="HLS", *, vod=False, headers=None):
     if len(segments) < 2:
         raise Rejected("tooFewSegments")
     # The last entry may still be propagating to the CDN.
-    pair = segments[-3:-1] if len(segments) >= 3 else segments[-2:]
+    if vod:
+        # Probe the start and the body of the programme, not just a pre-roll.
+        pair = (segments[0], segments[len(segments)//2])
+    else:
+        pair = segments[-3:-1] if len(segments) >= 3 else segments[-2:]
     if (pair[0][0], pair[0][2]) == (pair[1][0], pair[1][2]):
         raise Rejected("repeatedSegment")
     maps, sizes, speeds, ratios = {}, [], [], []
     first_byte, previous = None, None
     for url, duration, span, init in pair:
         if init and init not in maps:
-            maps[init] = fetch(init[0], deadline, limit=128*1024, byte_range=init[1]).body
-        piece = fetch(url, deadline, byte_range=span)
+            maps[init] = fetch(init[0], deadline, limit=128*1024, byte_range=init[1], headers=headers).body
+        piece = fetch(url, deadline, byte_range=span, headers=headers)
         first_byte = first_byte or piece.first_byte
         if piece.body == previous:
             raise Rejected("repeatedSegment")
@@ -173,39 +177,43 @@ def measure_segments(segments, start, deadline, bandwidth=0, kind="HLS"):
     return result(width, height, min(speeds), first_byte, start, min(ratios), kind)
 
 
-def measure(sample, start, deadline, depth=0, bandwidth=0):
+def measure(sample, start, deadline, depth=0, bandwidth=0, *, vod=False, headers=None):
     data = sample.body.lstrip(b"\xef\xbb\xbf \r\n\t")
     if data.startswith(b"#EXTM3U"):
-        variants, segments = parse_hls(sample)
+        variants, segments = parse_hls(sample, vod)
         if not variants:
-            return measure_segments(segments, start, deadline, bandwidth)
+            return measure_segments(segments, start, deadline, bandwidth, vod=vod, headers=headers)
         if depth >= 2:
             raise Rejected("playlistLoop")
         # Keep the original adaptive URL; test the highest rendition, with one fallback.
         for _, rate, child in variants[:2]:
             try:
-                return measure(fetch(child, deadline), start, deadline, depth+1, rate)
+                return measure(fetch(child, deadline, limit=2*CHUNK if vod else CHUNK, headers=headers),
+                               start, deadline, depth+1, rate, vod=vod, headers=headers)
             except (OSError, Rejected, ValueError, http.client.HTTPException) as exc:
                 last = exc
         raise last
     if b"<MPD" in data[:2048]:
         from dash import dash_segments
-        segments, bandwidth = dash_segments(sample)
-        return measure_segments(segments, start, deadline, bandwidth, "DASH")
+        segments, bandwidth = dash_segments(sample, vod=vod)
+        return measure_segments(segments, start, deadline, bandwidth, "DASH", vod=vod, headers=headers)
     fmt = media_format(sample.body)
     width, height, duration = decode(sample.body, fmt, deadline)
-    if duration <= 0 or not sample.midpoint:
+    if duration <= 0 or (not sample.midpoint and not (vod and len(sample.body) >= 65536)):
         raise Rejected("tooShort")
+    if not sample.midpoint:
+        return result(width, height, sample.bps, sample.first_byte, start, duration/sample.seconds, fmt)
     slow_half = max(sample.midpoint, sample.seconds-sample.midpoint, 0.001)
     return result(width, height, len(sample.body)*4 / slow_half, sample.first_byte,
                   start, duration / sample.seconds, fmt)
 
 
-def check_url(url, seconds):
+def check_url(url, seconds, *, vod=False, headers=None):
     start = time.monotonic()
     deadline = start + seconds
     try:
-        return measure(fetch(url, deadline, limit=2*CHUNK), start, deadline)
+        return measure(fetch(url, deadline, limit=2*CHUNK, headers=headers),
+                       start, deadline, vod=vod, headers=headers)
     except Rejected as exc:
         return str(exc)
     except (TimeoutError, subprocess.TimeoutExpired):

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from channels import parse_playlist, playlists, usable_url
 import update
+import vod
 import streamcheck
 
 
@@ -56,16 +57,10 @@ class Feeds(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update.resolve(bad, root, files)
 
-    def test_cms_shape(self):
-        self.assertTrue(update.cms_ok(1, b'{"class":[1],"list":[{"vod_name":"OK","vod_id":1}]}'))
-        self.assertTrue(update.cms_ok(0, b'<rss><ty/><video><name>OK</name></video></rss>'))
-        self.assertFalse(update.cms_ok(1, b'{"list":[],"class":[]}'))
-        self.assertFalse(update.cms_ok(0, b'<html><body>Login</body></html>'))
-
     def test_empty_or_sudden_drop(self):
         settings = {"minCms": 3, "minChannels": 80}
         state = {"cms": 10, "sites": 130, "channels": 500, "lines": 1000,
-                 "liveCheck": {"mode": "full"}}
+                 "liveCheck": {"mode": "full"}, "vodCheck": {"mode": "playback"}}
         update.check_counts(state, settings, state)
         for field in ("cms", "sites", "channels", "lines"):
             with self.assertRaises(ValueError):
@@ -93,8 +88,8 @@ class Feeds(unittest.TestCase):
         fixtures = {"jsm.json": json.dumps(conf).encode(), "spider.jar": jar,
                     "vod": b'{"class":[1],"list":[{"vod_id":11,"vod_name":"Demo"}]}',
                     "list.txt": b'TV,#genre#\nExample,https://video.example/channel'}
-        settings = dict(upstream="source/tvbox", branch="master", cmsHosts=["api.example"],
-                        preferredSite="", minCms=1, minChannels=1, maxLinesPerChannel=3,
+        settings = dict(upstream="source/tvbox", branch="master",
+                        vodCheck=dict(minDecoded=2, timeoutSeconds=12, titles=3), minCms=1, minChannels=1, maxLinesPerChannel=3,
                         playlists=[dict(name="test", url="./list.txt")], liveCheck={},
                         excludeGroups=[], excludeSites=[], extraSites=[])
         def data(url, *_):
@@ -102,7 +97,12 @@ class Feeds(unittest.TestCase):
         tree = {"js/test.js", "jar/spider.jar", "list.txt"}
         def checked(urls, options):
             return {url: streamcheck.Result(1280, 720, 6, 500, 2, "HLS") for url in urls}
-        with patch.object(update, "snapshot", return_value=("abc", tree)), \
+        inputs = [[{"url": "https://media.example/test"}]]
+        with patch("guests.collect", return_value={"js": {"examples": inputs}}), \
+                patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", return_value=inputs), \
+                patch("vod.check_url", return_value=streamcheck.Result(1280, 720, 6, 500, 2, "HLS")), \
+                patch.object(update, "snapshot", return_value=("abc", tree)), \
                 patch.object(streamcheck, "inspect_all", side_effect=checked), \
                 patch.object(update, "download", side_effect=data):
             result = update.build(settings, "person/tvbox", None)

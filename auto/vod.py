@@ -1,0 +1,239 @@
+"""Anonymous, end-to-end video-on-demand checks. Never publish episode URLs."""
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+import http.client
+import json
+import re
+import shutil
+import statistics
+import time
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+import xml.etree.ElementTree as ET
+
+from channels import usable_url
+from media_http import Rejected, fetch
+from streamcheck import Result, check_url
+
+TOOLS = {"csp_Config", "csp_LocalFile", "csp_Push"}
+ACCOUNT = {"csp_PanAli", "csp_PanQuark", "csp_PanUC", "csp_PanBaidu", "csp_PanXunlei",
+           "csp_PanGuangya", "csp_PanTianyi", "csp_Pan123"}
+REASONS = {"noCatalog", "noEpisodes", "noDirectMedia", "timeout", "runtimeError",
+           "clientRequired", "noVideo", "unsupported", "loadError", "initError"}
+
+
+def address(url, **query):
+    p = urlsplit(url)
+    old = dict(parse_qsl(p.query, keep_blank_values=True))
+    old.update(query)
+    return urlunsplit((p.scheme, p.netloc, p.path, urlencode(old), ""))
+
+
+def catalog(data, kind):
+    if kind == 0:
+        if b"<!DOCTYPE" in data.upper():
+            raise Rejected("invalidXml")
+        root = ET.fromstring(data)
+        return [{"id": node.findtext("id"), "name": node.findtext("name"),
+                 "play": "$$$".join(d.text or "" for d in node.findall(".//dd"))}
+                for node in root.findall(".//video")], bool(root.findall(".//ty"))
+    doc = json.loads(data)
+    if not isinstance(doc, dict) or not isinstance(doc.get("list"), list):
+        raise Rejected("invalidJson")
+    return [{"id": item.get("vod_id"), "name": item.get("vod_name"),
+             "play": item.get("vod_play_url")} for item in doc["list"] if isinstance(item, dict)], bool(doc.get("class"))
+
+
+def links(text):
+    if not isinstance(text, str):
+        return []
+    out = []
+    for group in text.split("$$$")[:12]:
+        for item in group.split("#")[:6]:
+            item = item.strip()
+            url = item if item.startswith(("https://", "http://")) else item.partition("$")[2].strip()
+            if not url.startswith(("https://", "http://")) or len(url) > 4096:
+                continue
+            try:
+                path = urlsplit(url).path.lower()
+            except ValueError:
+                continue
+            if path.endswith((".html", ".htm")) or "/share/" in path:
+                continue
+            if url not in out:
+                out.append(url)
+            break
+    out.sort(key=lambda u: not urlsplit(u).path.lower().endswith((".m3u8", ".mp4", ".mpd", ".flv", ".ts")))
+    return out[:2]
+
+
+def cms_examples(site, limit):
+    deadline = time.monotonic()+26
+    def read(**params):
+        url = address(site["api"], **params)
+        data = fetch(url, deadline, limit=4*1024*1024, headers=site.get("header"), catalog=True)
+        return catalog(data.body, site["type"])
+
+    home, classes = read(ac="list", pg=1)
+    ids = list(dict.fromkeys(str(r["id"]) for r in home if r.get("id") and r.get("name")
+                             and re.fullmatch(r"[\w.-]{1,80}", str(r["id"]))))
+    if not ids or not classes:
+        raise Rejected("noCatalog")
+    chosen = ids[:12]
+    docs = home
+    for args in (dict(ac="detail", ids=",".join(chosen)), dict(ac="videolist", pg=1),
+                 dict(ac="detail", ids=chosen[0])):
+        if sum(bool(links(v["play"])) for v in docs) >= limit:
+            break
+        try:
+            more, _ = read(**args)
+            docs = docs + more
+        except (OSError, http.client.HTTPException, Rejected, ValueError, ET.ParseError):
+            continue
+    groups, seen = [], set()
+    for row in docs:
+        media = links(row["play"])
+        if not media or not row["id"] or row["id"] in seen:
+            continue
+        seen.add(row["id"])
+        groups.append([{"url": url, "headers": site.get("header", {})} for url in media])
+        if len(groups) == limit:
+            break
+    if not groups:
+        raise Rejected("noDirectMedia")
+    return groups
+
+
+def score(row):
+    # Median of wall-clock observations, not catalog response time or advertised bitrate.
+    return (row["smoothHd"], row["smooth"], row["hd"],
+            row["decoded"]/row["tested"], row["mbps"], -row["startupMs"], row["height"])
+
+
+def trial(row, examples, options):
+    successes, errors, seen = [], Counter(), set()
+    tested = 0
+    for choices in examples:
+        if not isinstance(choices, list):
+            continue
+        attempted = False
+        for choice in choices[:2]:
+            if not isinstance(choice, dict):
+                continue
+            url = choice.get("url")
+            if (not isinstance(url, str) or not url.startswith(("https://", "http://"))
+                    or len(url) > 4096 or url in seen):
+                continue
+            attempted = True
+            seen.add(url)
+            headers = choice.get("headers")
+            metric = check_url(url, options["timeoutSeconds"], vod=True,
+                               headers=headers if isinstance(headers, dict) else {})
+            if isinstance(metric, Result):
+                successes.append(metric)
+                break
+            errors[metric] += 1
+        tested += int(attempted)
+        if tested >= options["titles"]:
+            break
+    row.update(tested=tested, decoded=len(successes), failures=dict(errors))
+    if not tested:
+        row.update(state="unverified", reason="noDirectMedia")
+        return
+    if len(successes) < min(tested, options["minDecoded"]):
+        row.update(state="rejected", reason="unstable" if successes else "noPlayback")
+        return
+    needed = tested // 2 + 1
+    median = statistics.median
+    row.update(state="passed", mbps=round(median(x.mbps for x in successes), 3),
+               startupMs=round(median(x.startup_ms for x in successes)),
+               height=min(x.height for x in sorted(successes, key=lambda x: -x.height)[:needed]),
+               headroom=round(median(x.margin for x in successes), 3),
+               hd=sum(x.hd for x in successes) >= needed,
+               smooth=sum(x.smooth for x in successes) >= needed,
+               samples=[asdict(x) for x in successes])
+    # Both conditions must hold on the same titles for the highest priority.
+    row["smoothHd"] = sum(x.smooth and x.hd for x in successes) >= needed
+
+
+def evaluate(item, settings, results):
+    row, site = item
+    if "reason" in row:
+        return
+    try:
+        if site["type"] in (0, 1):
+            examples = cms_examples(site, settings["vodCheck"]["titles"])
+        else:
+            response = results.get(site["key"])
+            if not isinstance(response, dict):
+                raise Rejected("runtimeMissing")
+            examples = response.get("examples")
+            if not isinstance(examples, list) or not examples:
+                error = response.get("reason")
+                raise Rejected(error if isinstance(error, str) and error in REASONS else "noDirectMedia")
+        trial(row, examples, settings["vodCheck"])
+    except Rejected as exc:
+        row.update(state="unverified", reason=str(exc))
+    except (OSError, http.client.HTTPException):
+        row.update(state="unverified", reason="catalogNetwork")
+    except (ValueError, KeyError, TypeError, IndexError, ET.ParseError, RecursionError):
+        row.update(state="unverified", reason="invalidCatalog")
+
+
+def classify(sites, settings, has_credentials):
+    seen, items = set(), []
+    for site in settings["extraSites"] + sites:
+        key, name, api = (site.get(k) for k in ("key", "name", "api"))
+        kind = site.get("type")
+        engine = {0: "XML", 1: "JSON"}.get(kind, "unknown")
+        if kind == 3 and isinstance(api, str):
+            engine = "JAR" if api.startswith("csp_") else "JS" if api.endswith(".js") else "Python" if api.endswith(".py") else "unknown"
+        row = {"key": key, "name": name, "engine": engine, "tested": 0, "decoded": 0}
+        items.append((row, site))
+        reason = ""
+        if not all(isinstance(v, str) and v.strip() for v in (key, name, api)):
+            reason = "invalidConfig"
+        elif key in seen or key in settings["excludeSites"]:
+            reason = "excluded"
+        elif api in TOOLS:
+            reason = "clientTool"
+        elif api in ACCOUNT:
+            reason = "accountRequired"
+        elif has_credentials(site):
+            reason = "sensitiveConfig"
+        elif kind in (0, 1):
+            if not usable_url(api):
+                reason = "unsafeUrl"
+        elif kind != 3 or engine == "unknown":
+            reason = "unsupported"
+        if reason:
+            row.update(state="unverified", reason=reason)
+        if isinstance(key, str):
+            seen.add(key)
+    return items
+
+
+def assess(items, settings, results):
+    if not shutil.which("ffprobe"):
+        raise RuntimeError("未找到 FFprobe")
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(lambda item: evaluate(item, settings, results), items))
+    passed = [(r, s) for r, s in items if r.get("state") == "passed"]
+    passed.sort(key=lambda pair: score(pair[0]), reverse=True)
+    for rank, (row, _) in enumerate(passed, 1):
+        row["rank"] = rank
+    rows = [r for r, _ in passed] + [r for r, _ in items if r.get("state") != "passed"]
+    assert len(rows) == len(items)
+    retained = [s for _, s in passed]
+    stats = {
+        "mode": "playback", "candidates": len(items), "evaluated": len(rows),
+        "byEngine": dict(Counter(r["engine"] for r in rows)),
+        "tested": sum(r["tested"] > 0 for r in rows), "passed": len(passed),
+        "rejected": sum(r["state"] == "rejected" for r in rows),
+        "unverified": sum(r["state"] == "unverified" for r in rows),
+        "hd": sum(r["hd"] for r, _ in passed), "smoothHd": sum(r["smoothHd"] for r, _ in passed),
+        "titlesTested": sum(r["tested"] for r in rows), "titlesDecoded": sum(r["decoded"] for r in rows),
+        "reasons": dict(Counter(r["reason"] for r in rows if "reason" in r)),
+    }
+    print("点播检测", json.dumps(stats, ensure_ascii=False), flush=True)
+    return retained, stats, rows
