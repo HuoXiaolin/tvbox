@@ -1,0 +1,3 @@
+# 可选。公开频道可按下面的格式添加，放在这里的线路优先。
+# 分组名,#genre#
+# 频道名,https://example.org/channel.m3u8

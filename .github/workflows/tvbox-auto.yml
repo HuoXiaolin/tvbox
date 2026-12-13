@@ -1,0 +1,81 @@
+name: TVBox 自动订阅
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0,6,12,18 * * *'
+  push:
+    branches: [master]
+    paths:
+      - 'auto/**'
+      - '.github/workflows/tvbox-auto.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tvbox-feed
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      FEED: tvbox-feed
+    steps:
+      - name: 检出更新程序
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /auto/
+          sparse-checkout-cone-mode: false
+
+      - name: 运行离线测试
+        run: python3 -m unittest discover -s auto -v
+
+      - name: 读取上次发布的版本
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/feed"
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          ref=$(git ls-remote --heads "$remote" "refs/heads/$FEED")
+          if [[ -n "$ref" ]]; then
+            git clone -q --depth=1 --single-branch -b "$FEED" "$remote" "$dest"
+            test -f "$dest/status.json"
+          else
+            git init -q -b "$FEED" "$dest"
+            git -C "$dest" remote add origin "$remote"
+          fi
+
+      - name: 更新点播与直播，检查质量
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 auto/update.py --output "$RUNNER_TEMP/feed"
+          {
+            echo '### 本次订阅检查'
+            echo '~~~json'
+            cat "$RUNNER_TEMP/feed/status.json"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 只在内容变化时发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/feed"
+          git add -- config.json lite.json live.txt live.m3u status.json
+          if git diff --cached --quiet; then
+            echo '订阅内容没有变化，保留现有版本。'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -qm "更新 TVBox 订阅 $(date -u +%FT%RZ)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$FEED"

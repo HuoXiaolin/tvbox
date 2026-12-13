@@ -1,0 +1,29 @@
+{
+  "upstream": "qist/tvbox",
+  "branch": "master",
+  "playlists": [
+    {"name": "央视卫视", "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u"},
+    {"name": "中文频道", "url": "https://iptv-org.github.io/iptv/languages/zho.m3u"},
+    {"name": "仓库 M3U", "url": "./list.m3u"},
+    {"name": "仓库 TXT", "url": "./list.txt"},
+    {"name": "地区频道", "url": "./tvboxtv.txt"}
+  ],
+  "cmsHosts": [
+    "xkykmovie.com", "cj.lziapi.com", "suoniapi.com", "api.ukuapi.com",
+    "jszyapi.com", "api.apibdzy.com", "bfzyapi.com", "api.juliang.live",
+    "api.wujinapi.com", "caiji.moduapi.cc", "360zy.com", "api.zuidapi.com"
+  ],
+  "preferredSite": "量子",
+  "hlsSampleHosts": [
+    "fastlive.cctvplus.com", "ali-m-l.cztv.com", "l.cztvcloud.com",
+    "jwcdnqx.hebyun.com.cn", "play-live-hls.jxtvcn.com.cn",
+    "live3.tdm.com.mo", "playtv-live.ifeng.com", "live.astradamy.com",
+    "gcalic.v.myalicdn.com", "idclive.hljtv.com"
+  ],
+  "excludeGroups": ["DJ音乐", "历届春晚", "纪录片频道", "斗鱼"],
+  "excludeSites": [],
+  "extraSites": [],
+  "minCms": 3,
+  "minChannels": 80,
+  "maxLinesPerChannel": 5
+}
