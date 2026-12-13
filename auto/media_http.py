@@ -78,15 +78,22 @@ def connect(url, deadline):
     raise last
 
 
-def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers=None):
-    """Follow a bounded number of redirects. Validate every hop including media URLs."""
-    start = time.monotonic()
-    public = {"User-Agent": "TVBoxSubscription/2.0", "Accept-Encoding": "identity"}
+def playback_headers(headers):
+    public = {}
+    if not isinstance(headers, dict):
+        return public
     for k, v in (headers or {}).items():
         if (k.lower() in ("user-agent", "referer") and isinstance(v, str)
                 and len(v) <= 512 and v.isascii() and v.isprintable()):
             public[k.title()] = v
-    headers = public
+    return public
+
+
+def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers=None):
+    """Follow a bounded number of redirects. Validate every hop including media URLs."""
+    start = time.monotonic()
+    headers = {"User-Agent": "TVBoxSubscription/2.0", "Accept-Encoding": "identity",
+               **playback_headers(headers)}
     if byte_range:
         offset, length = byte_range
         limit = min(length, limit)

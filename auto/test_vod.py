@@ -2,6 +2,7 @@
 import json
 import unittest
 from unittest.mock import patch
+from dash import dash_segments
 from media_http import Rejected, Sample
 import streamcheck as sc
 import update
@@ -78,6 +79,24 @@ class VOD(unittest.TestCase):
         self.assertEqual(play([hd, "timeout", "network"])["state"], "rejected")
         self.assertEqual(play(["timeout"]*3)["state"], "rejected")
         self.assertEqual(play([hd, fast, "timeout"])["state"], "passed")
+
+    def test_static_dash_start_and_middle(self):
+        def parts(source):
+            body = (b'<MPD mediaPresentationDuration="PT2M"><Period>'
+                    b'<AdaptationSet mimeType="video/mp4"><Representation id="A">' + source +
+                    b'</Representation></AdaptationSet></Period></MPD>')
+            sample = Sample("https://video.example/video.mpd", body, 1, 1, len(body))
+            with self.assertRaisesRegex(Rejected, "recorded"):
+                dash_segments(sample)
+            return [s[0].split("/")[-1] for s in dash_segments(sample, vod=True)[0]]
+        template = b'<SegmentTemplate initialization="init" media="$Number$.m4s" '
+        self.assertEqual(parts(template + b'duration="6"/>'), ["1.m4s", "11.m4s"])
+        timeline = (b'><SegmentTimeline><S t="0" d="4" r="2"/><S d="6" r="17"/>'
+                    b'</SegmentTimeline></SegmentTemplate>')
+        self.assertEqual(parts(template + timeline), ["1.m4s", "12.m4s"])
+        entries = b''.join(b'<SegmentURL media="%d"/>' % i for i in range(20))
+        self.assertEqual(parts(b'<SegmentList><Initialization sourceURL="init"/>' +
+                               entries + b'</SegmentList>'), ["0", "10"])
 
     def test_plugin_is_not_implicitly_good(self):
         sites = [{"name": key, "key": key, "api": api, "type": 3}

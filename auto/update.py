@@ -16,6 +16,7 @@ import guests
 import vod
 
 from channels import order, parse_playlist, playlists, usable_url
+from media_http import playback_headers
 from streamcheck import rank_sources
 
 HERE = Path(__file__).resolve().parent
@@ -194,6 +195,9 @@ def build(settings, target, previous, *, vod_only=False):
                  "filterable", "playerType")
     lite = {"sites": [{k: s[k] for k in safe_keys if k in s} for s in cms],
             "lives": lives, "parses": [], "flags": [], "ads": []}
+    for src, dest_site in zip(cms, lite["sites"]):
+        if headers := playback_headers(src.get("header")):
+            dest_site["header"] = headers
     if [s["key"] for s in retained] != [r["key"] for r in report if r["state"] == "passed"]:
         raise ValueError("点播排序不一致")
     files.update({"config.json": dumps(config), "lite.json": dumps(lite),

@@ -81,7 +81,8 @@ class Feeds(unittest.TestCase):
     def test_build_fixture(self):
         jar = b"PK-test"
         md5 = hashlib.md5(jar, usedforsecurity=False).hexdigest()
-        site = {"type": 1, "name": "示例", "key": "cms", "api": "https://api.example/vod"}
+        site = {"type": 1, "name": "示例", "key": "cms", "api": "https://api.example/vod",
+                "header": {"user-agent": "example", "Other": "ignored"}}
         plugin = {"key": "js", "name": "扩展", "type": 3, "api": "./js/test.js"}
         conf = {"sites": [site, site, plugin, {**plugin, "key": "private", "ext": {"token": "test"}}],
                 "spider": "./jar/spider.jar;md5;" + md5, "lives": []}
@@ -110,6 +111,7 @@ class Feeds(unittest.TestCase):
         lite = json.loads(result["lite.json"])
         self.assertEqual([s["key"] for s in full["sites"]], ["cms", "js"])
         self.assertEqual(len(lite["sites"]), 1)
+        self.assertEqual(lite["sites"][0]["header"], {"User-Agent": "example"})
         self.assertNotIn("spider", lite)
         self.assertEqual(lite["lives"], full["lives"])
         self.assertTrue(lite["lives"][0]["url"].endswith("/person/tvbox/tvbox-feed/live.txt"))

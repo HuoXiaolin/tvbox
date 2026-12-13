@@ -5,18 +5,27 @@
 | 使用场景 | 订阅地址 |
 | --- | --- |
 | 免插件版，适合先试播 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/lite.json |
-| 完整版，含上游 JAR、JS 和 Python 站点 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/config.json |
+| 完整版，允许加入试播通过的 JAR、JS 和 Python 站点 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/config.json |
 | 只订阅直播（TXT） | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/live.txt |
 | 只订阅直播（M3U） | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/live.m3u |
 
-[查看更新记录](https://github.com/HuoXiaolin/tvbox/actions/workflows/tvbox-auto.yml) · [查看已发布统计](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/status.json) · [逐条测速结果](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/quality.json) · [成品历史](https://github.com/HuoXiaolin/tvbox/commits/tvbox-feed/)
+[更新记录](https://github.com/HuoXiaolin/tvbox/actions/workflows/tvbox-auto.yml) · [发布统计](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/status.json) · [点播测速](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/vod-quality.json) · [直播测速](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/quality.json) · [成品历史](https://github.com/HuoXiaolin/tvbox/commits/tvbox-feed/)
 
 ## 更新逻辑
 
 - 每天北京时间 02:23 计划执行一次。GitHub 排队时可能延迟。提交文件不会额外触发。需要立即更新时，在 Actions 的「TVBox 自动订阅」页选择 Run workflow，分支选 master。
-- 本仓库是 qist/tvbox 的 Fork。默认跟踪其 master 的 jsm.json、list.m3u、list.txt 和 tvboxtv.txt，免去手动同步 Fork。每次构建固定一个提交，检查相对路径和 spider.jar 的 MD5，把引用转换为同一提交的绝对地址。更新程序不执行这些插件。只在信任上游及扩展时使用完整版，MD5 用于检查文件一致性。
-- 点播只对允许列表中的 HTTPS CMS 接口检查分类与影片列表。免插件版仅保留本次通过的 JSON、XML 站点。完整版还包含插件站点，部分需要客户端有 JS 或 Python 环境。检查结果不代表全片可播。
-- 成品独立写入 tvbox-feed 分支。检测未跑完、点播或直播数低于下限、同一检测方式下关键数量比上次发布减少超过 40% 时，任务失败并保留上次成品。首次切换到全检时不与未验证的直播数量比较。不会强制推送。
+- 默认跟踪 qist/tvbox 的 master 分支。每次构建锁定一个提交，读取 jsm.json、list.m3u、list.txt 和 tvboxtv.txt，检查相对路径和 spider.jar 的 MD5，把引用转换为同一提交的绝对地址。MD5 只检查文件一致性。请在信任上游及扩展时使用完整版。
+- 手动运行时，勾选 vod_only 只重测点播并沿用上次验证的直播列表。勾选 preview 只检测，不发布。日常定时任务同时检查点播和直播。
+- 检测与发布在不同的临时运行器上完成。检测没有仓库写入权限。发布只将七个指定的结果文件写入 tvbox-feed 分支。检测未跑完、点播或直播数低于下限、同一检测方式下关键数量比上次发布减少超过 40% 时，保留上次成品。首次切换到全检时不与未验证的数量比较。
+
+## 点播全量检测
+
+1. 每次遍历上游及自定义配置里的所有站点，包含上一轮未通过的站点。JSON、XML 接口依次检查分类、片单、影片详情和选集地址。JAR 插件在临时安卓模拟器内加载，JS、Python 插件在临时容器内运行。插件试播不传入个人账号或仓库密钥。需登录的网盘、本地文件、推送等条目单独记录，无法匿名验证的项目不进入本次订阅。
+2. 每站取最多 3 部不同影片，每部最多尝试两条候选线路。对支持的 HLS、DASH 视频分别取开头和中段的两个不同分片，每片最多读取 384 KiB。直连文件最多读取开头 768 KiB。使用 FFprobe 解码视频帧，只有片单或网页响应不能通过。需要额外解析、加密或格式不支持的内容可能无法验证。
+3. 有 2 至 3 部样片时至少 2 部要成功解码，只有 1 部时这 1 部必须通过。分片测速取两段中的较慢值。解码高度至少 720 像素算高清。首个媒体字节耗时不超过 4 秒且分片速度至少达到估算码率的 1.25 倍算流畅。站内超过半数实测影片同时满足两项，才归入流畅高清档。
+4. 流畅高清优先，其次优先流畅，再考虑高清。同档按试播成功率、实测下载速度中位数、首包耗时和画面高度排序。完整版按此顺序输出通过的站点，免插件版只取其中的 JSON、XML 接口。试播失败和未能验证的条目均不发布。
+
+在 vod-quality.json 中，rank 对应完整版顺序，tested 和 decoded 分别为该站实测与成功解码的影片数，mbps 和 startupMs 是成功样片的下载速度和首包耗时中位数。rejected 表示试播未达标，unverified 表示未能取得可试播的样片，两种情况都可在 reason 中查看原因。报告不保存临时影片链接。status.json 中 vodCheck 的 evaluated 为遍历条目数，tested 为实际取得媒体地址并发起试播的站点数。全量覆盖站点，影片采用抽样。云端测速受地区和网络影响，无法保证家中全片播放效果。
 
 ## 直播全量检测
 
@@ -32,7 +41,7 @@
 仅编辑 master 分支的 auto 目录。此仓库公开，请勿添加账号、密码、令牌、私有播放地址或其他敏感信息。仅使用有权使用的内容。
 
 - [settings.json](settings.json) 中 upstream 和 branch 选择配置来源。若要只读本 Fork 的源文件，将 upstream 改为 HuoXiaolin/tvbox。
-- preferredSite 设置首选点播站的 key。excludeSites 按 key 排除站点。extraSites 可添加自有站点，JSON 或 XML 接口还需把域名加入 cmsHosts。
+- excludeSites 按 key 排除站点。extraSites 可添加自有站点。vodCheck 中 titles 设置每站抽测影片数，minDecoded 设置通过所需的成功数，timeoutSeconds 设置单条媒体地址的试播超时。
 - [extra.txt](extra.txt) 支持 TVBox 分组 TXT 或 M3U。playlists 可增加公开 HTTPS 列表。excludeGroups 控制不收录的分组。
 - settings.json 的 liveCheck 控制并发数、同一源主机的并发数和单线路超时。maxLinesPerChannel 控制每个频道最多保留几条线路。
 - status.json 中 sites 是完整版站点数，cms 是免插件版站点数，channels 按分组与台名统计，lines 是已发布线路数。liveCheck 下的 checked、passed、rejected、overLimit 分别为已检、通过、剔除和超过每频道上限的数量。hd、smoothHd 统计最终保留的高清、流畅高清线路。
@@ -40,11 +49,10 @@
 
 ## 本地运行
 
-需要 Git、Python 3.11 或更高版本，以及带 ffprobe 的 FFmpeg。在仓库根目录运行以下命令。
+离线测试需要 Python 3.11 或更高版本。安装带 ffprobe 的 FFmpeg 可运行视频帧解码测试。在仓库根目录运行以下命令。上游插件仅在 GitHub 托管的临时环境中试播，完整构建请从 Actions 启动。
 
 ~~~sh
 python -m unittest discover -s auto -v
-python auto/update.py --repository HuoXiaolin/tvbox --output ../tvbox-feed
 ~~~
 
 若复刻到其他公开仓库，工作流会使用运行仓库的实际名称生成直播地址。请相应替换上方链接的仓库名，并检查 [GitHub Actions 的启用状态](https://docs.github.com/zh/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。公开仓库连续 60 天无活动时，GitHub 可能停用定时任务。
