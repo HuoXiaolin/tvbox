@@ -1,5 +1,5 @@
 {
-  "spider": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/jar/spider.jar;md5;8ff7932639139ed592c55aacec6b5bc0",
+  "spider": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/jar/spider.jar;md5;2656d2c42dbc2c3a6e0fa432b688375c",
   "wallpaper": "https://wallpaper-1tg.pages.dev/",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
@@ -248,7 +248,7 @@
       "key": "drpy_js_豆瓣",
       "name": "搜索 • 豆瓣",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E8%B1%86%E7%93%A3.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E8%B1%86%E7%93%A3.js",
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0
@@ -283,7 +283,7 @@
       "key": "新闪雷",
       "name": "新闪雷 • MP4",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
       "header": {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
       }
@@ -309,7 +309,7 @@
       "key": "cupfox_in",
       "name": "茶杯狐 • cupfox.in",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -322,7 +322,7 @@
       "key": "italkbbtv",
       "name": "ITalkBB • 外",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/ITalkBBTV.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/ITalkBBTV.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -332,7 +332,7 @@
       "key": "OleLive",
       "name": "欧乐影院 • 外",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/OleLive.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/OleLive.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -342,7 +342,7 @@
       "key": "华数",
       "name": "华数 • 影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/%E5%8D%8E%E6%95%B0.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/%E5%8D%8E%E6%95%B0.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -352,7 +352,7 @@
       "key": "华谊影视",
       "name": "华谊 • 影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -362,7 +362,7 @@
       "key": "Didahd",
       "name": "嘀嗒影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/Didahd.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/Didahd.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -372,7 +372,7 @@
       "key": "TVB云播",
       "name": "TVB云播",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/TVB%E4%BA%91%E6%92%AD.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/TVB%E4%BA%91%E6%92%AD.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -382,14 +382,14 @@
       "key": "红果短剧",
       "name": "红果 • 短剧",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
       "genre": "shortdrama"
     },
     {
       "key": "jsdb",
       "name": "金陵 • 影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/jsdb.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/jsdb.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -415,7 +415,7 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
-      "ext": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/json/ky4kbgq7b273.json"
+      "ext": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/json/ky4kbgq7b273.json"
     },
     {
       "key": "一起影视",
@@ -450,7 +450,7 @@
       "type": 3,
       "api": "csp_AppV7",
       "ext": {
-        "host": "http://app2.dsx.ac/ndsx.php",
+        "host": "http://appp.dsx.ac/ndsx.php",
         "version": "4.0.6",
         "version_number": "4006",
         "pk_id": "com.qdsj.zxt.hzjc",
@@ -1468,7 +1468,7 @@
       "key": "世界听书",
       "name": "世界 • 听书",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/%E4%B8%96%E7%95%8C%E5%90%AC%E4%B9%A6.py",
       "style": {
         "type": "list"
       }
@@ -1630,7 +1630,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/json/SEJY.json",
+        "json": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/json/SEJY.json",
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
       "style": {
@@ -1647,7 +1647,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/json/XXKT.json",
+        "json": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/json/XXKT.json",
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
       "style": {
@@ -1664,7 +1664,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/json/CZKT.json",
+        "json": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/json/CZKT.json",
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
       "style": {
@@ -1681,7 +1681,7 @@
       "quickSearch": 0,
       "changeable": 0,
       "ext": {
-        "json": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/json/GZKT.json",
+        "json": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/json/GZKT.json",
         "cookie": "http://127.0.0.1:9978/file/TVBox/bili_cookie.txt"
       },
       "style": {
@@ -1720,7 +1720,7 @@
       "key": "Ncat",
       "name": "网飞猫",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/py/Ncat.py",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/py/Ncat.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -1730,49 +1730,49 @@
       "key": "drpy_js_360影视",
       "name": "官源 • 360",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/360%E5%BD%B1%E8%A7%86.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/360%E5%BD%B1%E8%A7%86.js"
     },
     {
       "key": "drpy_js_百忙无果",
       "name": "官源 • 芒果",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E7%99%BE%E5%BF%99%E6%97%A0%E6%9E%9C.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E7%99%BE%E5%BF%99%E6%97%A0%E6%9E%9C.js"
     },
     {
       "key": "drpy_js_腾云驾雾",
       "name": "官源 • 腾讯",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js"
     },
     {
       "key": "drpy_js_奇珍异兽",
       "name": "官源 • 爱奇艺",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js"
     },
     {
       "key": "drpy_js_优酷",
       "name": "官源 • 优酷",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E4%BC%98%E9%85%B7.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E4%BC%98%E9%85%B7.js"
     },
     {
       "key": "drpy_js_去看吧",
       "name": "动漫 • 去看吧",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js"
     },
     {
       "key": "drpy_js_A8音乐",
       "name": "音频 • A8音乐",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/A8%E9%9F%B3%E4%B9%90.js"
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/A8%E9%9F%B3%E4%B9%90.js"
     },
     {
       "key": "drpy_js_DJ音乐",
       "name": "音频 • DJ音乐",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/DJ%E9%9F%B3%E4%B9%90.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/DJ%E9%9F%B3%E4%B9%90.js",
       "changeable": 0,
       "style": {
         "type": "rect",
@@ -1783,14 +1783,14 @@
       "key": "drpy_js_蜻蜓FM",
       "name": "广播 • 蜻蜓FM",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E8%9C%BB%E8%9C%93FM.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E8%9C%BB%E8%9C%93FM.js",
       "changeable": 0
     },
     {
       "key": "drpy_js_博看听书",
       "name": "听书 • 博看听书",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E5%8D%9A%E7%9C%8B%E5%90%AC%E4%B9%A6.js",
       "changeable": 0,
       "style": {
         "type": "rect",
@@ -1801,14 +1801,14 @@
       "key": "drpy_js_酷6网",
       "name": "聚合 • 酷6网",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E9%85%B76%E7%BD%91.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E9%85%B76%E7%BD%91.js",
       "changeable": 0
     },
     {
       "key": "drpy_js_网易公版影像",
       "name": "聚合 • 网易公版",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/1c24f1d0f7bfe083905270c846666f21a5fbd92d/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js",
+      "api": "https://raw.githubusercontent.com/qist/tvbox/a374d1244fe803ba4f6bc873b5157a8d90285bfe/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js",
       "changeable": 0,
       "style": {
         "type": "rect",
