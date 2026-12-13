@@ -29,11 +29,11 @@ class Sample:
         return 8 * len(self.body) / max(0.001, self.seconds)
 
 
-def remaining(deadline):
+def remaining(deadline, maximum=4):
     sec = deadline - time.monotonic()
     if sec <= 0:
         raise TimeoutError
-    return min(4, sec)
+    return min(maximum, sec)
 
 
 def public_address(address):
@@ -47,7 +47,7 @@ def public_address(address):
                                  or ip.is_link_local or ip.is_unspecified)
 
 
-def connect(url, deadline):
+def connect(url, deadline, maximum=4):
     if len(url) > 4096 or "\\" in url or any(ord(c) < 32 or ord(c) == 127 for c in url):
         raise Rejected("unsafeUrl")
     p = urlsplit(url)
@@ -64,12 +64,12 @@ def connect(url, deadline):
     for family, kind, protocol, _, address in sorted(addresses, key=lambda a: a[0] != socket.AF_INET):
         sock = socket.socket(family, kind, protocol)
         try:
-            sock.settimeout(remaining(deadline))
+            sock.settimeout(remaining(deadline, maximum))
             sock.connect(address)
             if tls:
                 sock = TLS.wrap_socket(sock, server_hostname=host)
             cls = http.client.HTTPSConnection if tls else http.client.HTTPConnection
-            conn = cls(host, port, timeout=remaining(deadline))
+            conn = cls(host, port, timeout=remaining(deadline, maximum))
             conn.sock = sock
             return conn, sock, p
         except OSError as exc:
@@ -92,6 +92,7 @@ def playback_headers(headers):
 def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers=None):
     """Follow a bounded number of redirects. Validate every hop including media URLs."""
     start = time.monotonic()
+    maximum = 10 if catalog else 4
     headers = {"User-Agent": "TVBoxSubscription/2.0", "Accept-Encoding": "identity",
                **playback_headers(headers)}
     if byte_range:
@@ -99,7 +100,7 @@ def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers
         limit = min(length, limit)
         headers["Range"] = f"bytes={offset}-{offset+limit-1}"
     for _ in range(5):
-        conn, sock, p = connect(url, deadline)
+        conn, sock, p = connect(url, deadline, maximum)
         try:
             target = quote(p.path or "/", safe="/:@!$&'()*+,;=%-._~")
             if p.query:
@@ -123,7 +124,7 @@ def fetch(url, deadline, limit=CHUNK, byte_range=None, *, catalog=False, headers
                     if r.isclosed():
                         break
                     if sock.fileno() >= 0:
-                        sock.settimeout(remaining(deadline))
+                        sock.settimeout(remaining(deadline, maximum))
                     chunk = r.read1(min(32768, limit - len(data)))
                     if not chunk:
                         break

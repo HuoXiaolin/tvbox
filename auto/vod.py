@@ -71,7 +71,7 @@ def links(text):
 
 
 def cms_examples(site, limit):
-    deadline = time.monotonic()+26
+    deadline = time.monotonic()+48
     def read(**params):
         url = address(site["api"], **params)
         data = fetch(url, deadline, limit=4*1024*1024, headers=site.get("header"), catalog=True)
@@ -86,22 +86,32 @@ def cms_examples(site, limit):
     if not ids or not classes:
         raise Rejected("noCatalog")
     chosen = ids[:12]
-    docs = home
-    for args in (dict(ac="detail", ids=",".join(chosen)), dict(ac="videolist", pg=1),
-                 dict(ac="detail", ids=chosen[0])):
-        if sum(bool(links(v["play"])) for v in docs) >= limit:
+    docs = list(home)
+    # A number of feeds accept just one id even though batch requests return
+    # a successful status. Count distinct titles and fill only missing slots.
+    queries = [dict(ac="detail", ids=",".join(chosen)), dict(ac="videolist", pg=1)]
+    if len(chosen)>1:
+        queries.extend(dict(ac="detail", ids=value) for value in chosen[:limit+1])
+    for args in queries:
+        found = {str(v["id"]) for v in docs if v.get("id") and links(v.get("play"))}
+        if len(found) >= limit or time.monotonic() >= deadline:
             break
+        if args.get("ids") in found:
+            continue
         try:
             more, _ = read(**args)
-            docs = docs + more
-        except (OSError, http.client.HTTPException, Rejected, ValueError, ET.ParseError):
+            docs.extend(more)
+        except Rejected as exc:
+            if str(exc) == "http4xx":
+                break
+        except (OSError, http.client.HTTPException, ValueError, ET.ParseError):
             continue
     groups, seen = [], set()
     for row in docs:
         media = links(row["play"])
-        if not media or not row["id"] or row["id"] in seen:
+        if not media or not row["id"] or str(row["id"]) in seen:
             continue
-        seen.add(row["id"])
+        seen.add(str(row["id"]))
         groups.append([{"url": url, "headers": site.get("header", {})} for url in media])
         if len(groups) == limit:
             break
@@ -166,6 +176,12 @@ def trial(row, examples, options):
             else:
                 errors[metric] += 1
         errors = +errors
+    finish_trial(row, tested, successes, errors, options)
+
+
+def finish_trial(row, tested, successes, errors, options):
+    """Compute a site score from the successfully decoded samples."""
+    audio = row.get("media") == "audio"
     row.update(tested=tested, decoded=len(successes), failures=dict(errors))
     if not tested:
         row.update(state="unverified", reason="noDirectMedia")
@@ -288,6 +304,11 @@ def assess(items, settings, results, *, pending=None):
         pending = items
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(lambda item: evaluate(item, settings, results), pending))
+    return summarize(items, pending)
+
+
+def summarize(items, pending):
+    """Rank all sites while counting partial rechecks separately."""
     if any(r.get("state") not in ("passed", "rejected", "unverified") for r, _ in items):
         raise RuntimeError("点播条目未全部处理")
     passed = [(r, s) for r, s in items if r.get("state") == "passed"]

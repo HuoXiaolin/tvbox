@@ -118,6 +118,21 @@ class Discovery(unittest.TestCase):
             self.assertEqual(len(vod.cms_examples(site, 1)), 1)
             self.assertEqual(get.call_args.args[0],site["api"])
 
+    def test_incomplete_batch_fills_unique_titles(self):
+        site = {"api": "https://catalog.example/api", "type": 1}
+        titles = [{"vod_id":i,"vod_name":"title"} for i in (1,2,3)]
+        def entry(i):
+            return {"vod_id": str(i), "vod_play_url": f"1$https://media.example/{i}.mp4"}
+        def reply(items):
+            data = json.dumps({"class":[1],"list":items}).encode()
+            return Sample("",data,0,1,len(data))
+        with patch("vod.fetch", side_effect=[reply(titles), reply([entry(1)]*3),
+                   reply([entry(1)]), reply([entry(2)]), reply([entry(3)])]) as get:
+            groups = vod.cms_examples(site, 3)
+            self.assertEqual([x[0]["url"][-5:] for x in groups], ["1.mp4","2.mp4","3.mp4"])
+            self.assertTrue(get.call_args_list[3].args[0].endswith("ids=2"))
+            self.assertEqual(get.call_count,5)
+
 
 class Recovery(unittest.TestCase):
     def setUp(self):
