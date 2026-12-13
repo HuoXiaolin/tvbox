@@ -7,6 +7,10 @@ on:
         description: 只重测点播，沿用最近一次已验证的直播列表
         type: boolean
         default: false
+      retry_unverified:
+        description: 只复查上次未验证的点播条目，沿用同版本其他检测结果
+        type: boolean
+        default: false
       preview:
         description: 仅检测，暂不发布
         type: boolean
@@ -68,11 +72,13 @@ jobs:
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
           VOD_ONLY: ${{ inputs.vod_only }}
+          RETRY_UNVERIFIED: ${{ inputs.retry_unverified }}
         shell: bash
         run: |
           set -euo pipefail
           args=()
           if [[ "$VOD_ONLY" == true ]]; then args+=(--vod-only); fi
+          if [[ "$RETRY_UNVERIFIED" == true ]]; then args+=(--retry-unverified); fi
           python3 -u auto/update.py --output "$RUNNER_TEMP/feed" "${args[@]}"
           {
             echo '### 本次订阅检查'

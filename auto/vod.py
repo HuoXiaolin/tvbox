@@ -19,7 +19,9 @@ TOOLS = {"csp_Config", "csp_LocalFile", "csp_Push"}
 ACCOUNT = {"csp_PanAli", "csp_PanQuark", "csp_PanUC", "csp_PanBaidu", "csp_PanXunlei",
            "csp_PanGuangya", "csp_PanTianyi", "csp_Pan123"}
 REASONS = {"noCatalog", "noEpisodes", "noDirectMedia", "timeout", "runtimeError",
-           "clientRequired", "noVideo", "unsupported", "loadError", "initError"}
+           "clientRequired", "noVideo", "unsupported", "loadError", "initError",
+           "needsParser", "localPlayer", "protected", "noDetails", "emptyPlayer",
+           "nonHttp", "emptyCategory", "folderOnly", "noResults"}
 TRANSIENT = {"timeout", "network", "http5xx", "shortRead"}
 
 
@@ -242,11 +244,46 @@ def classify(sites, settings, has_credentials):
     return items
 
 
-def assess(items, settings, results):
+def prepare_retry(items, report, published, counts):
+    """Only reuse a measured result for an unchanged site in the same snapshot."""
+    before = {r["key"]: r for r in report}
+    accepted = {s["key"]: s for s in published}
+    if (len(before) != len(report) or len(items) != len(report) or
+            set(before) != {r["key"] for r, _ in items} or len(items) != counts["evaluated"] or
+            len(accepted) != counts["passed"] or
+            set(accepted) != {k for k, v in before.items() if v["state"] == "passed"}):
+        raise ValueError("点播条目与上次发布不匹配，请运行全检")
+    pending = []
+    for row, site in items:
+        key = row["key"]
+        old = before[key]
+        if old["engine"] != row["engine"] or old["name"] != row["name"]:
+            raise ValueError("站点配置发生变化，请运行全检")
+        if old["state"] == "unverified":
+            row["previousReason"] = old["reason"]
+            pending.append((row, site))
+        elif old["state"] in ("passed", "rejected"):
+            if key in accepted and ("reason" in row or site != accepted[key] or
+                                    old["decoded"] < 1 or len(old["samples"]) != old["decoded"]):
+                raise ValueError("上次通过的站点或样片发生变化，请运行全检")
+            row.update(old)
+            row.pop("previousReason", None)
+        else:
+            raise ValueError("未知的站点状态")
+    if len(pending) != counts["unverified"]:
+        raise ValueError("上次未验证数量不匹配")
+    return pending
+
+
+def assess(items, settings, results, *, pending=None):
     if not shutil.which("ffprobe"):
         raise RuntimeError("未找到 FFprobe")
+    if pending is None:
+        pending = items
     with ThreadPoolExecutor(max_workers=5) as pool:
-        list(pool.map(lambda item: evaluate(item, settings, results), items))
+        list(pool.map(lambda item: evaluate(item, settings, results), pending))
+    if any(r.get("state") not in ("passed", "rejected", "unverified") for r, _ in items):
+        raise RuntimeError("点播条目未全部处理")
     passed = [(r, s) for r, s in items if r.get("state") == "passed"]
     passed.sort(key=lambda pair: score(pair[0]), reverse=True)
     for rank, (row, _) in enumerate(passed, 1):
@@ -265,5 +302,16 @@ def assess(items, settings, results):
         "titlesRetried": sum(r.get("retried", 0) for r in rows),
         "reasons": dict(Counter(r["reason"] for r in rows if "reason" in r)),
     }
+    if pending is not items:
+        rechecked = [r for r, _ in pending]
+        stats["recheck"] = {
+            "entries": len(rechecked), "tested": sum(r["tested"] > 0 for r in rechecked),
+            "recovered": sum(r["state"] == "passed" for r in rechecked),
+            "rejected": sum(r["state"] == "rejected" for r in rechecked),
+            "unverified": sum(r["state"] == "unverified" for r in rechecked),
+        }
+        for row in rechecked:
+            print("复查", json.dumps([row["key"], row["previousReason"], row.get("reason", "passed"),
+                                    row.get("failures", {})], ensure_ascii=False))
     print("点播检测", json.dumps(stats, ensure_ascii=False), flush=True)
     return retained, stats, rows

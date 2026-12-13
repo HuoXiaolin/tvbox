@@ -91,7 +91,7 @@ public final class Probe extends Activity {
                 Thread t = Thread.currentThread();
                 ScheduledFuture<?> timer = clock.schedule(() -> {
                     record(key, failure("timeout")); t.interrupt();
-                }, 35, TimeUnit.SECONDS);
+                }, 70, TimeUnit.SECONDS);
                 try { record(key, open(item)); }
                 catch (Throwable e) { note(e); record(key, failure("runtimeError")); }
                 finally { timer.cancel(false); done.countDown(); Thread.interrupted(); }
@@ -116,7 +116,7 @@ public final class Probe extends Activity {
             try { spider.local = new Local(key); } catch (Throwable ignored) {}
             try { spider.init(getApplicationContext(), site.optString("ext", "")); }
             catch (Throwable e) { note(e); return failure("initError"); }
-            return explore(spider);
+            return new Trial(spider).explore();
         } finally {
             try { spider.destroy(); } catch (Throwable ignored) {}
             try { spider.close(); } catch (Throwable ignored) {}
@@ -132,57 +132,180 @@ public final class Probe extends Activity {
         return new JSONObject();
     }
 
-    private static void collect(LinkedHashSet<String> ids, JSONObject source) {
-        JSONArray arr = source.optJSONArray("list");
-        if (arr == null) return;
-        for (int i=0; i<arr.length() && ids.size()<5; i++) {
-            JSONObject v = arr.optJSONObject(i);
-            if (v == null) continue;
-            String id = v.optString("vod_id", "");
-            if (!id.isEmpty() && id.length()<4096) ids.add(id);
-        }
-    }
+    /** Anonymous client walk. Only public media candidates leave the guest. */
+    private static final class Trial {
+        final Spider spider;
+        final Set<String> seen = new LinkedHashSet<>(), folders = new LinkedHashSet<>();
+        final Set<String> issues = new HashSet<>();
+        final JSONArray examples = new JSONArray();
+        final long until = android.os.SystemClock.elapsedRealtime() + 53000;
+        int detailCount, playerCalls;
+        Trial(Spider s) { spider = s; }
 
-    private JSONObject explore(Spider s) throws Exception {
-        LinkedHashSet<String> ids = new LinkedHashSet<>();
-        JSONObject home = read(() -> s.homeContent(false));
-        collect(ids, home);
-        if (ids.size()<3) collect(ids, read(s::homeVideoContent));
-        JSONArray types = home.optJSONArray("class");
-        if (ids.size()<3 && types != null && types.length()>0) {
-            String category = types.getJSONObject(0).optString("type_id");
-            collect(ids, read(() -> s.categoryContent(category, "1", false, new HashMap<>())));
+        private boolean active() {
+            return !Thread.currentThread().isInterrupted() && examples.length()<3 &&
+                    detailCount<8 && playerCalls<16 && android.os.SystemClock.elapsedRealtime()<until;
         }
-        if (ids.isEmpty()) collect(ids, read(() -> s.searchContent("纪录片", false, "1")));
-        if (ids.isEmpty()) collect(ids, read(() -> s.searchContent("纪录片", false)));
-        if (ids.isEmpty()) return failure("noCatalog");
-        JSONArray examples = new JSONArray();
-        for (String id : ids) {
-            if (Thread.currentThread().isInterrupted() || examples.length()>=3) break;
-            JSONArray list = read(() -> s.detailContent(Collections.singletonList(id))).optJSONArray("list");
-            if (list == null || list.length()==0) continue;
-            JSONObject movie = list.getJSONObject(0);
-            String[] values = movie.optString("vod_play_url", "").split("\\$\\$\\$");
-            String[] flags = movie.optString("vod_play_from", "").split("\\$\\$\\$");
-            JSONArray choices = new JSONArray();
-            for (int j=0; j<Math.min(2, values.length); j++) {
-                String first = values[j].split("#",2)[0];
-                String val = first.substring(first.indexOf('$')+1).trim();
-                if (val.isEmpty()) continue;
-                String flag = j<flags.length ? flags[j] : "";
-                JSONObject player = read(() -> s.playerContent(flag, val, Collections.emptyList()));
-                if (player.optInt("parse", 0)!=0 || player.optInt("jx", 0)!=0 || player.has("drm")) continue;
-                String url = player.optString("url", "");
-                if (url.isEmpty() && val.matches("https?://.+\\.(m3u8|mp4|mpd)(\\?.*)?")) url = val;
-                if (!url.matches("https?://.+") || url.length()>4096) continue;
-                JSONObject headers = new JSONObject();
-                JSONObject h = player.optJSONObject("header");
-                if (h != null) for (String f : Arrays.asList("User-Agent","Referer"))
-                    if (h.has(f)) headers.put(f,h.optString(f));
-                choices.put(new JSONObject().put("url",url).put("headers",headers));
+
+        private static Object unpack(Object raw) {
+            if (raw instanceof String) {
+                String value = ((String)raw).trim();
+                try {
+                    if (value.startsWith("[")) return new JSONArray(value);
+                    if (value.startsWith("{")) return new JSONObject(value);
+                } catch (JSONException ignored) {}
             }
-            if (choices.length()>0) examples.put(choices);
+            return raw;
         }
-        return examples.length()==0 ? failure("noDirectMedia") : new JSONObject().put("examples",examples);
+
+        private static JSONArray array(Object value) {
+            Object parsed = unpack(value);
+            if (parsed instanceof JSONArray) return (JSONArray)parsed;
+            if (parsed instanceof JSONObject) return new JSONArray().put(parsed);
+            return new JSONArray();
+        }
+
+        private static JSONObject header(Object raw) throws Exception {
+            JSONObject safe = new JSONObject();
+            Object parsed = unpack(raw);
+            if (parsed instanceof JSONObject) {
+                JSONObject h = (JSONObject)parsed;
+                Iterator<String> fields = h.keys();
+                while (fields.hasNext()) {
+                    String k = fields.next();
+                    if (k.equalsIgnoreCase("User-Agent") || k.equalsIgnoreCase("Referer"))
+                        safe.put(k, h.optString(k));
+                }
+            }
+            return safe;
+        }
+
+        private void urls(Object raw, JSONObject headers, Map<String, JSONObject> out, int depth) throws Exception {
+            if (depth>3 || out.size()>=2) return;
+            Object value = unpack(raw);
+            if (value instanceof JSONArray) {
+                JSONArray sources = (JSONArray)value;
+                // Players may offer [quality label, URL, quality label, URL].
+                for (int i=0; i<Math.min(32,sources.length()) && out.size()<2; i++)
+                    urls(sources.opt(i), headers, out, depth+1);
+            } else if (value instanceof JSONObject) {
+                JSONObject v = (JSONObject)value;
+                if (!v.isNull("drm")) { issues.add("protected"); return; }
+                JSONObject h = header(v.opt("header"));
+                if (h.length()==0) h = headers;
+                if (v.has("url")) urls(v.opt("url"), h, out, depth+1);
+                else if (v.has("urls")) urls(v.opt("urls"), h, out, depth+1);
+                else {
+                    Iterator<String> keys = v.keys();
+                    for (int j=0; j<16 && keys.hasNext(); j++) {
+                        String key = keys.next();
+                        if (key.matches("(?i).*([0-9]{3,4}|[248]K|高清|标清|流畅|超清|蓝光|原画|默认|线路).*"))
+                            urls(v.opt(key), h, out, depth+1);
+                    }
+                }
+            } else if (value instanceof String) {
+                String u = ((String)value).trim();
+                if (u.isEmpty() || u.length()>4096) return;
+                if (u.matches("(?i)^(proxy://|https?://(localhost|127\\.[0-9.]+|0\\.0\\.0\\.0|\\[::1\\])[:/]).*")) {
+                    issues.add("localPlayer"); return;
+                }
+                if (!u.matches("https?://.+")) { if (u.contains("://")) issues.add("nonHttp"); return; }
+                out.putIfAbsent(u, headers);
+            }
+        }
+
+        private void play(String flag, String argument, Map<String, JSONObject> out) throws Exception {
+            if (argument.isEmpty() || !active()) return;
+            playerCalls++;
+            JSONObject p = read(() -> spider.playerContent(flag, argument, new ArrayList<>()));
+            if (!p.isNull("drm") && !p.optString("drm").isEmpty()) { issues.add("protected"); return; }
+            if (p.optInt("parse",0)!=0 || p.optInt("jx",0)!=0 || !p.optString("playUrl","").isEmpty()) {
+                issues.add("needsParser"); return;
+            }
+            JSONObject h = header(p.opt("header"));
+            if (h.length()==0) h = header(p.opt("headers"));
+            urls(p.opt("url"), h, out, 0);
+            urls(p.opt("urls"), h, out, 0);
+            if (p.length()==0 && argument.matches("(?i)https?://.+\\.(m3u8|mp4|mpd|flv)(\\?.*)?"))
+                urls(argument, h, out, 0);
+            if (out.isEmpty()) issues.add("emptyPlayer");
+        }
+
+        private void title(JSONObject entry) throws Exception {
+            String id = entry.optString("vod_id","");
+            if (id.isEmpty() || id.length()>4096) return;
+            if ("folder".equalsIgnoreCase(entry.optString("vod_tag"))) { folders.add(id); return; }
+            if (!seen.add(id)) return;
+            JSONObject movie = entry;
+            if (entry.optString("vod_play_url","").isEmpty()) {
+                JSONObject result = read(() -> spider.detailContent(Collections.singletonList(id)));
+                movie = array(result.opt("list")).optJSONObject(0);
+                if (movie == null && result.has("vod_play_url")) movie = result;
+            }
+            if (movie == null) { issues.add("noDetails"); return; }
+            String raw = movie.optString("vod_play_url", "");
+            if (raw.isEmpty()) { issues.add("noEpisodes"); return; }
+            String[] values = raw.split("\\$\\$\\$",9);
+            String[] flags = movie.optString("vod_play_from","").split("\\$\\$\\$",9);
+            Map<String, JSONObject> out = new LinkedHashMap<>();
+            Set<String> tried = new HashSet<>();
+            for (int j=0; j<Math.min(6,values.length) && out.size()<2 && active(); j++) {
+                String flag = j<flags.length ? flags[j] : "";
+                for (String ep : values[j].split("#",4)) {
+                    String v = ep.substring(ep.indexOf('$')+1).trim();
+                    if (v.isEmpty() || !tried.add(flag+"\n"+v)) continue;
+                    play(flag, v, out);
+                    break;
+                }
+            }
+            if (!out.isEmpty()) {
+                JSONArray choices = new JSONArray();
+                for (Map.Entry<String, JSONObject> c : out.entrySet())
+                    choices.put(new JSONObject().put("url",c.getKey()).put("headers",c.getValue()));
+                examples.put(choices);
+            }
+        }
+
+        private void visit(JSONObject result, int limit) throws Exception {
+            JSONArray rows = array(result.opt("list"));
+            int initial = seen.size();
+            for (int i=0; i<Math.min(30,rows.length()) && active() && seen.size()-initial<limit; i++) {
+                JSONObject entry = rows.optJSONObject(i);
+                if (entry == null) continue;
+                try { title(entry); } catch (Throwable e) { note(e); }
+                detailCount = seen.size();
+            }
+        }
+
+        JSONObject explore() throws Exception {
+            JSONObject home = read(() -> spider.homeContent(false));
+            visit(home, 4);
+            if (active()) visit(read(spider::homeVideoContent), 4);
+            if (active() && home.optJSONArray("class")==null && seen.isEmpty()) {
+                home = read(() -> spider.homeContent(true)); visit(home, 3);
+            }
+            JSONArray types = array(home.opt("class"));
+            for (int i=0; i<Math.min(3,types.length()) && active(); i++) {
+                JSONObject type = types.optJSONObject(i);
+                if (type == null) continue;
+                String category = type.optString("type_id", "");
+                if (category.isEmpty()) continue;
+                visit(read(() -> spider.categoryContent(category,"1",false,new HashMap<>())), 3);
+            }
+            for (String folder : new ArrayList<>(folders).subList(0,Math.min(2,folders.size()))) {
+                if (!active()) break;
+                visit(read(() -> spider.categoryContent(folder,"1",false,new HashMap<>())),3);
+            }
+            if (active() && examples.length()==0) {
+                visit(read(() -> spider.searchContent("纪录片",false,"1")),3);
+                if (active() && seen.isEmpty()) visit(read(() -> spider.searchContent("电影",false)),3);
+            }
+            if (examples.length()>0) return new JSONObject().put("examples",examples);
+            for (String reason : Arrays.asList("protected","needsParser","localPlayer","nonHttp",
+                    "emptyPlayer","noEpisodes","noDetails"))
+                if (issues.contains(reason)) return failure(reason);
+            if (!folders.isEmpty()) return failure("folderOnly");
+            return failure(types.length()>0 ? "emptyCategory" : "noCatalog");
+        }
     }
 }

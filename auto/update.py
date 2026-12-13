@@ -59,8 +59,9 @@ def snapshot(repo, branch):
                 timeout=80, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}
             )
         git("init", "-q")
+        ref = branch if re.fullmatch("[a-f0-9]{40}", branch) else f"refs/heads/{branch}"
         git("fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags",
-            f"https://github.com/{repo}.git", f"refs/heads/{branch}")
+            f"https://github.com/{repo}.git", ref)
         sha = git("rev-parse", "FETCH_HEAD").decode().strip()
         tree = set(git("ls-tree", "-r", "--name-only", "-z", sha).decode().split("\0"))
     return sha, tree
@@ -154,11 +155,19 @@ def build_live(settings, base, tree):
     return counts, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
 
 
-def build(settings, target, previous, *, vod_only=False):
+def build(settings, target, previous, *, vod_only=False, retry=None):
     if not re.fullmatch(REPO, target):
         raise ValueError("目标仓库格式无效")
     upstream = settings["upstream"]
-    sha, tree = snapshot(upstream, settings["branch"])
+    branch = settings["branch"]
+    if retry is not None:
+        if (not previous or previous.get("upstream") != upstream or
+                previous.get("vodCheck", {}).get("mode") != "playback" or
+                not re.fullmatch("[a-f0-9]{40}", previous.get("revision", ""))):
+            raise ValueError("无法确认上次点播检测版本，请运行全检")
+        branch = previous["revision"]
+        vod_only = True
+    sha, tree = snapshot(upstream, branch)
     base = f"{RAW}{upstream}/{sha}/"
     dest = f"{RAW}{target}/{FEED_BRANCH}/"
     config = json.loads(download(base + "jsm.json").decode("utf-8-sig"))
@@ -166,8 +175,13 @@ def build(settings, target, previous, *, vod_only=False):
     config = resolve(config, base, tree)
     jar = verify_jar(config, base)
     items = vod.classify(config["sites"], settings, contains_credentials)
-    runtime = guests.collect(items, base, tree, jar, download)
-    retained, stats, report = vod.assess(items, settings, runtime)
+    pending = items
+    if retry is not None:
+        if sha != branch or hashlib.sha256(jar).hexdigest() != previous["jarSha256"]:
+            raise ValueError("上游版本不匹配，请运行全检")
+        pending = vod.prepare_retry(items, *retry, previous["vodCheck"])
+    runtime = guests.collect(pending, base, tree, jar, download)
+    retained, stats, report = vod.assess(items, settings, runtime, pending=pending)
     cms = [s for s in retained if s["type"] in (0, 1)]
     if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
         raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
@@ -215,6 +229,7 @@ def build(settings, target, previous, *, vod_only=False):
 def main():
     parser = argparse.ArgumentParser(description="更新 TVBox 双端订阅")
     parser.add_argument("--vod-only", action="store_true")
+    parser.add_argument("--retry-unverified", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repository", default=os.getenv("GITHUB_REPOSITORY", "HuoXiaolin/tvbox"))
     args = parser.parse_args()
@@ -224,7 +239,11 @@ def main():
     previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     if previous and previous["repository"] != args.repository:
         raise ValueError("已有成品属于其他仓库")
-    files = build(settings, args.repository, previous, vod_only=args.vod_only)
+    retry = None
+    if args.retry_unverified:
+        retry = (json.loads((out / "vod-quality.json").read_text(encoding="utf8")),
+                 json.loads((out / "config.json").read_text(encoding="utf8"))["sites"])
+    files = build(settings, args.repository, previous, vod_only=args.vod_only, retry=retry)
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
         (out / name).write_text(data, encoding="utf-8", newline="\n")
