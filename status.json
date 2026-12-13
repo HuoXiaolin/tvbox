@@ -1,0 +1,20 @@
+{
+  "repository": "HuoXiaolin/tvbox",
+  "upstream": "qist/tvbox",
+  "revision": "1c24f1d0f7bfe083905270c846666f21a5fbd92d",
+  "jarSha256": "425f89d5e4950fc8ee2aa6fc3b43107c0a9c6cad841fe808b51018060f6337d3",
+  "sites": 145,
+  "cms": 12,
+  "channels": 1002,
+  "lines": 1320,
+  "playlists": {
+    "央视卫视": 271,
+    "中文频道": 202,
+    "仓库 M3U": 514,
+    "仓库 TXT": 202,
+    "地区频道": 430
+  },
+  "customLines": 0,
+  "hlsSampled": 17,
+  "hlsPassed": 9
+}
