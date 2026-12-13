@@ -1,63 +1,62 @@
-"""Invoked only in a disposable, unprivileged container with no credentials."""
+"""Script entry point, run only inside a disposable, account-free container."""
 import importlib.util
 import json
+from pathlib import Path
+import subprocess
 import sys
+from walk import explore
 
 
-def call(fn, *args):
-    try:
-        value = getattr(spider, fn)(*args)
-        return json.loads(value) if isinstance(value, str) else value or {}
-    except Exception:
-        return {}
-
-
-def test():
-    call("init", "")
-    home = call("homeContent", False)
-    rows = list(home.get("list") or [])
-    if len(rows) < 3:
-        rows += call("homeVideoContent").get("list") or []
-    if len(rows) < 3 and home.get("class"):
-        rows += call("categoryContent", home["class"][0]["type_id"], "1", False, {}).get("list") or []
-    if not rows:
-        rows = call("searchContent", "纪录片", False, "1").get("list") or []
-    if not rows:
-        return {"reason": "noCatalog"}
-    examples, seen = [], set()
-    for item in rows[:6]:
-        mid = item.get("vod_id")
-        if not mid or mid in seen:
-            continue
-        seen.add(mid)
-        detail = call("detailContent", [str(mid)]).get("list")
-        if not detail:
-            continue
-        choices = []
-        flags = str(detail[0].get("vod_play_from", "")).split("$$$")
-        for j, line in enumerate(str(detail[0].get("vod_play_url", "")).split("$$$")[:2]):
-            value = line.split("#", 1)[0].split("$", 1)[-1]
-            res = call("playerContent", flags[j] if j < len(flags) else "", value, [])
-            if str(res.get("parse", 0)) != "0" or str(res.get("jx", 0)) != "0" or res.get("drm"):
-                continue
-            url = res.get("url") or (value if ".m3u8" in value or ".mp4" in value else "")
-            if isinstance(url, str) and url.startswith(("https://", "http://")):
-                h = res.get("header") or {}
-                choices.append({"url": url, "headers": {k: h[k] for k in ("User-Agent", "Referer") if k in h}})
-        if choices:
-            examples.append(choices)
-        if len(examples) == 3:
-            break
-    return {"examples": examples}
-
-
-try:
-    spec = importlib.util.spec_from_file_location("source", sys.argv[1])
+def load_python(path):
+    spec = importlib.util.spec_from_file_location("source", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules["source"] = module
     spec.loader.exec_module(module)
     spider = module.Spider()
-    answer = test()
-except Exception:
-    answer = {"reason": "runtimeError"}
-print("\nTVBOX_TRIAL=" + json.dumps(answer, ensure_ascii=True))
+    return lambda method, *args: getattr(spider, method)(*args)
+
+
+def load_js(proc):
+    def invoke(method, *args):
+        proc.stdin.write(json.dumps([method, args]) + "\n")
+        proc.stdin.flush()
+        while True:
+            line = proc.stdout.readline(4*1024*1024)
+            if not line:
+                raise EOFError
+            if line.startswith("TVBOX_REPLY="):
+                return json.loads(line.split("=", 1)[1])
+    return invoke
+
+
+def emit(result):
+    print("\nTVBOX_TRIAL=" + json.dumps(result, ensure_ascii=True), flush=True)
+
+
+def progress(samples):
+    # A late timeout must not discard two already complete examples.
+    if len(samples) >= 2:
+        emit({"examples": samples})
+
+
+def main(path):
+    node = None
+    try:
+        flags = json.loads((path.parent.parent/"player-flags.json").read_text("utf8"))
+        if path.suffix == ".js":
+            node = subprocess.Popen(["node", "js_trial.mjs", str(path)], stdin=subprocess.PIPE,
+                                    stdout=subprocess.PIPE, text=True, encoding="utf8")
+            invoke = load_js(node)
+        else:
+            invoke = load_python(path)
+        emit(explore(invoke, progress, flags=flags))
+    except Exception:
+        emit({"reason": "runtimeError"})
+    finally:
+        if node is not None:
+            node.terminate()
+            node.wait(timeout=2)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

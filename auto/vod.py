@@ -77,7 +77,10 @@ def cms_examples(site, limit):
         data = fetch(url, deadline, limit=4*1024*1024, headers=site.get("header"), catalog=True)
         return catalog(data.body, site["type"])
 
-    home, classes = read(ac="list", pg=1)
+    # Some providers only return the category list at the configured root.
+    home, classes = read()
+    if not home or not classes:
+        home, classes = read(ac="list", pg=1)
     ids = list(dict.fromkeys(str(r["id"]) for r in home if r.get("id") and r.get("name")
                              and re.fullmatch(r"[\w.-]{1,80}", str(r["id"]))))
     if not ids or not classes:
@@ -109,12 +112,15 @@ def cms_examples(site, limit):
 
 def score(row):
     # Median of wall-clock observations, not catalog response time or advertised bitrate.
-    return (row["smoothHd"], row["smooth"], row["hd"],
+    return (row.get("media") != "audio", row["smoothHd"], row["smooth"], row["hd"],
             row["decoded"]/row["tested"], row["mbps"], -row["startupMs"], row["height"])
 
 
 def trial(row, examples, options):
     successes, errors, seen = [], Counter(), set()
+    audio = row.get("key") in options.get("audioSites", [])
+    if audio:
+        row["media"] = "audio"
     pending = []
     tested = 0
     for choices in examples:
@@ -132,7 +138,7 @@ def trial(row, examples, options):
             attempted = True
             seen.add(url)
             headers = choice.get("headers")
-            metric = check_url(url, options["timeoutSeconds"], vod=True,
+            metric = check_url(url, options["timeoutSeconds"], vod=True, audio=audio,
                                headers=headers if isinstance(headers, dict) else {})
             if isinstance(metric, Result):
                 successes.append(metric)
@@ -152,7 +158,7 @@ def trial(row, examples, options):
         time.sleep(1)
         row["retried"] = len(pending)
         for url, headers, previous in pending:
-            metric = check_url(url, options["timeoutSeconds"], vod=True,
+            metric = check_url(url, options["timeoutSeconds"], vod=True, audio=audio,
                                headers=headers if isinstance(headers, dict) else {})
             errors[previous] -= 1
             if isinstance(metric, Result):
@@ -164,7 +170,7 @@ def trial(row, examples, options):
     if not tested:
         row.update(state="unverified", reason="noDirectMedia")
         return
-    if len(successes) < min(tested, options["minDecoded"]):
+    if len(successes) < (options["minDecoded"] if audio else min(tested, options["minDecoded"])):
         row.update(state="rejected", reason="unstable" if successes else "noPlayback")
         return
     needed = tested // 2 + 1
@@ -295,6 +301,7 @@ def assess(items, settings, results, *, pending=None):
         "mode": "playback", "candidates": len(items), "evaluated": len(rows),
         "byEngine": dict(Counter(r["engine"] for r in rows)),
         "tested": sum(r["tested"] > 0 for r in rows), "passed": len(passed),
+        "audio": sum(r.get("media") == "audio" for r, _ in passed),
         "rejected": sum(r["state"] == "rejected" for r in rows),
         "unverified": sum(r["state"] == "unverified" for r in rows),
         "hd": sum(r["hd"] for r, _ in passed), "smoothHd": sum(r["smoothHd"] for r, _ in passed),

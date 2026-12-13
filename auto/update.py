@@ -180,7 +180,8 @@ def build(settings, target, previous, *, vod_only=False, retry=None):
         if sha != branch or hashlib.sha256(jar).hexdigest() != previous["jarSha256"]:
             raise ValueError("上游版本不匹配，请运行全检")
         pending = vod.prepare_retry(items, *retry, previous["vodCheck"])
-    runtime = guests.collect(pending, base, tree, jar, download)
+    flags = [x for x in config.get("flags", []) if isinstance(x, str) and len(x) <= 80]
+    runtime = guests.collect(pending, base, tree, jar, download, flags)
     retained, stats, report = vod.assess(items, settings, runtime, pending=pending)
     cms = [s for s in retained if s["type"] in (0, 1)]
     if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:

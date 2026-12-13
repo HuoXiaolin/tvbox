@@ -14,10 +14,11 @@ IMAGE = "tvbox-vod-trial"
 LIMIT = 128 * 1024
 
 
-def android(sites, work, jar):
+def android(sites, work, jar, flags):
     assets = work / "assets"
     assets.mkdir(parents=True)
     (assets / "spider.jar").write_bytes(jar)
+    (assets / "player-flags.json").write_text(json.dumps(flags), encoding="utf8")
     (assets / "sites.json").write_text(json.dumps(sites, ensure_ascii=False), encoding="utf8")
     subprocess.run(["bash", str(HERE / "android.sh"), str(work)], timeout=1050, check=True)
     result = json.loads((work / "guest.json").read_text(encoding="utf8"))
@@ -46,24 +47,24 @@ def stop_guest(label):
 def run_script(job):
     i, site, scripts, network, name = job
     label = "vod-test-%d" % i
-    engine = ["node", "js_trial.mjs"] if name.endswith(".js") else ["python", "python_trial.py"]
     command = [
         "docker", "run", "--rm", "--name", label, "--log-driver=none",
         "--network", "container:" + network, "--user=65534:65534", "--read-only",
         "--cap-drop=ALL", "--security-opt=no-new-privileges", "--pids-limit=64",
         "--cpus=0.75", "--memory=256m", "--tmpfs=/tmp:rw,noexec,nosuid,size=12m",
         "--mount", f"type=bind,source={scripts},target=/check/scripts,readonly",
-        IMAGE, "timeout", "-k", "2", "35", *engine, "/check/scripts/" + name,
+        IMAGE, "timeout", "-k", "2", "70", "python", "python_trial.py", "/check/scripts/" + name,
     ]
     try:
         with tempfile.TemporaryFile() as out:
-            proc = subprocess.run(command, timeout=75, stdout=out, stderr=subprocess.DEVNULL)
-            if proc.returncode == 124:
-                return {"reason": "timeout"}
+            proc = subprocess.run(command, timeout=100, stdout=out, stderr=subprocess.DEVNULL)
             if proc.returncode == 125:
                 raise RuntimeError("脚本隔离环境不可用")
             out.seek(max(0, out.tell() - LIMIT))
-            value = json.loads(out.read().rsplit(b"\nTVBOX_TRIAL=", 1)[1].splitlines()[0])
+            parts = out.read().rsplit(b"\nTVBOX_TRIAL=", 1)
+            if len(parts) < 2 and proc.returncode in (124, 137):
+                return {"reason": "timeout"}
+            value = json.loads(parts[1].splitlines()[0])
             if not isinstance(value, dict):
                 raise ValueError
             return value
@@ -74,8 +75,9 @@ def run_script(job):
         return {"reason": "runtimeError"}
 
 
-def scripts(sites, work, base, tree, download):
+def scripts(sites, work, base, tree, download, flags):
     work.mkdir()
+    (work / "player-flags.json").write_text(json.dumps(flags), encoding="utf8")
     subprocess.run(["docker", "build", "-q", "-t", IMAGE, str(HERE)], check=True, timeout=300)
     jobs, result = [], {}
     imports = {"lib/dual.js", "lib/gbk.js", "js/_shanglei.js"}
@@ -122,7 +124,7 @@ def scripts(sites, work, base, tree, download):
     return result
 
 
-def collect(items, base, tree, jar, download):
+def collect(items, base, tree, jar, download, flags=()):
     if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted":
         raise RuntimeError("扩展试播需使用 GitHub 托管的临时运行器")
     eligible = [(row, site) for row, site in items if site.get("type") == 3 and "reason" not in row]
@@ -132,9 +134,9 @@ def collect(items, base, tree, jar, download):
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=2) as pool:
         tasks = []
         if jars:
-            tasks.append(pool.submit(android, jars, Path(tmp)/"device", jar))
+            tasks.append(pool.submit(android, jars, Path(tmp)/"device", jar, flags))
         if files:
-            tasks.append(pool.submit(scripts, files, Path(tmp)/"scripts", base, tree, download))
+            tasks.append(pool.submit(scripts, files, Path(tmp)/"scripts", base, tree, download, flags))
         for task in tasks:
             results.update(task.result())
     if any(s["key"] not in results for _, s in eligible):

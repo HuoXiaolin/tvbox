@@ -53,13 +53,13 @@ def media_format(data):
     raise Rejected("notVideo")
 
 
-def decode(data, fmt, deadline):
+def decode(data, fmt, deadline, *, audio=False):
     # Give ffprobe bytes only, never a remote URL or a playlist with external paths.
     command = [
         "ffprobe", "-v", "error", "-max_alloc", "67108864", "-threads", "1",
         "-protocol_whitelist", "pipe", "-f", fmt, "-analyzeduration", "1500000",
-        "-select_streams", "v:0", "-show_frames",
-        "-show_entries", "frame=width,height,best_effort_timestamp_time",
+        "-select_streams", "a:0" if audio else "v:0", "-show_frames",
+        "-show_entries", "frame=width,height,nb_samples,best_effort_timestamp_time",
         "-of", "json", "-i", "pipe:0",
     ]
     proc = subprocess.run(command, input=data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
@@ -70,6 +70,12 @@ def decode(data, fmt, deadline):
     frames = json.loads(proc.stdout).get("frames", [])
     if len(frames) < 2:
         raise Rejected("noFrames")
+    if audio:
+        times = [float(f["best_effort_timestamp_time"]) for f in frames
+                 if f.get("nb_samples", 0) > 0 and "best_effort_timestamp_time" in f]
+        if len(times) < 16 or max(times)-min(times) < 1:
+            raise Rejected("tooShort")
+        return 0, 0, max(times)-min(times)
     w, h = int(frames[0]["width"]), int(frames[0]["height"])
     if not (32 <= w <= 8192 and 32 <= h <= 8192):
         raise Rejected("dimensions")
@@ -208,12 +214,29 @@ def measure(sample, start, deadline, depth=0, bandwidth=0, *, vod=False, headers
                   start, duration / sample.seconds, fmt)
 
 
-def check_url(url, seconds, *, vod=False, headers=None):
+def measure_audio(sample, start, deadline):
+    # Only explicitly designated DJ/audiobook sites may use this path.
+    data = sample.body
+    if data.startswith(b"ID3") or data[:1] == b"\xff":
+        fmt = "aac" if len(data)>1 and data[0]==255 and data[1]&0xf6 == 0xf0 else "mp3"
+    elif data.startswith(b"OggS"):
+        fmt = "ogg"
+    elif data.startswith(b"fLaC"):
+        fmt = "flac"
+    else:
+        fmt = media_format(data)
+    _, _, seconds = decode(data, fmt, deadline, audio=True)
+    return result(0, 0, sample.bps, sample.first_byte, start, seconds/sample.seconds, "audio")
+
+
+def check_url(url, seconds, *, vod=False, headers=None, audio=False):
     start = time.monotonic()
     deadline = start + seconds
     try:
-        return measure(fetch(url, deadline, limit=2*CHUNK, headers=headers),
-                       start, deadline, vod=vod, headers=headers)
+        sample = fetch(url, deadline, limit=2*CHUNK, headers=headers)
+        if vod and audio:
+            return measure_audio(sample, start, deadline)
+        return measure(sample, start, deadline, vod=vod, headers=headers)
     except Rejected as exc:
         return str(exc)
     except (TimeoutError, subprocess.TimeoutExpired):

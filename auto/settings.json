@@ -8,7 +8,10 @@
     {"name": "仓库 TXT", "url": "./list.txt"},
     {"name": "地区频道", "url": "./tvboxtv.txt"}
   ],
-  "vodCheck": {"titles": 3, "minDecoded": 2, "timeoutSeconds": 18},
+  "vodCheck": {
+    "titles": 3, "minDecoded": 2, "timeoutSeconds": 18,
+    "audioSites": ["呦呦DJ", "世界听书", "堇夏听书"]
+  },
   "liveCheck": {
     "workers": 20,
     "perHost": 3,

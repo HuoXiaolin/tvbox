@@ -7,7 +7,9 @@ export const net = {
       body: method === 'POST' ? opts.body || opts.data : undefined,
       signal: AbortSignal.timeout(7500)
     });
-    const content = await res.text();
-    return {content, code: res.status, headers: Object.fromEntries(res.headers)};
+    const bytes = Buffer.from(await res.arrayBuffer());
+    const content = Number(opts.buffer) === 2 ? bytes.toString('base64')
+      : new TextDecoder(opts.charset || 'utf-8').decode(bytes);
+    return {content, code: res.status, status: res.status, url: res.url, headers: Object.fromEntries(res.headers)};
   }
 };

@@ -14,6 +14,7 @@ import org.json.*;
 
 public final class Probe extends Activity {
     private final JSONObject answers = new JSONObject();
+    private final List<String> flags = new ArrayList<>();
     private final ExecutorService workers = Executors.newFixedThreadPool(7);
     private final ScheduledExecutorService clock = Executors.newScheduledThreadPool(1);
     private static final ThreadLocal<String> issue = new ThreadLocal<>();
@@ -78,6 +79,11 @@ public final class Probe extends Activity {
                     .invoke(null, app);
         } catch (Throwable ignored) {}
         JSONArray sites;
+        try (InputStream in = getAssets().open("player-flags.json");
+             Scanner scan = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
+            JSONArray names = new JSONArray(scan.next());
+            for (int i=0; i<names.length(); i++) flags.add(names.getString(i));
+        }
         try (InputStream in = getAssets().open("sites.json");
              Scanner scan = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
             sites = new JSONArray(scan.next());
@@ -114,9 +120,14 @@ public final class Probe extends Activity {
             spider.siteKey = key;
             try { spider.net = new Net(null, key); } catch (Throwable ignored) {}
             try { spider.local = new Local(key); } catch (Throwable ignored) {}
+            JSONObject ext = site.optJSONObject("ext");
+            if (ext != null && ext.optString("cookie","").startsWith("http://127.0.0.1:9978/")) {
+                // No account or cookie service is available inside this test guest.
+                ext.remove("cookie");
+            }
             try { spider.init(getApplicationContext(), site.optString("ext", "")); }
             catch (Throwable e) { note(e); return failure("initError"); }
-            return new Trial(spider).explore();
+            return new Trial(spider, flags).explore();
         } finally {
             try { spider.destroy(); } catch (Throwable ignored) {}
             try { spider.close(); } catch (Throwable ignored) {}
@@ -127,7 +138,12 @@ public final class Probe extends Activity {
 
     private static JSONObject read(Get get) {
         try {
-            if (!Thread.currentThread().isInterrupted()) return new JSONObject(get.get());
+            if (!Thread.currentThread().isInterrupted()) {
+                String raw = get.get();
+                if (raw == null || raw.trim().isEmpty()) return new JSONObject();
+                if (raw.trim().startsWith("[")) return new JSONObject().put("list", new JSONArray(raw));
+                return new JSONObject(raw);
+            }
         } catch (Throwable e) { note(e); }
         return new JSONObject();
     }
@@ -135,12 +151,13 @@ public final class Probe extends Activity {
     /** Anonymous client walk. Only public media candidates leave the guest. */
     private static final class Trial {
         final Spider spider;
+        final List<String> playerFlags;
         final Set<String> seen = new LinkedHashSet<>(), folders = new LinkedHashSet<>();
         final Set<String> issues = new HashSet<>();
         final JSONArray examples = new JSONArray();
         final long until = android.os.SystemClock.elapsedRealtime() + 53000;
         int detailCount, playerCalls;
-        Trial(Spider s) { spider = s; }
+        Trial(Spider s, List<String> flags) { spider = s; playerFlags = flags; }
 
         private boolean active() {
             return !Thread.currentThread().isInterrupted() && examples.length()<3 &&
@@ -217,7 +234,7 @@ public final class Probe extends Activity {
         private void play(String flag, String argument, Map<String, JSONObject> out) throws Exception {
             if (argument.isEmpty() || !active()) return;
             playerCalls++;
-            JSONObject p = read(() -> spider.playerContent(flag, argument, new ArrayList<>()));
+            JSONObject p = read(() -> spider.playerContent(flag, argument, new ArrayList<>(playerFlags)));
             if (!p.isNull("drm") && !p.optString("drm").isEmpty()) { issues.add("protected"); return; }
             if (p.optInt("parse",0)!=0 || p.optInt("jx",0)!=0 || !p.optString("playUrl","").isEmpty()) {
                 issues.add("needsParser"); return;
@@ -238,7 +255,7 @@ public final class Probe extends Activity {
             if (!seen.add(id)) return;
             JSONObject movie = entry;
             if (entry.optString("vod_play_url","").isEmpty()) {
-                JSONObject result = read(() -> spider.detailContent(Collections.singletonList(id)));
+                JSONObject result = read(() -> spider.detailContent(new ArrayList<>(Collections.singletonList(id))));
                 movie = array(result.opt("list")).optJSONObject(0);
                 if (movie == null && result.has("vod_play_url")) movie = result;
             }
@@ -291,6 +308,21 @@ public final class Probe extends Activity {
                 String category = type.optString("type_id", "");
                 if (category.isEmpty()) continue;
                 visit(read(() -> spider.categoryContent(category,"1",false,new HashMap<>())), 3);
+            }
+            if (active() && seen.isEmpty() && types.length()>0) {
+                JSONObject withFilters = read(() -> spider.homeContent(true));
+                JSONObject filters = withFilters.optJSONObject("filters");
+                JSONObject first = types.optJSONObject(0);
+                String id = first == null ? "" : first.optString("type_id","");
+                HashMap<String,String> defaults = new HashMap<>();
+                JSONArray choices = array(filters == null ? null : filters.opt(id));
+                for (int i=0; i<Math.min(12,choices.length()); i++) {
+                    JSONObject option = choices.optJSONObject(i);
+                    if (option == null || !option.has("key")) continue;
+                    JSONObject choice = array(option.opt("value")).optJSONObject(0);
+                    if (choice != null) defaults.put(option.optString("key"),choice.optString("v",""));
+                }
+                if (!id.isEmpty()) visit(read(() -> spider.categoryContent(id,"1",true,defaults)),3);
             }
             for (String folder : new ArrayList<>(folders).subList(0,Math.min(2,folders.size()))) {
                 if (!active()) break;

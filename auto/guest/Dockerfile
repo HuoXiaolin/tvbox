@@ -4,7 +4,7 @@ RUN apt-get update -qq && apt-get install -y --no-install-recommends nodejs ca-c
 WORKDIR /check
 ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp
 COPY spider.py base/spider.py
-COPY python_trial.py js_trial.mjs ./
+COPY python_trial.py js_trial.mjs walk.py ./
 COPY catvod.mjs node_modules/catvod/index.mjs
 RUN echo '{"type":"module","main":"index.mjs"}' > node_modules/catvod/package.json \
     && echo '{"type":"module"}' > package.json
