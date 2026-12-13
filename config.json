@@ -4,6 +4,30 @@
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
     {
+      "key": "独播影视",
+      "name": "独播 • 影视",
+      "type": 3,
+      "api": "csp_Duboku"
+    },
+    {
+      "key": "师兄",
+      "name": "师兄 • APP",
+      "type": 3,
+      "api": "csp_AppV7",
+      "ext": {
+        "host": "http://appp.dsx.ac/ndsx.php",
+        "version": "4.0.6",
+        "version_number": "4006",
+        "pk_id": "com.qdsj.zxt.hzjc",
+        "build_time": "1790053427039",
+        "sign_md5": "56a4bb80bd67422e9c5b48f003d445c8",
+        "apk_length": "59954699",
+        "platform": "",
+        "platform_version": "TP1A.220624.014",
+        "user_agent": "Dart/3.11 (dart:io)"
+      }
+    },
+    {
       "key": "Ncat",
       "name": "网飞猫",
       "type": 3,
@@ -38,6 +62,56 @@
       "changeable": 1
     },
     {
+      "key": "OleLive",
+      "name": "欧乐影院 • 外",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/py/OleLive.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "好看短剧",
+      "name": "好看 • 短剧",
+      "type": 3,
+      "api": "csp_ShortHaokan",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "星芽短剧",
+      "name": "星芽 • 短剧",
+      "type": 3,
+      "api": "csp_ShortXingya",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "漫国动漫",
+      "name": "漫国 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeGHG"
+    },
+    {
+      "key": "河马短剧",
+      "name": "河马 • 短剧",
+      "type": 3,
+      "api": "csp_ShortHema",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "兔小贝",
+      "name": "兔小贝 • 儿童",
+      "type": 3,
+      "api": "csp_TuXiaoBei",
+      "searchable": 1,
+      "quickSearch": 0,
+      "changeable": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.618
+      }
+    },
+    {
       "key": "drpy_js_网易公版影像",
       "name": "聚合 • 网易公版",
       "type": 3,
@@ -47,12 +121,6 @@
         "type": "rect",
         "ratio": 1.597
       }
-    },
-    {
-      "key": "drpy_js_A8音乐",
-      "name": "音频 • A8音乐",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/js/A8%E9%9F%B3%E4%B9%90.js"
     },
     {
       "key": "量子",
@@ -89,14 +157,38 @@
       ]
     },
     {
-      "key": "OleLive",
-      "name": "欧乐影院 • 外",
+      "key": "巴士动漫",
+      "name": "巴士 • 动漫",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/py/OleLive.py",
+      "api": "csp_AnimeBashi"
+    },
+    {
+      "key": "球通体育",
+      "name": "球通 • 体育",
+      "type": 3,
+      "api": "csp_SportQiutong",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "style": {
+        "type": "list"
+      }
+    },
+    {
+      "key": "jsdb",
+      "name": "金陵 • 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/py/jsdb.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1
+    },
+    {
+      "key": "drpy_js_A8音乐",
+      "name": "音频 • A8音乐",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/js/A8%E9%9F%B3%E4%B9%90.js"
     },
     {
       "key": "cupfox_in",
@@ -109,6 +201,18 @@
       "changeable": 1,
       "header": {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
+      }
+    },
+    {
+      "key": "戏曲多多",
+      "name": "戏曲 • 多多",
+      "type": 3,
+      "api": "csp_AppLY",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "style": {
+        "type": "list"
       }
     },
     {
@@ -127,16 +231,6 @@
         "综艺",
         "纪录片"
       ]
-    },
-    {
-      "key": "jsdb",
-      "name": "金陵 • 影视",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/qist/tvbox/3385af8f08231a9c6c2f60f749e2158a94603c85/py/jsdb.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
     }
   ],
   "parses": [
