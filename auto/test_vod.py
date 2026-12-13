@@ -85,9 +85,24 @@ class VOD(unittest.TestCase):
         self.assertEqual(a["mbps"], 8)
         self.assertGreater(vod.score(play([fast, hd, fast])), vod.score(a))
         self.assertGreater(vod.score(a), vod.score(play([stall]*3)))
-        self.assertEqual(play([hd, "timeout", "network"])["state"], "rejected")
-        self.assertEqual(play(["timeout"]*3)["state"], "rejected")
-        self.assertEqual(play([hd, fast, "timeout"])["state"], "passed")
+        self.assertEqual(play([hd, "noFrames", "decode"])["state"], "rejected")
+        self.assertEqual(play(["http4xx"]*3)["state"], "rejected")
+        self.assertEqual(play([hd, fast, "http4xx"])["state"], "passed")
+
+    def test_retry_transient_only_once_per_film(self):
+        hd = sc.Result(1920, 1080, 8, 500, 2, "HLS")
+        groups = [[{"url": f"https://media.example/{i}"}] for i in range(3)]
+        row = {}
+        with patch("vod.time.sleep"), patch("vod.check_url", side_effect=[
+                "timeout", "http4xx", "network", hd, hd]) as get:
+            vod.trial(row, groups, OPTIONS)
+        self.assertEqual([c.args[0][-1] for c in get.call_args_list], list("01202"))
+        self.assertEqual((row["state"],row["tested"],row["decoded"],row["retried"]), ("passed",3,2,2))
+        self.assertEqual(row["failures"], {"http4xx": 1})
+        with patch("vod.time.sleep"), patch("vod.check_url", return_value="timeout") as get:
+            vod.trial(row, groups, OPTIONS)
+        self.assertEqual(get.call_count, 6)
+        self.assertEqual(row["state"], "rejected")
 
     def test_static_dash_start_and_middle(self):
         def parts(source):
@@ -133,3 +148,6 @@ class VOD(unittest.TestCase):
             update.check_counts(dict(new, sites=1, cms=1), cfg, new)
         with self.assertRaises(ValueError):
             update.check_counts(dict(new, cms=0), cfg, old)
+        update.check_counts(dict(new, cms=1), cfg, new)
+        with self.assertRaises(ValueError):
+            update.check_counts(dict(new, cms=1), cfg, dict(new, cms=4))

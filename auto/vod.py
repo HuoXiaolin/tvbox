@@ -20,6 +20,7 @@ ACCOUNT = {"csp_PanAli", "csp_PanQuark", "csp_PanUC", "csp_PanBaidu", "csp_PanXu
            "csp_PanGuangya", "csp_PanTianyi", "csp_Pan123"}
 REASONS = {"noCatalog", "noEpisodes", "noDirectMedia", "timeout", "runtimeError",
            "clientRequired", "noVideo", "unsupported", "loadError", "initError"}
+TRANSIENT = {"timeout", "network", "http5xx", "shortRead"}
 
 
 def address(url, **query):
@@ -112,11 +113,13 @@ def score(row):
 
 def trial(row, examples, options):
     successes, errors, seen = [], Counter(), set()
+    pending = []
     tested = 0
     for choices in examples:
         if not isinstance(choices, list):
             continue
         attempted = False
+        retry = None
         for choice in choices[:2]:
             if not isinstance(choice, dict):
                 continue
@@ -131,11 +134,30 @@ def trial(row, examples, options):
                                headers=headers if isinstance(headers, dict) else {})
             if isinstance(metric, Result):
                 successes.append(metric)
+                retry = None
                 break
             errors[metric] += 1
+            if metric in TRANSIENT and retry is None:
+                retry = (url, headers, metric)
+        if retry is not None:
+            pending.append(retry)
         tested += int(attempted)
         if tested >= options["titles"]:
             break
+    # A transport failure may be short-lived. Retry at most once per failed
+    # title, after trying its alternatives. Do not count a retry as a new title.
+    if pending:
+        time.sleep(1)
+        row["retried"] = len(pending)
+        for url, headers, previous in pending:
+            metric = check_url(url, options["timeoutSeconds"], vod=True,
+                               headers=headers if isinstance(headers, dict) else {})
+            errors[previous] -= 1
+            if isinstance(metric, Result):
+                successes.append(metric)
+            else:
+                errors[metric] += 1
+        errors = +errors
     row.update(tested=tested, decoded=len(successes), failures=dict(errors))
     if not tested:
         row.update(state="unverified", reason="noDirectMedia")
@@ -162,7 +184,14 @@ def evaluate(item, settings, results):
         return
     try:
         if site["type"] in (0, 1):
-            examples = cms_examples(site, settings["vodCheck"]["titles"])
+            try:
+                examples = cms_examples(site, settings["vodCheck"]["titles"])
+            except (OSError, http.client.HTTPException, Rejected) as exc:
+                if isinstance(exc, Rejected) and str(exc) not in TRANSIENT:
+                    raise
+                time.sleep(1)
+                row["catalogRetried"] = True
+                examples = cms_examples(site, settings["vodCheck"]["titles"])
         else:
             response = results.get(site["key"])
             if not isinstance(response, dict):
@@ -233,6 +262,7 @@ def assess(items, settings, results):
         "unverified": sum(r["state"] == "unverified" for r in rows),
         "hd": sum(r["hd"] for r, _ in passed), "smoothHd": sum(r["smoothHd"] for r, _ in passed),
         "titlesTested": sum(r["tested"] for r in rows), "titlesDecoded": sum(r["decoded"] for r in rows),
+        "titlesRetried": sum(r.get("retried", 0) for r in rows),
         "reasons": dict(Counter(r["reason"] for r in rows if "reason" in r)),
     }
     print("点播检测", json.dumps(stats, ensure_ascii=False), flush=True)

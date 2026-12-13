@@ -123,6 +123,10 @@ def check_counts(status, settings, previous=None):
             comparable = previous and previous.get("vodCheck", {}).get("mode") == "playback"
         else:
             comparable = previous and previous.get("liveCheck", {}).get("mode") == "full"
+        # A small CMS subset fluctuates by one or two entries between regions.
+        # Keep the absolute minimum and the full feed's protection in force.
+        if field == "cms" and comparable and previous[field] - status[field] <= 2:
+            comparable = False
         if status[field] < minimum or (comparable and status[field] < 0.6 * previous[field]):
             raise ValueError(f"{field} 数量异常 ({status[field]})，保留已发布版本")
 
