@@ -144,6 +144,26 @@ class ArchiveTests(unittest.TestCase):
         self.assertTrue(all("jar" in s for s in entries))
         self.assertNotIn("secret", str(entries))
 
+        # A full check and a later manual recheck must both keep the same separate
+        # group, without inflating the number of stations verified anonymously.
+        with patch("guests.collect", return_value={}), patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", return_value=[[{"url": "https://media.example/film"}]]), \
+                patch("vod.check_url", return_value=streamcheck.Result(1280, 720, 6, 500, 2, "HLS")):
+            counts, files = update.build_part("vod", self.opts, self.target, None, library=lib)
+            full = json.loads(files["config.json"])
+            lite = json.loads(files["lite.json"])
+            self.assertEqual(counts["vodCheck"]["loginEntries"], len(entries))
+            self.assertEqual(counts["sites"] + len(entries), len(full["sites"]))
+            self.assertEqual(full["sites"][-len(entries):], entries)
+            self.assertEqual(json.loads(files["cloud.json"])["sites"], entries)
+            self.assertFalse(any(vod.requires_login(s) for s in lite["sites"]))
+            prev = dict(counts, upstream=self.opts["upstream"])
+            retry = (json.loads(files["vod-quality.json"]),
+                     [s for s in full["sites"] if not vod.requires_login(s)])
+            _, updated = update.build_part("vod", self.opts, self.target, prev, retry=retry, library=lib)
+            self.assertEqual(updated["cloud.json"], files["cloud.json"])
+            self.assertEqual(json.loads(updated["config.json"])["sites"][-len(entries):], entries)
+
     def test_no_duplicate_or_older_active_pack(self):
         for i in (1, 2, 2, 1):
             self.refresh(Fixture(i))
