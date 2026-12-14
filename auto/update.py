@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 import guests
+from library import Library
 import vod
 
 from channels import order, parse_playlist, playlists, usable_url
@@ -139,12 +140,16 @@ def dumps(doc):
     return json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
 
 
-def build_live(settings, base, tree):
-    sources = resolve(settings["playlists"], base, tree)
+def build_live(settings, base, tree, library=None):
     custom = list(parse_playlist((HERE / "extra.txt").read_text(encoding="utf-8-sig")))
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
-                 for rows in pool.map(get_lines, sources)]
+    if library:
+        lists = [[tuple(row) for row in library.index["live"] if row[0] not in settings["excludeGroups"]]]
+        sources = []
+    else:
+        sources = resolve(settings["playlists"], base, tree)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
+                     for rows in pool.map(get_lines, sources)]
     ranked, stats, report = rank_sources([custom] + lists, settings)
     txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
     report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
@@ -155,10 +160,14 @@ def build_live(settings, base, tree):
         raise ValueError("两种直播格式与测速结果的线路顺序不一致")
     counts = {"channels": channels, "lines": lines, "customLines": len(custom), "liveCheck": stats,
               "playlists": {src["name"]: len(rows) for src, rows in zip(sources, lists)}}
+    if library:
+        counts["playlists"] = library.index["playlists"]
+        stats["archivedCandidates"] = len(library.index["live"])
+        stats["historyOnly"] = len(library.index["live"]) - library.index["freshLive"]
     return counts, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
 
 
-def build_vod(settings, target, previous, retry):
+def build_vod(settings, target, previous, retry, library=None):
     upstream = settings["upstream"]
     branch = settings["branch"]
     if retry is not None:
@@ -167,32 +176,50 @@ def build_vod(settings, target, previous, retry):
                 not re.fullmatch("[a-f0-9]{40}", previous.get("revision", ""))):
             raise ValueError("无法确认上次点播检测版本，请运行全检")
         branch = previous["revision"]
-    sha, tree = snapshot(upstream, branch)
-    base = f"{RAW}{upstream}/{sha}/"
     dest = f"{RAW}{target}/{FEED_BRANCH}/"
-    config = json.loads(download(base + "jsm.json").decode("utf-8-sig"))
-    config.pop("lives", None)
-    config = resolve(config, base, tree)
-    jar = verify_jar(config, base)
+    if library:
+        sha = library.index["packs"][0]["revision"]
+        tree, base, read = library.tree, library.base, library.read
+        config, archived = library.catalog(settings, resolve)
+        jar = read(config["spider"].split(";")[0], 12*MiB)
+        if retry is not None and previous["vodCheck"].get("backupRevision") != library.sha:
+            raise ValueError("复查必须使用上次发布时的备份")
+    else:
+        sha, tree = snapshot(upstream, branch)
+        base = f"{RAW}{upstream}/{sha}/"
+        read = download
+        config = json.loads(download(base + "jsm.json").decode("utf-8-sig"))
+        config.pop("lives", None)
+        config = resolve(config, base, tree)
+        jar = verify_jar(config, base)
     items = vod.classify(config["sites"], settings, contains_credentials)
+    logins = vod.account_entries(items, base)
+    cloud = {"spider": config["spider"], "sites": logins, "parses": [], "flags": [], "ads": []}
     pending = items
     if retry is not None:
         if sha != branch or hashlib.sha256(jar).hexdigest() != previous["jarSha256"]:
             raise ValueError("上游版本不匹配，请运行全检")
         pending = vod.prepare_retry(items, *retry, previous["vodCheck"])
     flags = [x for x in config.get("flags", []) if isinstance(x, str) and len(x) <= 80]
-    runtime = guests.collect(pending, base, tree, jar, download, flags)
+    runtime = guests.collect(pending, base, tree, jar, read, flags)
     retained, stats, report = vod.assess(items, settings, runtime, pending=pending)
+    stats["loginEntries"] = len(logins)
     cms = [s for s in retained if s["type"] in (0, 1)]
     if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
         raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
+    if library:
+        stats["historyOnly"] = archived
     counts = {"revision": sha, "jarSha256": hashlib.sha256(jar).hexdigest(),
               "sites": len(retained), "cms": len(cms), "vodCheck": stats}
     lives = [{"name": "自动更新 · 电视直播", "type": 0, "url": dest + "live.txt",
               "playerType": 1, "timeout": 15}]
-    config.update(sites=retained, lives=lives)
-    if not any(s["type"] == 3 for s in retained):
+    config.update(sites=retained + logins, lives=lives)
+    if len({s["key"] for s in config["sites"]}) != len(config["sites"]):
+        raise ValueError("点播或网盘入口重名")
+    if not logins and not any(s["type"] == 3 for s in retained):
         config.pop("spider", None)
+    if library and upstream.lower() in dumps(config).lower():
+        raise ValueError("发布结果仍包含原仓库依赖")
     if contains_credentials(config):
         raise ValueError("配置含疑似凭据，停止发布")
     safe_keys = ("name", "type", "key", "api", "categories", "searchable", "quickSearch",
@@ -204,12 +231,12 @@ def build_vod(settings, target, previous, retry):
             dest_site["header"] = headers
     if [s["key"] for s in retained] != [r["key"] for r in report if r["state"] == "passed"]:
         raise ValueError("点播排序不一致")
-    return counts, {"config.json": dumps(config), "lite.json": dumps(lite),
+    return counts, {"config.json": dumps(config), "lite.json": dumps(lite), "cloud.json": dumps(cloud),
                     "vod-quality.json": dumps(report)}
 
 
 FILES = {"live": ("live.m3u", "live.txt", "quality.json"),
-         "vod": ("config.json", "lite.json", "vod-quality.json")}
+         "vod": ("config.json", "lite.json", "cloud.json", "vod-quality.json")}
 FIELDS = {"live": ("liveRevision", "channels", "lines", "playlists", "customLines", "liveCheck"),
           "vod": ("revision", "jarSha256", "sites", "cms", "vodCheck")}
 
@@ -224,16 +251,22 @@ def check_files(files):
             raise ValueError("生成文件无效")
 
 
-def build_part(part, settings, target, previous, retry=None):
+def build_part(part, settings, target, previous, retry=None, library=None):
     if not re.fullmatch(REPO, target):
         raise ValueError("目标仓库格式无效")
     if part == "live":
         upstream = settings["upstream"]
-        sha, tree = snapshot(upstream, settings["branch"])
-        counts, files = build_live(settings, f"{RAW}{upstream}/{sha}/", tree)
+        if library:
+            sha = library.index["liveRevision"]
+            counts, files = build_live(settings, None, None, library)
+        else:
+            sha, tree = snapshot(upstream, settings["branch"])
+            counts, files = build_live(settings, f"{RAW}{upstream}/{sha}/", tree)
         counts["liveRevision"] = sha
     else:
-        counts, files = build_vod(settings, target, previous, retry)
+        counts, files = build_vod(settings, target, previous, retry, library)
+    if library:
+        counts[part+"Check"].update(library.status())
     check_counts(counts, settings, previous, part=part)
     check_files(files)
     counts[part+"Check"]["checkedAt"] = timestamp()
@@ -297,6 +330,10 @@ def gather(folder, out, target):
         source = locations[part]
         if not source.exists():
             for name in names:
+                if name == "cloud.json" and not (out/name).exists() and (out/"status.json").exists():
+                    prior = json.loads((out/"status.json").read_bytes())
+                    if "loginEntries" not in prior.get("vodCheck", {}):
+                        continue
                 if not (out/name).is_file() or (out/name).is_symlink() or not (out/name).stat().st_size:
                     raise ValueError("缺少上次发布的文件")
             continue
@@ -321,6 +358,8 @@ def main():
     group.add_argument("--part", choices=tuple(FILES))
     group.add_argument("--assemble", type=Path)
     parser.add_argument("--previous", type=Path)
+    parser.add_argument("--library", type=Path)
+    parser.add_argument("--backup-mode", choices=("synced", "fallback", "backup-only"), default="backup-only")
     parser.add_argument("--vod-only", action="store_true")
     parser.add_argument("--retry-unverified", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
@@ -335,10 +374,13 @@ def main():
         raise ValueError("已有成品属于其他仓库")
     retry = None
     if args.retry_unverified:
+        sites = json.loads((source / "config.json").read_text(encoding="utf8"))["sites"]
         retry = (json.loads((source / "vod-quality.json").read_text(encoding="utf8")),
-                 json.loads((source / "config.json").read_text(encoding="utf8"))["sites"])
+                 [s for s in sites if not vod.requires_login(s)])
     if args.part:
-        counts, files = build_part(args.part, settings, args.repository, previous, retry)
+        library = (Library(args.library, settings, args.repository, baseline(args.library), args.backup_mode)
+                   if args.library else None)
+        counts, files = build_part(args.part, settings, args.repository, previous, retry, library)
         files["result.json"] = dumps({"part": args.part, "repository": args.repository,
                                      "base": baseline(source), "run": os.getenv("GITHUB_RUN_ID"),
                                      "counts": counts, "checksums": checksums(files)})

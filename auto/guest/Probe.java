@@ -18,7 +18,7 @@ public final class Probe extends Activity {
     private final ExecutorService workers = Executors.newFixedThreadPool(7);
     private final ScheduledExecutorService clock = Executors.newScheduledThreadPool(1);
     private static final ThreadLocal<String> issue = new ThreadLocal<>();
-    private ClassLoader loader;
+    private final Map<String, ClassLoader> loaders = new HashMap<>();
 
     @Override public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
@@ -62,22 +62,28 @@ public final class Probe extends Activity {
         catch (JSONException ignored) { return new JSONObject(); }
     }
 
+    private void loadJar(Context app, String file) throws Exception {
+        if (loaders.containsKey(file)) return;
+        if (!file.matches("(?:spider|[0-9a-f]{64})[.]jar")) throw new IOException();
+        File jar = new File(getFilesDir(), file);
+        try (InputStream in = getAssets().open(file); OutputStream out = new FileOutputStream(jar)) {
+            byte[] buf = new byte[16384]; int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        }
+        if (!jar.setReadOnly()) throw new IOException();
+        ClassLoader loader = new DexClassLoader(jar.getPath(), getCodeCacheDir().getPath(), null, getClassLoader());
+        try {
+            loader.loadClass("com.github.catvod.spider.Init").getMethod("init", Context.class)
+                    .invoke(null, app);
+        } catch (Throwable ignored) {}
+        loaders.put(file, loader);
+    }
+
     private void runAll() throws Exception {
         Context app = getApplicationContext();
         com.github.catvod.Runtime.set(app);
         com.github.catvod.Runtime.setActivity(() -> this);
         com.github.catvod.Runtime.setToast(s -> {});
-        File jar = new File(getFilesDir(), "spider.jar");
-        try (InputStream in = getAssets().open("spider.jar"); OutputStream out = new FileOutputStream(jar)) {
-            byte[] buf = new byte[16384]; int n;
-            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-        }
-        if (!jar.setReadOnly()) throw new IOException();
-        loader = new DexClassLoader(jar.getPath(), getCodeCacheDir().getPath(), null, getClassLoader());
-        try {
-            loader.loadClass("com.github.catvod.spider.Init").getMethod("init", Context.class)
-                    .invoke(null, app);
-        } catch (Throwable ignored) {}
         JSONArray sites;
         try (InputStream in = getAssets().open("player-flags.json");
              Scanner scan = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
@@ -88,6 +94,8 @@ public final class Probe extends Activity {
              Scanner scan = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
             sites = new JSONArray(scan.next());
         }
+        for (int i=0; i<sites.length(); i++)
+            loadJar(app, sites.getJSONObject(i).optString("_probeJar", "spider.jar"));
         CountDownLatch done = new CountDownLatch(sites.length());
         for (int i=0; i<sites.length(); i++) {
             JSONObject item = sites.getJSONObject(i);
@@ -114,6 +122,7 @@ public final class Probe extends Activity {
         Spider spider;
         try {
             String name = "com.github.catvod.spider." + site.getString("api").substring(4);
+            ClassLoader loader = loaders.get(site.optString("_probeJar", "spider.jar"));
             spider = (Spider)loader.loadClass(name).getConstructor().newInstance();
         } catch (Throwable e) { note(e); return failure("loadError"); }
         try {

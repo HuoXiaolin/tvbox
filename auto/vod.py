@@ -16,13 +16,56 @@ from media_http import Rejected, fetch
 from streamcheck import Result, check_url
 
 TOOLS = {"csp_Config", "csp_LocalFile", "csp_Push"}
-ACCOUNT = {"csp_PanAli", "csp_PanQuark", "csp_PanUC", "csp_PanBaidu", "csp_PanXunlei",
-           "csp_PanGuangya", "csp_PanTianyi", "csp_Pan123"}
+ACCOUNT = {
+    "csp_PanAli": "阿里云盘", "csp_PanQuark": "夸克网盘", "csp_PanUC": "UC网盘",
+    "csp_PanBaidu": "百度网盘", "csp_PanXunlei": "迅雷云盘", "csp_PanGuangya": "光鸭云盘",
+    "csp_PanTianyi": "天翼云盘", "csp_Pan123": "123云盘",
+}
 REASONS = {"noCatalog", "noEpisodes", "noDirectMedia", "timeout", "runtimeError",
            "clientRequired", "noVideo", "unsupported", "loadError", "initError",
            "needsParser", "localPlayer", "protected", "noDetails", "emptyPlayer",
            "nonHttp", "emptyCategory", "folderOnly", "noResults"}
 TRANSIENT = {"timeout", "network", "http5xx", "shortRead"}
+
+
+def requires_login(site):
+    """Do not mistake public PanWebShare / PanSou search plugins for personal drives."""
+    api, name = site.get("api", ""), site.get("name", "")
+    if not isinstance(api, str) or not isinstance(name, str):
+        return False
+    return (api in ACCOUNT or
+            any(str(site.get(k, "")).lower() in ("1", "true", "required")
+                for k in ("loginRequired", "requiresLogin", "needLogin", "accountRequired", "needAuth")) or
+            bool(re.search(r"需(?:要)?登[录陆]|请先登录|登录后使用", name)) or
+            (api.startswith("csp_Pan") and bool(re.search("网盘|云盘", name))
+             and not api.startswith(("csp_PanWebShare", "csp_PanSou"))))
+
+
+def account_entries(items, base):
+    """Keep login entry points apart from anonymous results. Never export session data."""
+    entries = {}
+    for row, site in items:
+        if row.get("reason") != "accountRequired" or site.get("backupBlocked"):
+            continue
+        api = site["api"]
+        kind = site["type"]
+        if kind == 3:
+            if not (re.fullmatch(r"csp_[A-Za-z0-9_]+", api) or
+                    (api.startswith(base+"packs/") and api.endswith((".js", ".py")) and usable_url(api))):
+                continue
+        elif kind not in (0, 1) or not usable_url(api):
+            continue
+        key = ACCOUNT.get(api, site["key"])
+        name = ACCOUNT.get(api, site["name"])
+        label = "【网盘·需登录】" if api in ACCOUNT or re.search("网盘|云盘", name) else "【需登录】"
+        entry = {"key": key, "name": label + name, "type": kind,
+                 "api": api, "searchable": 0, "quickSearch": 0, "filterable": 0, "changeable": 0}
+        jar = site.get("jar")
+        if jar and re.fullmatch(re.escape(base) + r"packs/[0-9a-f]{64}/jar/spider\.jar;md5;[0-9a-fA-F]{32}", jar):
+            entry["jar"] = jar
+        entries.setdefault(key, entry)
+    order = {name: i for i, name in enumerate(ACCOUNT.values())}
+    return sorted(entries.values(), key=lambda s: (order.get(s["key"], len(order)), s["key"]))
 
 
 def address(url, **query):
@@ -250,10 +293,10 @@ def classify(sites, settings, has_credentials):
             reason = "excluded"
         elif api in TOOLS:
             reason = "clientTool"
-        elif api in ACCOUNT:
-            reason = "accountRequired"
-        elif has_credentials(site):
+        elif site.get("backupBlocked") or has_credentials(site):
             reason = "sensitiveConfig"
+        elif requires_login(site):
+            reason = "accountRequired"
         elif kind in (0, 1):
             if not usable_url(api):
                 reason = "unsafeUrl"

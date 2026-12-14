@@ -1,0 +1,154 @@
+"""Synthetic snapshots exercise deletion, shrinking lists and removal of plugins."""
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import backup
+import library
+import streamcheck
+import update
+import vod
+
+
+class Fixture:
+    def __init__(self, n=1):
+        self.rev = str(n)*40
+        jar = b"PK-mock-" + str(n).encode()
+        sites = [
+            dict(name="CMS", key="cms", type=1, api=f"https://api.example/{n}"),
+            dict(name="Stable", key="s", type=1, api="https://api.example/constant"),
+            dict(name="Bad", key="protected", type=3, api="csp_Foo", ext={"token": "secret-data"}),
+        ]
+        if n == 1:
+            sites += [dict(name="旧站", key="old", type=3, api="csp_First"),
+                      dict(name="JS", key="script", type=3, api="./js/测试.js")]
+        config = {"sites": sites, "spider": "./jar/spider.jar;md5;" +
+                  hashlib.md5(jar, usedforsecurity=False).hexdigest()}
+        self.files = {"jsm.json": json.dumps(config).encode(), "jar/spider.jar": jar,
+                      "js/测试.js": b"import helper from '../lib/helper.js'",
+                      "lib/helper.js": b"export default 42",
+                      "list.txt": f"Example,https://media.example/{n}".encode()}
+
+    def read(self, name):
+        return self.files[name]
+
+
+class ArchiveTests(unittest.TestCase):
+    target = "tester/tvbox"
+    opts = dict(upstream="old/tvbox", branch="master", excludeSites=[], excludeGroups=[],
+                extraSites=[], liveCheck={}, maxLinesPerChannel=5, minChannels=1, minCms=1,
+                vodCheck=dict(minDecoded=2, timeoutSeconds=10, titles=3),
+                playlists=[dict(name="Source", url="./list.txt")])
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.refresh(Fixture())
+
+    def refresh(self, snap):
+        with patch.object(backup, "Source", return_value=snap), \
+                patch.object(backup, "seed", return_value=([], [("G", "Old", "https://saved.example/a")])):
+            return backup.refresh(self.root, None, self.opts, self.target, None)
+
+    def load(self):
+        return library.Library(self.root, self.opts, self.target, "a"*40, "fallback")
+
+    def test_deleted_repo_still_builds_both_from_backup(self):
+        with patch("backup.Source", side_effect=OSError("deleted")):
+            self.assertEqual(backup.refresh(self.root, None, self.opts, self.target, None), "fallback")
+        lib = self.load()
+        with patch("update.snapshot", side_effect=AssertionError), patch("update.download", side_effect=AssertionError), \
+                patch("streamcheck.inspect_all", side_effect=lambda urls, _: {
+                    u: streamcheck.Result(1280, 720, 5, 200, 3, "HLS") for u in urls}), \
+                patch("guests.collect", return_value={}), patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", return_value=[[{"url": "https://media.example/film"}]]), \
+                patch("vod.check_url", return_value=streamcheck.Result(1280, 720, 6, 500, 2, "HLS")):
+            parts = {k: update.build_part(k, self.opts, self.target, None, library=lib) for k in ("live", "vod")}
+            data = update.combine(self.opts, self.target, None, parts)
+        self.assertIn("https://saved.example/a", data["live.txt"])
+        self.assertNotIn("old/tvbox", data["config.json"])
+        self.assertEqual(json.loads(data["status.json"])["sites"], 2)
+        self.assertIn("tester/tvbox/tvbox-feed/live.txt", data["config.json"])
+
+    def test_shrink_and_changed_endpoint_keep_old_assets(self):
+        self.refresh(Fixture(2))
+        lib = self.load()
+        self.assertEqual(len(lib.index["live"]), 3)
+        config, count = lib.catalog(self.opts, update.resolve)
+        self.assertEqual(count, 3)
+        sites = {row["key"]: row for row in config["sites"]}
+        self.assertEqual(len(sites), 6)
+        self.assertEqual(lib.read(sites["old"]["jar"].split(";")[0]), b"PK-mock-1")
+        self.assertEqual(lib.read(config["spider"].split(";")[0]), b"PK-mock-2")
+        self.assertIn(b"helper", lib.read(sites["script"]["api"]))
+        self.assertTrue(any(k.endswith("lib/helper.js") for k in lib.tree))
+        self.assertIn("https://api.example/1", {s["api"] for s in sites.values()})
+        self.assertNotIn("old/tvbox", str(config))
+        self.assertTrue(all("tester/tvbox/" in link for link in
+                            (sites["old"]["jar"], sites["script"]["api"], config["spider"])))
+
+    def test_missing_script_or_broken_jar_uses_good_copy(self):
+        for name in ("lib/helper.js", "jar/spider.jar"):
+            bad = Fixture()
+            del bad.files[name]
+            self.assertEqual(self.refresh(bad), "fallback")
+        broken = Fixture(2)
+        broken.files["jar/spider.jar"] = b"PK-corrupted"
+        self.assertEqual(self.refresh(broken), "fallback")
+        self.assertEqual(self.load().index["packs"][0]["revision"], "1"*40)
+        self.assertEqual(len(self.load().index["live"]), 3)
+
+    def test_do_not_backup_secrets_or_unsafe_paths(self):
+        f = Fixture()
+        record, data = backup.collect_pack(f, self.opts["upstream"])
+        self.assertNotIn(b"secret-data", data["jsm.json"])
+        self.assertTrue(json.loads(data["jsm.json"])["sites"][2]["backupBlocked"])
+        for path in ("../a.py", ".github/workflows/test.yml", "lib/token.json", "js/../../oops.js"):
+            self.assertFalse(library.asset_path(path))
+        self.assertFalse(backup.merge_lines([[("G","N","https://m.example/x?token=abc")]], []))
+
+    def test_tamper_detected(self):
+        lib = self.load()
+        (self.root / next(x for x in lib.tree if x.endswith("helper.js"))).write_bytes(b"changed")
+        with self.assertRaises(ValueError):
+            self.load()
+
+    def test_offline_does_not_contact_upstream(self):
+        with patch("backup.Source", side_effect=AssertionError), patch("backup.get_lines", side_effect=AssertionError):
+            self.assertEqual(backup.refresh(self.root, None, self.opts, self.target, None, offline=True), "backup-only")
+
+    def test_login_group_is_preserved_and_new_entries_are_discovered(self):
+        snap = Fixture()
+        cfg = json.loads(snap.files["jsm.json"])
+        cfg["sites"] += [dict(type=3, key=n, name=n, api=api) for api, n in vod.ACCOUNT.items()]
+        cfg["sites"] += [
+            dict(type=3, key="new", name="新网盘", api="csp_PanNew"),
+            dict(type=3, key="member", name="会员", api="csp_Member", needLogin=True),
+            dict(type=3, key="search", name="搜索", api="csp_PanWebShare"),
+            dict(type=3, key="unsafe", name="需登录", api="csp_User", header={"Cookie": "secret"}),
+        ]
+        snap.files["jsm.json"] = json.dumps(cfg).encode()
+        self.refresh(snap)
+        self.refresh(Fixture(2))
+        lib = self.load()
+        merged, _ = lib.catalog(self.opts, update.resolve)
+        rows = vod.classify(merged["sites"], self.opts, update.contains_credentials)
+        entries = vod.account_entries(rows, lib.base)
+        self.assertEqual([s["key"] for s in entries[:8]], list(vod.ACCOUNT.values()))
+        self.assertEqual({s["key"] for s in entries[8:]}, {"new", "member"})
+        self.assertTrue(all(vod.requires_login(s) and "需登录" in s["name"] for s in entries))
+        self.assertTrue(all("jar" in s for s in entries))
+        self.assertNotIn("secret", str(entries))
+
+    def test_no_duplicate_or_older_active_pack(self):
+        for i in (1, 2, 2, 1):
+            self.refresh(Fixture(i))
+        lib = self.load()
+        self.assertEqual(len(lib.index["packs"]), 2)
+        self.assertEqual(lib.index["packs"][0]["revision"], "1"*40)
+        with self.assertRaises(ValueError):
+            lib.read("https://raw.githubusercontent.com/old/tvbox/master/py/other.py")

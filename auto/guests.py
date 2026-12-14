@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
+from library import digest
 import re
 import subprocess
 import tempfile
@@ -14,10 +15,12 @@ IMAGE = "tvbox-vod-trial"
 LIMIT = 128 * 1024
 
 
-def android(sites, work, jar, flags):
+def android(sites, work, jar, flags, archived=None):
     assets = work / "assets"
     assets.mkdir(parents=True)
     (assets / "spider.jar").write_bytes(jar)
+    for name, blob in (archived or {}).items():
+        (assets/name).write_bytes(blob)
     (assets / "player-flags.json").write_text(json.dumps(flags), encoding="utf8")
     (assets / "sites.json").write_text(json.dumps(sites, ensure_ascii=False), encoding="utf8")
     subprocess.run(["bash", str(HERE / "android.sh"), str(work)], timeout=1050, check=True)
@@ -81,21 +84,30 @@ def scripts(sites, work, base, tree, download, flags):
     subprocess.run(["docker", "build", "-q", "-t", IMAGE, str(HERE)], check=True, timeout=300)
     jobs, result = [], {}
     imports = {"lib/dual.js", "lib/gbk.js", "js/_shanglei.js"}
+    versions = set()
     for i, site in enumerate(sites):
         path = unquote(site["api"].removeprefix(base))
         if (not site["api"].startswith(base) or path not in tree or
-                not re.fullmatch(r"(js|py)/[\w .-]+\.(?:py|js)", path)):
+                not re.fullmatch(r"(?:packs/[a-f0-9]{64}/)?(js|py)/[\w .-]+\.(?:py|js)", path)):
             result[site["key"]] = {"reason": "unsupported"}
             continue
         imports.add(path)
+        if path.startswith("packs/"):
+            versions.add(path.split("/")[1])
         jobs.append((i, site, path))
+    for version in versions:
+        folder = work / "packs" / version
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "player-flags.json").write_text(json.dumps(flags), encoding="utf8")
+        imports.update(name for name in tree if name.startswith(f"packs/{version}/")
+                       and name.endswith((".js", ".mjs", ".py")))
 
     def copy(name):
         if name not in tree:
             return
         from urllib.parse import quote
         file = work / name
-        file.parent.mkdir(exist_ok=True)
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(download(base + quote(name), 3*1024*1024))
 
     with ThreadPoolExecutor(max_workers=5) as pool:
@@ -128,13 +140,30 @@ def collect(items, base, tree, jar, download, flags=()):
     if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("RUNNER_ENVIRONMENT") != "github-hosted":
         raise RuntimeError("扩展试播需使用 GitHub 托管的临时运行器")
     eligible = [(row, site) for row, site in items if site.get("type") == 3 and "reason" not in row]
-    jars = [s for r, s in eligible if r["engine"] == "JAR"]
+    jars = []
+    archived = {}
+    for row, site in eligible:
+        if row["engine"] != "JAR":
+            continue
+        local = dict(site)
+        local.pop("_probeJar", None)
+        if alt := site.get("jar"):
+            # Only use archived per-site JARs read by Library.read, never an external URL.
+            addr = alt.partition(";")[0]
+            path = addr.removeprefix(base)
+            if not re.fullmatch(r"packs/[a-f0-9]{64}/jar/spider.jar", path) or path not in tree:
+                raise ValueError("历史插件未归档")
+            data = download(addr, 12*1024*1024)
+            name = digest(data) + ".jar"
+            archived[name] = data
+            local["_probeJar"] = name
+        jars.append(local)
     files = [s for r, s in eligible if r["engine"] in ("JS", "Python")]
     results = {}
     with tempfile.TemporaryDirectory() as tmp, ThreadPoolExecutor(max_workers=2) as pool:
         tasks = []
         if jars:
-            tasks.append(pool.submit(android, jars, Path(tmp)/"device", jar, flags))
+            tasks.append(pool.submit(android, jars, Path(tmp)/"device", jar, flags, archived))
         if files:
             tasks.append(pool.submit(scripts, files, Path(tmp)/"scripts", base, tree, download, flags))
         for task in tasks:

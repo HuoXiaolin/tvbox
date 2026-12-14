@@ -11,8 +11,12 @@ on:
         description: 只复查上次未验证的点播条目，沿用同版本其他检测结果
         type: boolean
         default: false
+      backup_only:
+        description: 仅使用本仓库备份试播与发布，不读取原作者仓库
+        type: boolean
+        default: false
       preview:
-        description: 仅检测，暂不发布
+        description: 只用已有备份检测，不写入任何分支
         type: boolean
         default: false
   schedule:
@@ -26,7 +30,88 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  backup:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+      mode: ${{ steps.collect.outputs.mode }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ARCHIVE: tvbox-backup
+      FEED: tvbox-feed
+      RETRY: ${{ inputs.retry_unverified }}
+      OFFLINE: ${{ inputs.backup_only || inputs.retry_unverified || inputs.preview }}
+    steps:
+      - name: 检出更新程序
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /auto/
+          sparse-checkout-cone-mode: false
+
+      - name: 读取本仓库的资源备份与历史订阅
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/library"
+          remote="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          ref=$(git ls-remote --heads "$remote" "refs/heads/$ARCHIVE")
+          if [[ -n "$ref" ]]; then
+            git clone -q --depth=1 --single-branch -b "$ARCHIVE" "$remote" "$dest"
+            test -s "$dest/pool.json"
+            if [[ "$RETRY" == true ]]; then
+              git clone -q --depth=1 --single-branch -b "$FEED" "$remote" "$RUNNER_TEMP/feed"
+              rev=$(jq -r '.vodCheck.backupRevision' "$RUNNER_TEMP/feed/status.json")
+              [[ "$rev" =~ ^[0-9a-f]{40}$ ]]
+              git -C "$dest" fetch -q --depth=1 origin "$rev"
+              git -C "$dest" checkout -q --detach "$rev"
+            fi
+          else
+            git clone -q --single-branch -b "$FEED" "$remote" "$RUNNER_TEMP/feed"
+            git init -q -b "$ARCHIVE" "$dest"
+            git -C "$dest" remote add origin "$remote"
+          fi
+
+      - name: 备份必要资源，合并历史候选
+        id: collect
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$OFFLINE" == true ]]; then args+=(--offline); fi
+          python3 -u auto/backup.py --root "$RUNNER_TEMP/library" --feed "$RUNNER_TEMP/feed" "${args[@]}"
+
+      - name: 保存校验通过的备份并锁定版本
+        id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/library"
+          if [[ "$OFFLINE" != true ]]; then
+            git add -- pool.json packs
+            if ! git diff --cached --quiet; then
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -qm "备份 TVBox 资源及历史候选 $(date -u +%FT%RZ)"
+              for delay in 0 8 20; do
+                sleep "$delay"
+                if git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$ARCHIVE"; then
+                  break
+                fi
+                if [[ "$delay" == 20 ]]; then exit 1; fi
+              done
+            fi
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: backup
     if: github.ref == 'refs/heads/master'
     strategy:
       fail-fast: false
@@ -79,17 +164,32 @@ jobs:
             mkdir -p "$dest"
           fi
 
+      - name: 仅从自己的仓库读取本次备份
+        env:
+          REVISION: ${{ needs.backup.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          dest="$RUNNER_TEMP/library"
+          git init -q "$dest"
+          git -C "$dest" fetch -q --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$REVISION"
+          git -C "$dest" checkout -q --detach "$REVISION"
+          test "$(git -C "$dest" rev-parse HEAD)" = "$REVISION"
+
       - name: 试播、排序并检查数量
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
           PART: ${{ matrix.part }}
+          BACKUP_MODE: ${{ needs.backup.outputs.mode }}
           RETRY_UNVERIFIED: ${{ inputs.retry_unverified }}
         shell: bash
         run: |
           set -euo pipefail
           args=()
           if [[ "$RETRY_UNVERIFIED" == true ]]; then args+=(--retry-unverified); fi
-          python3 -u auto/update.py --part "$PART" --previous "$RUNNER_TEMP/feed" \
+          python3 -u auto/update.py --library "$RUNNER_TEMP/library" --backup-mode "$BACKUP_MODE" \
+            --part "$PART" --previous "$RUNNER_TEMP/feed" \
             --output "$RUNNER_TEMP/part" "${args[@]}"
           {
             echo '### 本次检测结果'
@@ -170,6 +270,7 @@ jobs:
             git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
           fi
           git add -- config.json lite.json live.txt live.m3u status.json quality.json vod-quality.json
+          if [[ -s cloud.json ]]; then git add -- cloud.json; fi
           if git diff --cached --quiet; then
             echo '订阅内容没有变化，保留现有版本。'
             exit 0
