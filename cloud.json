@@ -1,0 +1,88 @@
+{
+  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/jar/spider.jar;md5;aa4bef14eaa44d7877930a9be347ccd1",
+  "sites": [
+    {
+      "key": "阿里云盘",
+      "name": "【网盘·需登录】阿里云盘",
+      "type": 3,
+      "api": "csp_PanAli",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "夸克网盘",
+      "name": "【网盘·需登录】夸克网盘",
+      "type": 3,
+      "api": "csp_PanQuark",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "UC网盘",
+      "name": "【网盘·需登录】UC网盘",
+      "type": 3,
+      "api": "csp_PanUC",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "百度网盘",
+      "name": "【网盘·需登录】百度网盘",
+      "type": 3,
+      "api": "csp_PanBaidu",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "迅雷云盘",
+      "name": "【网盘·需登录】迅雷云盘",
+      "type": 3,
+      "api": "csp_PanXunlei",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "光鸭云盘",
+      "name": "【网盘·需登录】光鸭云盘",
+      "type": 3,
+      "api": "csp_PanGuangya",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "天翼云盘",
+      "name": "【网盘·需登录】天翼云盘",
+      "type": 3,
+      "api": "csp_PanTianyi",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "123云盘",
+      "name": "【网盘·需登录】123云盘",
+      "type": 3,
+      "api": "csp_Pan123",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    }
+  ],
+  "parses": [],
+  "flags": [],
+  "ads": []
+}

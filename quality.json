@@ -7,9 +7,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.293,
-    "startupMs": 227,
-    "headroom": 1.693,
+    "mbps": 1.811,
+    "startupMs": 1120,
+    "headroom": 3.493,
     "smooth": true
   },
   {
@@ -20,9 +20,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 4.471,
-    "startupMs": 2918,
-    "headroom": 7.628,
+    "mbps": 12.814,
+    "startupMs": 183,
+    "headroom": 9.837,
     "smooth": true
   },
   {
@@ -33,9 +33,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 12.015,
-    "startupMs": 200,
-    "headroom": 6.041,
+    "mbps": 14.22,
+    "startupMs": 189,
+    "headroom": 7.138,
     "smooth": true
   },
   {
@@ -46,9 +46,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 13.744,
-    "startupMs": 196,
-    "headroom": 8.761,
+    "mbps": 14.566,
+    "startupMs": 186,
+    "headroom": 9.152,
     "smooth": true
   },
   {
@@ -59,10 +59,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.99,
-    "startupMs": 1258,
-    "headroom": 0.973,
-    "smooth": false
+    "mbps": 2.776,
+    "startupMs": 195,
+    "headroom": 3.926,
+    "smooth": true
   },
   {
     "group": "央视",
@@ -72,9 +72,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.617,
-    "startupMs": 220,
-    "headroom": 2.008,
+    "mbps": 5.017,
+    "startupMs": 194,
+    "headroom": 2.627,
     "smooth": true
   },
   {
@@ -85,9 +85,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 13.339,
-    "startupMs": 190,
-    "headroom": 7.528,
+    "mbps": 15.146,
+    "startupMs": 180,
+    "headroom": 5.973,
     "smooth": true
   },
   {
@@ -98,9 +98,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 13.075,
-    "startupMs": 196,
-    "headroom": 8.53,
+    "mbps": 14.025,
+    "startupMs": 179,
+    "headroom": 16.351,
     "smooth": true
   },
   {
@@ -111,9 +111,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 12.804,
-    "startupMs": 199,
-    "headroom": 14.68,
+    "mbps": 15.204,
+    "startupMs": 178,
+    "headroom": 8.861,
     "smooth": true
   },
   {
@@ -124,9 +124,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.95,
-    "startupMs": 225,
-    "headroom": 1.462,
+    "mbps": 1.695,
+    "startupMs": 209,
+    "headroom": 1.772,
     "smooth": true
   },
   {
@@ -137,9 +137,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.543,
-    "startupMs": 2203,
-    "headroom": 0.721,
+    "mbps": 2.35,
+    "startupMs": 1692,
+    "headroom": 1.029,
     "smooth": false
   },
   {
@@ -150,9 +150,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 12.206,
-    "startupMs": 660,
-    "headroom": 3.822,
+    "mbps": 14.581,
+    "startupMs": 187,
+    "headroom": 5.065,
     "smooth": true
   },
   {
@@ -163,9 +163,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 12.842,
-    "startupMs": 195,
-    "headroom": 3.47,
+    "mbps": 14.474,
+    "startupMs": 186,
+    "headroom": 3.882,
     "smooth": true
   },
   {
@@ -176,9 +176,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 10.93,
-    "startupMs": 198,
-    "headroom": 3.067,
+    "mbps": 14.189,
+    "startupMs": 182,
+    "headroom": 4.069,
     "smooth": true
   },
   {
@@ -189,9 +189,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 14.869,
-    "startupMs": 1047,
-    "headroom": 6.941,
+    "mbps": 7.223,
+    "startupMs": 976,
+    "headroom": 3.349,
     "smooth": true
   },
   {
@@ -202,9 +202,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 187.797,
-    "startupMs": 307,
-    "headroom": 47.046,
+    "mbps": 11.355,
+    "startupMs": 357,
+    "headroom": 2.506,
     "smooth": true
   },
   {
@@ -215,9 +215,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 73.214,
-    "startupMs": 208,
-    "headroom": 16.95,
+    "mbps": 6.883,
+    "startupMs": 698,
+    "headroom": 1.663,
     "smooth": true
   },
   {
@@ -228,9 +228,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 57.868,
-    "startupMs": 284,
-    "headroom": 13.777,
+    "mbps": 8.872,
+    "startupMs": 684,
+    "headroom": 2.109,
     "smooth": true
   },
   {
@@ -241,10 +241,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.355,
-    "startupMs": 1499,
-    "headroom": 0.37,
-    "smooth": false
+    "mbps": 2.246,
+    "startupMs": 2670,
+    "headroom": 5.106,
+    "smooth": true
   },
   {
     "group": "卫视",
@@ -254,9 +254,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.87,
-    "startupMs": 1986,
-    "headroom": 0.281,
+    "mbps": 0.56,
+    "startupMs": 1340,
+    "headroom": 0.181,
     "smooth": false
   },
   {
@@ -267,35 +267,35 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.902,
-    "startupMs": 7113,
-    "headroom": 0.205,
+    "mbps": 1.601,
+    "startupMs": 2328,
+    "headroom": 0.368,
     "smooth": false
   },
   {
     "group": "卫视",
     "name": "人间卫视",
     "rank": 1,
-    "id": "67daec36f5ec9bca",
+    "id": "8e37171db8905ab1",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.116,
-    "startupMs": 2437,
-    "headroom": 0.469,
+    "mbps": 1.415,
+    "startupMs": 2028,
+    "headroom": 0.628,
     "smooth": false
   },
   {
     "group": "卫视",
     "name": "人间卫视",
     "rank": 2,
-    "id": "8e37171db8905ab1",
+    "id": "67daec36f5ec9bca",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.089,
-    "startupMs": 2498,
-    "headroom": 0.424,
+    "mbps": 1.353,
+    "startupMs": 2133,
+    "headroom": 0.591,
     "smooth": false
   },
   {
@@ -306,9 +306,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.132,
-    "startupMs": 1577,
-    "headroom": 0.436,
+    "mbps": 1.743,
+    "startupMs": 4360,
+    "headroom": 0.38,
     "smooth": false
   },
   {
@@ -319,9 +319,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.973,
-    "startupMs": 1860,
-    "headroom": 1.182,
+    "mbps": 0.478,
+    "startupMs": 6868,
+    "headroom": 0.286,
     "smooth": false
   },
   {
@@ -332,9 +332,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.467,
-    "startupMs": 1266,
-    "headroom": 0.719,
+    "mbps": 2.385,
+    "startupMs": 1485,
+    "headroom": 1.17,
+    "smooth": false
+  },
+  {
+    "group": "卫视",
+    "name": "浙江卫视",
+    "rank": 2,
+    "id": "a723224ec6febc7e",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.867,
+    "startupMs": 1737,
+    "headroom": 0.927,
     "smooth": false
   },
   {
@@ -345,9 +358,9 @@
     "format": "HLS",
     "width": 3840,
     "height": 2160,
-    "mbps": 130.478,
-    "startupMs": 639,
-    "headroom": 88.359,
+    "mbps": 7.438,
+    "startupMs": 1577,
+    "headroom": 5.078,
     "smooth": true
   },
   {
@@ -358,9 +371,9 @@
     "format": "HLS",
     "width": 3840,
     "height": 2160,
-    "mbps": 1.944,
-    "startupMs": 2306,
-    "headroom": 0.222,
+    "mbps": 1.26,
+    "startupMs": 4367,
+    "headroom": 0.143,
     "smooth": false
   },
   {
@@ -371,10 +384,23 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.64,
-    "startupMs": 3192,
-    "headroom": 1.253,
-    "smooth": true
+    "mbps": 1.206,
+    "startupMs": 3435,
+    "headroom": 0.936,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "万荣综合",
+    "rank": 1,
+    "id": "5e08a38abc89fbe7",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.731,
+    "startupMs": 1172,
+    "headroom": 0.63,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -384,35 +410,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.078,
-    "startupMs": 3413,
-    "headroom": 0.285,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "上虞新商都",
-    "rank": 1,
-    "id": "93f0b6137d956e53",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 2.166,
-    "startupMs": 979,
-    "headroom": 0.636,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "上虞新闻综合",
-    "rank": 1,
-    "id": "36dda8d663a4bf09",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 1.918,
-    "startupMs": 970,
-    "headroom": 0.618,
+    "mbps": 0.386,
+    "startupMs": 2281,
+    "headroom": 0.111,
     "smooth": false
   },
   {
@@ -423,9 +423,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.903,
-    "startupMs": 3440,
-    "headroom": 2.107,
+    "mbps": 1.486,
+    "startupMs": 3774,
+    "headroom": 1.642,
     "smooth": true
   },
   {
@@ -436,9 +436,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.835,
-    "startupMs": 1569,
-    "headroom": 2.409,
+    "mbps": 2.169,
+    "startupMs": 906,
+    "headroom": 6.248,
     "smooth": true
   },
   {
@@ -449,9 +449,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.062,
-    "startupMs": 2077,
-    "headroom": 0.295,
+    "mbps": 2.211,
+    "startupMs": 953,
+    "headroom": 0.628,
     "smooth": false
   },
   {
@@ -462,23 +462,10 @@
     "format": "HLS",
     "width": 320,
     "height": 240,
-    "mbps": 0.299,
-    "startupMs": 2375,
-    "headroom": 2.857,
+    "mbps": 0.266,
+    "startupMs": 3124,
+    "headroom": 2.543,
     "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "云和新闻综合",
-    "rank": 1,
-    "id": "9edb93ebe8776d1c",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 1.246,
-    "startupMs": 1992,
-    "headroom": 0.474,
-    "smooth": false
   },
   {
     "group": "地方频道",
@@ -488,9 +475,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.462,
-    "startupMs": 2386,
-    "headroom": 1.001,
+    "mbps": 1.705,
+    "startupMs": 2326,
+    "headroom": 0.681,
     "smooth": false
   },
   {
@@ -501,9 +488,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.26,
-    "startupMs": 4643,
-    "headroom": 0.554,
+    "mbps": 1.298,
+    "startupMs": 4983,
+    "headroom": 0.55,
     "smooth": false
   },
   {
@@ -514,9 +501,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 270.198,
-    "startupMs": 3260,
-    "headroom": 109.201,
+    "mbps": 8.575,
+    "startupMs": 587,
+    "headroom": 4.127,
     "smooth": true
   },
   {
@@ -527,9 +514,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.446,
-    "startupMs": 2892,
-    "headroom": 0.356,
+    "mbps": 1.713,
+    "startupMs": 3749,
+    "headroom": 0.851,
     "smooth": false
   },
   {
@@ -540,23 +527,49 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.343,
-    "startupMs": 935,
-    "headroom": 1.532,
-    "smooth": true
+    "mbps": 0.504,
+    "startupMs": 6421,
+    "headroom": 0.575,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "余姚姚江文化",
+    "rank": 2,
+    "id": "1cae15accbf70c68",
+    "format": "HLS",
+    "width": 720,
+    "height": 576,
+    "mbps": 0.53,
+    "startupMs": 7508,
+    "headroom": 0.605,
+    "smooth": false
   },
   {
     "group": "地方频道",
     "name": "余姚新闻综合",
     "rank": 1,
+    "id": "4aa29cbe1ef7b6ee",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 0.393,
+    "startupMs": 2173,
+    "headroom": 0.223,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "余姚新闻综合",
+    "rank": 2,
     "id": "42b2c7bbba5d30d4",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.221,
-    "startupMs": 946,
-    "headroom": 1.263,
-    "smooth": true
+    "mbps": 0.322,
+    "startupMs": 4108,
+    "headroom": 0.187,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -566,48 +579,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.507,
-    "startupMs": 4113,
-    "headroom": 0.857,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "余杭未来E",
-    "rank": 1,
-    "id": "01d9da4a459af871",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 1.112,
-    "startupMs": 3530,
-    "headroom": 0.448,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "余杭综合",
-    "rank": 1,
-    "id": "2308a2fd51e73e46",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 1.918,
-    "startupMs": 1039,
-    "headroom": 1.525,
-    "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "兰溪新闻综合",
-    "rank": 1,
-    "id": "94e7e60289a4da09",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 0.918,
-    "startupMs": 3015,
-    "headroom": 0.524,
+    "mbps": 0.985,
+    "startupMs": 2938,
+    "headroom": 0.56,
     "smooth": false
   },
   {
@@ -618,9 +592,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.779,
-    "startupMs": 4657,
-    "headroom": 0.334,
+    "mbps": 1.58,
+    "startupMs": 2754,
+    "headroom": 0.675,
     "smooth": false
   },
   {
@@ -631,10 +605,10 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.595,
-    "startupMs": 2243,
-    "headroom": 1.264,
-    "smooth": true
+    "mbps": 1.721,
+    "startupMs": 4473,
+    "headroom": 1.382,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -644,10 +618,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 4.664,
-    "startupMs": 1602,
-    "headroom": 2.277,
-    "smooth": true
+    "mbps": 2.523,
+    "startupMs": 1378,
+    "headroom": 1.004,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -657,10 +631,23 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.67,
-    "startupMs": 2429,
-    "headroom": 1.572,
-    "smooth": true
+    "mbps": 2.996,
+    "startupMs": 1501,
+    "headroom": 0.507,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "古县综合",
+    "rank": 1,
+    "id": "1754a756a0d4dc5e",
+    "format": "HLS",
+    "width": 720,
+    "height": 576,
+    "mbps": 1.138,
+    "startupMs": 4719,
+    "headroom": 0.253,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -670,10 +657,10 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 0.559,
-    "startupMs": 2090,
-    "headroom": 6.483,
-    "smooth": true
+    "mbps": 0.392,
+    "startupMs": 4088,
+    "headroom": 4.562,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -683,9 +670,9 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 0.548,
-    "startupMs": 1843,
-    "headroom": 6.337,
+    "mbps": 0.39,
+    "startupMs": 3335,
+    "headroom": 4.525,
     "smooth": true
   },
   {
@@ -696,10 +683,10 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.361,
-    "startupMs": 2263,
-    "headroom": 1.678,
-    "smooth": true
+    "mbps": 0.695,
+    "startupMs": 6344,
+    "headroom": 0.844,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -709,9 +696,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.507,
-    "startupMs": 4390,
-    "headroom": 0.125,
+    "mbps": 0.397,
+    "startupMs": 3646,
+    "headroom": 0.136,
     "smooth": false
   },
   {
@@ -722,9 +709,9 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 0.131,
-    "startupMs": 2637,
-    "headroom": 4.132,
+    "mbps": 0.139,
+    "startupMs": 2466,
+    "headroom": 4.397,
     "smooth": true
   },
   {
@@ -735,10 +722,10 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 0.396,
-    "startupMs": 1223,
-    "headroom": 0.534,
-    "smooth": false
+    "mbps": 1.424,
+    "startupMs": 1127,
+    "headroom": 1.63,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -748,9 +735,9 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 1.209,
-    "startupMs": 1011,
-    "headroom": 1.537,
+    "mbps": 1.307,
+    "startupMs": 1079,
+    "headroom": 1.645,
     "smooth": true
   },
   {
@@ -761,9 +748,9 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 0.222,
-    "startupMs": 1056,
-    "headroom": 6.989,
+    "mbps": 0.163,
+    "startupMs": 1891,
+    "headroom": 5.131,
     "smooth": true
   },
   {
@@ -774,9 +761,9 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 0.247,
-    "startupMs": 1109,
-    "headroom": 7.797,
+    "mbps": 0.245,
+    "startupMs": 1111,
+    "headroom": 7.711,
     "smooth": true
   },
   {
@@ -787,9 +774,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.721,
-    "startupMs": 6347,
-    "headroom": 0.309,
+    "mbps": 1.246,
+    "startupMs": 3748,
+    "headroom": 0.577,
     "smooth": false
   },
   {
@@ -800,9 +787,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.156,
-    "startupMs": 6692,
-    "headroom": 0.452,
+    "mbps": 0.702,
+    "startupMs": 4477,
+    "headroom": 1.303,
     "smooth": false
   },
   {
@@ -813,49 +800,23 @@
     "format": "HLS",
     "width": 1024,
     "height": 768,
-    "mbps": 2.009,
-    "startupMs": 4004,
-    "headroom": 0.594,
+    "mbps": 2.159,
+    "startupMs": 2601,
+    "headroom": 0.728,
     "smooth": false
   },
   {
     "group": "地方频道",
-    "name": "嵊州新闻综合",
+    "name": "定襄综合",
     "rank": 1,
-    "id": "f37e4383c140bf94",
+    "id": "3af4c02593360f7a",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.004,
-    "startupMs": 954,
-    "headroom": 1.144,
+    "mbps": 1.131,
+    "startupMs": 4477,
+    "headroom": 0.819,
     "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "嵊州新闻综合",
-    "rank": 2,
-    "id": "f4736922987ecd66",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 0.921,
-    "startupMs": 964,
-    "headroom": 0.53,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "嵊泗综合",
-    "rank": 1,
-    "id": "90968e5094a8e5df",
-    "format": "HLS",
-    "width": 720,
-    "height": 576,
-    "mbps": 2.297,
-    "startupMs": 1003,
-    "headroom": 1.416,
-    "smooth": true
   },
   {
     "group": "地方频道",
@@ -865,36 +826,36 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.385,
-    "startupMs": 2206,
-    "headroom": 0.372,
+    "mbps": 2.021,
+    "startupMs": 1858,
+    "headroom": 0.545,
     "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "平湖新闻综合",
-    "rank": 1,
-    "id": "1d5932d046af8896",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 1.198,
-    "startupMs": 950,
-    "headroom": 3.429,
-    "smooth": true
   },
   {
     "group": "地方频道",
     "name": "平湖民生休闲",
     "rank": 1,
+    "id": "b0e3cad0b6657665",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 1.059,
+    "startupMs": 2077,
+    "headroom": 5.177,
+    "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "平湖民生休闲",
+    "rank": 2,
     "id": "16cacf2fd21eba4f",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.578,
-    "startupMs": 906,
-    "headroom": 7.498,
-    "smooth": true
+    "mbps": 0.352,
+    "startupMs": 5094,
+    "headroom": 2.023,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -904,9 +865,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.021,
-    "startupMs": 2155,
-    "headroom": 0.31,
+    "mbps": 1.836,
+    "startupMs": 1610,
+    "headroom": 0.552,
     "smooth": false
   },
   {
@@ -917,10 +878,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.971,
-    "startupMs": 3351,
-    "headroom": 1.595,
-    "smooth": true
+    "mbps": 0.684,
+    "startupMs": 7835,
+    "headroom": 0.545,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -930,23 +891,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 7.27,
-    "startupMs": 1134,
-    "headroom": 3.525,
+    "mbps": 4.654,
+    "startupMs": 1313,
+    "headroom": 1.844,
     "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "庆元新闻综合",
-    "rank": 1,
-    "id": "954588dd1ac7d3c3",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 0.76,
-    "startupMs": 4732,
-    "headroom": 0.333,
-    "smooth": false
   },
   {
     "group": "地方频道",
@@ -956,9 +904,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.073,
-    "startupMs": 938,
-    "headroom": 0.907,
+    "mbps": 0.515,
+    "startupMs": 3000,
+    "headroom": 0.228,
     "smooth": false
   },
   {
@@ -969,74 +917,22 @@
     "format": "HLS",
     "width": 320,
     "height": 240,
-    "mbps": 0.86,
-    "startupMs": 1727,
-    "headroom": 8.229,
-    "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "开化国家公园",
-    "rank": 1,
-    "id": "bff897ac15aacd5f",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 2.345,
-    "startupMs": 961,
-    "headroom": 1.47,
-    "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "开化国家公园",
-    "rank": 2,
-    "id": "186f05b9f6655041",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 1.306,
-    "startupMs": 2018,
-    "headroom": 0.819,
+    "mbps": 0.284,
+    "startupMs": 4055,
+    "headroom": 2.715,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "开化国家公园",
-    "rank": 3,
+    "rank": 1,
     "id": "9084a89e20a04f76",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.875,
-    "startupMs": 2004,
-    "headroom": 0.549,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "开化新闻综合",
-    "rank": 1,
-    "id": "05f713342abc8911",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 1.329,
-    "startupMs": 945,
-    "headroom": 0.835,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "张掖新闻综合",
-    "rank": 1,
-    "id": "04421ab13d65acf5",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 0.891,
-    "startupMs": 8427,
-    "headroom": 0.348,
+    "mbps": 1.065,
+    "startupMs": 3990,
+    "headroom": 0.668,
     "smooth": false
   },
   {
@@ -1047,10 +943,23 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.336,
-    "startupMs": 1130,
-    "headroom": 4.909,
-    "smooth": true
+    "mbps": 1.932,
+    "startupMs": 2634,
+    "headroom": 1.172,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "怀仁综合",
+    "rank": 1,
+    "id": "f10826ec30ab5c30",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.274,
+    "startupMs": 3110,
+    "headroom": 0.949,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1060,48 +969,22 @@
     "format": "HLS",
     "width": 320,
     "height": 240,
-    "mbps": 0.453,
-    "startupMs": 1772,
-    "headroom": 4.336,
+    "mbps": 0.3,
+    "startupMs": 3619,
+    "headroom": 2.873,
     "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "文成新闻综合",
-    "rank": 1,
-    "id": "fe3b4c60419c30c0",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 0.92,
-    "startupMs": 3666,
-    "headroom": 0.564,
-    "smooth": false
   },
   {
     "group": "地方频道",
     "name": "文成综合",
     "rank": 1,
-    "id": "f01d45cfc8259b02",
+    "id": "31c1d203905821eb",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.186,
-    "startupMs": 968,
-    "headroom": 1.34,
-    "smooth": true
-  },
-  {
-    "group": "地方频道",
-    "name": "新昌新闻综合",
-    "rank": 1,
-    "id": "1dbdf9e159218d19",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 1.631,
-    "startupMs": 2871,
-    "headroom": 0.739,
+    "mbps": 0.862,
+    "startupMs": 5340,
+    "headroom": 0.524,
     "smooth": false
   },
   {
@@ -1112,9 +995,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.268,
-    "startupMs": 1215,
-    "headroom": 8.186,
+    "mbps": 0.111,
+    "startupMs": 2010,
+    "headroom": 3.396,
     "smooth": true
   },
   {
@@ -1125,9 +1008,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.877,
-    "startupMs": 3148,
-    "headroom": 0.438,
+    "mbps": 0.975,
+    "startupMs": 6683,
+    "headroom": 0.502,
     "smooth": false
   },
   {
@@ -1138,23 +1021,23 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.584,
-    "startupMs": 2161,
-    "headroom": 0.691,
+    "mbps": 1.556,
+    "startupMs": 2003,
+    "headroom": 0.668,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "普陀电视台",
     "rank": 1,
-    "id": "ca30adc5e3a2b660",
+    "id": "51c846739e8da4b2",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.431,
-    "startupMs": 3129,
-    "headroom": 1.465,
-    "smooth": true
+    "mbps": 0.765,
+    "startupMs": 4283,
+    "headroom": 0.463,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1164,9 +1047,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.991,
-    "startupMs": 3360,
-    "headroom": 0.306,
+    "mbps": 1.563,
+    "startupMs": 2973,
+    "headroom": 0.483,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "松潘新闻综合",
+    "rank": 1,
+    "id": "8b9841d334e63daa",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.426,
+    "startupMs": 1483,
+    "headroom": 0.247,
     "smooth": false
   },
   {
@@ -1177,9 +1073,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.173,
-    "startupMs": 955,
-    "headroom": 0.259,
+    "mbps": 1.715,
+    "startupMs": 2968,
+    "headroom": 0.205,
     "smooth": false
   },
   {
@@ -1190,9 +1086,22 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.954,
-    "startupMs": 1716,
-    "headroom": 1.892,
+    "mbps": 0.604,
+    "startupMs": 2938,
+    "headroom": 0.538,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "武进新闻",
+    "rank": 1,
+    "id": "35d4da97f3a6dc81",
+    "format": "HLS",
+    "width": 720,
+    "height": 576,
+    "mbps": 0.697,
+    "startupMs": 2448,
+    "headroom": 1.681,
     "smooth": true
   },
   {
@@ -1203,23 +1112,10 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 0.463,
-    "startupMs": 3706,
-    "headroom": 0.764,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "永嘉新闻综合",
-    "rank": 1,
-    "id": "590eafdfe0203435",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 2.269,
-    "startupMs": 959,
-    "headroom": 0.413,
-    "smooth": false
+    "mbps": 0.699,
+    "startupMs": 2737,
+    "headroom": 1.68,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1229,9 +1125,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.62,
-    "startupMs": 3918,
-    "headroom": 0.633,
+    "mbps": 0.8,
+    "startupMs": 11118,
+    "headroom": 0.312,
     "smooth": false
   },
   {
@@ -1242,10 +1138,10 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.04,
-    "startupMs": 2576,
-    "headroom": 1.34,
-    "smooth": true
+    "mbps": 1.904,
+    "startupMs": 1125,
+    "headroom": 0.945,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1255,9 +1151,9 @@
     "format": "HLS",
     "width": 320,
     "height": 240,
-    "mbps": 0.787,
-    "startupMs": 1731,
-    "headroom": 7.536,
+    "mbps": 0.366,
+    "startupMs": 2281,
+    "headroom": 3.505,
     "smooth": true
   },
   {
@@ -1268,9 +1164,22 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.722,
-    "startupMs": 1932,
-    "headroom": 0.184,
+    "mbps": 1.522,
+    "startupMs": 3955,
+    "headroom": 0.471,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "汾西综合",
+    "rank": 1,
+    "id": "293c7db03b62e811",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 0.896,
+    "startupMs": 4829,
+    "headroom": 0.381,
     "smooth": false
   },
   {
@@ -1281,22 +1190,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.55,
-    "startupMs": 2082,
-    "headroom": 0.664,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "洞头综合",
-    "rank": 1,
-    "id": "cebb6d3bea680ee1",
-    "format": "HLS",
-    "width": 720,
-    "height": 540,
-    "mbps": 1.35,
-    "startupMs": 1666,
-    "headroom": 0.774,
+    "mbps": 1.672,
+    "startupMs": 1854,
+    "headroom": 0.719,
     "smooth": false
   },
   {
@@ -1307,10 +1203,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.831,
-    "startupMs": 1150,
-    "headroom": 1.115,
-    "smooth": false
+    "mbps": 2.382,
+    "startupMs": 1001,
+    "headroom": 1.51,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1320,22 +1216,35 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.807,
-    "startupMs": 2757,
-    "headroom": 0.537,
+    "mbps": 2.435,
+    "startupMs": 1165,
+    "headroom": 0.723,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "浙江国际",
     "rank": 1,
+    "id": "d5a2abf23b8ecb5f",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.692,
+    "startupMs": 1851,
+    "headroom": 1.031,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江国际",
+    "rank": 2,
     "id": "f5acffea557743fd",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.442,
-    "startupMs": 2168,
-    "headroom": 0.839,
+    "mbps": 1.83,
+    "startupMs": 2183,
+    "headroom": 0.975,
     "smooth": false
   },
   {
@@ -1346,9 +1255,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.907,
-    "startupMs": 1139,
-    "headroom": 1.172,
+    "mbps": 1.726,
+    "startupMs": 1064,
+    "headroom": 1.051,
     "smooth": false
   },
   {
@@ -1359,9 +1268,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.909,
-    "startupMs": 1109,
-    "headroom": 1.71,
+    "mbps": 2.541,
+    "startupMs": 1114,
+    "headroom": 2.276,
     "smooth": true
   },
   {
@@ -1372,9 +1281,22 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.848,
-    "startupMs": 1122,
-    "headroom": 0.818,
+    "mbps": 2.39,
+    "startupMs": 1125,
+    "headroom": 1.058,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江数码时代",
+    "rank": 2,
+    "id": "3f47b625179e9796",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 2.137,
+    "startupMs": 1280,
+    "headroom": 0.974,
     "smooth": false
   },
   {
@@ -1385,9 +1307,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.431,
-    "startupMs": 2193,
-    "headroom": 0.909,
+    "mbps": 1.896,
+    "startupMs": 1898,
+    "headroom": 1.164,
     "smooth": false
   },
   {
@@ -1398,9 +1320,22 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.777,
-    "startupMs": 1142,
-    "headroom": 1.004,
+    "mbps": 2.425,
+    "startupMs": 1130,
+    "headroom": 1.361,
+    "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江民生",
+    "rank": 2,
+    "id": "a8c1b284b78b7796",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.795,
+    "startupMs": 2074,
+    "headroom": 0.772,
     "smooth": false
   },
   {
@@ -1411,9 +1346,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.484,
-    "startupMs": 2232,
-    "headroom": 0.638,
+    "mbps": 1.732,
+    "startupMs": 1904,
+    "headroom": 0.816,
     "smooth": false
   },
   {
@@ -1424,9 +1359,9 @@
     "format": "HLS",
     "width": 640,
     "height": 360,
-    "mbps": 1.224,
-    "startupMs": 1290,
-    "headroom": 5.455,
+    "mbps": 1.318,
+    "startupMs": 1247,
+    "headroom": 5.873,
     "smooth": true
   },
   {
@@ -1437,9 +1372,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.863,
-    "startupMs": 1048,
-    "headroom": 0.888,
+    "mbps": 2.559,
+    "startupMs": 759,
+    "headroom": 1.219,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江经济",
+    "rank": 2,
+    "id": "d963ed2e76bb2688",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.912,
+    "startupMs": 1852,
+    "headroom": 0.994,
     "smooth": false
   },
   {
@@ -1450,49 +1398,62 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.768,
-    "startupMs": 1082,
-    "headroom": 0.711,
+    "mbps": 2.444,
+    "startupMs": 911,
+    "headroom": 0.933,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "浙江经视",
     "rank": 1,
+    "id": "56a4131888addb50",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 2.522,
+    "startupMs": 1111,
+    "headroom": 1.465,
+    "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江经视",
+    "rank": 2,
     "id": "2e95640dea145645",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.487,
-    "startupMs": 2196,
-    "headroom": 0.739,
+    "mbps": 1.78,
+    "startupMs": 2004,
+    "headroom": 0.925,
     "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "浙江遂昌",
-    "rank": 1,
-    "id": "a8412675bb973d1a",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 2.195,
-    "startupMs": 1002,
-    "headroom": 2.502,
-    "smooth": true
   },
   {
     "group": "地方频道",
     "name": "浙江钱江",
     "rank": 1,
+    "id": "45b0a10efc7ac364",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.895,
+    "startupMs": 1818,
+    "headroom": 1.102,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "浙江钱江",
+    "rank": 2,
     "id": "c3eadd834ab3ccde",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.323,
-    "startupMs": 936,
-    "headroom": 1.32,
-    "smooth": true
+    "mbps": 0.54,
+    "startupMs": 2407,
+    "headroom": 0.307,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1502,9 +1463,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.459,
-    "startupMs": 2133,
-    "headroom": 0.859,
+    "mbps": 1.954,
+    "startupMs": 1832,
+    "headroom": 1.212,
     "smooth": false
   },
   {
@@ -1515,10 +1476,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.797,
-    "startupMs": 1157,
-    "headroom": 1.083,
-    "smooth": false
+    "mbps": 2.4,
+    "startupMs": 1014,
+    "headroom": 1.504,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1528,10 +1489,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.325,
-    "startupMs": 3256,
-    "headroom": 0.995,
-    "smooth": false
+    "mbps": 1.957,
+    "startupMs": 3805,
+    "headroom": 1.288,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1541,9 +1502,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.563,
-    "startupMs": 2871,
-    "headroom": 0.578,
+    "mbps": 1.701,
+    "startupMs": 1936,
+    "headroom": 0.643,
     "smooth": false
   },
   {
@@ -1554,9 +1515,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.306,
-    "startupMs": 1627,
-    "headroom": 0.986,
+    "mbps": 2.222,
+    "startupMs": 2160,
+    "headroom": 1.464,
+    "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "滨海新闻综合",
+    "rank": 1,
+    "id": "0d6f041244d50084",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.465,
+    "startupMs": 2662,
+    "headroom": 1.184,
     "smooth": false
   },
   {
@@ -1567,22 +1541,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.16,
-    "startupMs": 1030,
-    "headroom": 0.504,
-    "smooth": false
-  },
-  {
-    "group": "地方频道",
-    "name": "璧山综合",
-    "rank": 1,
-    "id": "bc2703b06ba317c3",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 0.753,
-    "startupMs": 4328,
-    "headroom": 0.25,
+    "mbps": 0.845,
+    "startupMs": 2677,
+    "headroom": 0.368,
     "smooth": false
   },
   {
@@ -1593,10 +1554,23 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 0.132,
-    "startupMs": 2510,
-    "headroom": 4.152,
+    "mbps": 0.144,
+    "startupMs": 2428,
+    "headroom": 4.535,
     "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "白银综合",
+    "rank": 1,
+    "id": "5add75089ab59421",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.905,
+    "startupMs": 2677,
+    "headroom": 0.744,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1606,9 +1580,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 340.816,
-    "startupMs": 3018,
-    "headroom": 146.924,
+    "mbps": 8.474,
+    "startupMs": 2323,
+    "headroom": 3.462,
     "smooth": true
   },
   {
@@ -1619,10 +1593,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.809,
-    "startupMs": 1032,
-    "headroom": 0.272,
-    "smooth": false
+    "mbps": 1.328,
+    "startupMs": 2839,
+    "headroom": 3.025,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1632,9 +1606,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.402,
-    "startupMs": 1765,
-    "headroom": 0.863,
+    "mbps": 0.603,
+    "startupMs": 2483,
+    "headroom": 0.369,
     "smooth": false
   },
   {
@@ -1645,9 +1619,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.271,
-    "startupMs": 1945,
-    "headroom": 0.783,
+    "mbps": 0.629,
+    "startupMs": 6513,
+    "headroom": 0.399,
     "smooth": false
   },
   {
@@ -1658,9 +1632,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 3.186,
-    "startupMs": 2394,
-    "headroom": 4.004,
+    "mbps": 2.148,
+    "startupMs": 2140,
+    "headroom": 2.635,
     "smooth": true
   },
   {
@@ -1671,9 +1645,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.253,
-    "startupMs": 1266,
-    "headroom": 2.881,
+    "mbps": 2.281,
+    "startupMs": 1305,
+    "headroom": 1.99,
     "smooth": true
   },
   {
@@ -1684,9 +1658,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 3.061,
-    "startupMs": 1336,
-    "headroom": 3.949,
+    "mbps": 2.831,
+    "startupMs": 1468,
+    "headroom": 3.417,
     "smooth": true
   },
   {
@@ -1697,9 +1671,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.379,
-    "startupMs": 1455,
-    "headroom": 2.921,
+    "mbps": 2.88,
+    "startupMs": 1559,
+    "headroom": 2.645,
     "smooth": true
   },
   {
@@ -1710,10 +1684,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.925,
-    "startupMs": 1915,
-    "headroom": 1.485,
-    "smooth": true
+    "mbps": 1.989,
+    "startupMs": 7512,
+    "headroom": 1.513,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1723,9 +1697,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.562,
-    "startupMs": 6393,
-    "headroom": 0.247,
+    "mbps": 1.222,
+    "startupMs": 8303,
+    "headroom": 0.555,
     "smooth": false
   },
   {
@@ -1736,9 +1710,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.883,
-    "startupMs": 1837,
-    "headroom": 0.225,
+    "mbps": 0.245,
+    "startupMs": 3980,
+    "headroom": 0.062,
     "smooth": false
   },
   {
@@ -1749,9 +1723,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.269,
-    "startupMs": 2649,
-    "headroom": 0.484,
+    "mbps": 0.977,
+    "startupMs": 6156,
+    "headroom": 0.374,
     "smooth": false
   },
   {
@@ -1762,9 +1736,22 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.801,
-    "startupMs": 935,
-    "headroom": 0.368,
+    "mbps": 0.758,
+    "startupMs": 984,
+    "headroom": 0.33,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "萧山生活",
+    "rank": 2,
+    "id": "702a0cd8500c5b7f",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 1.569,
+    "startupMs": 3106,
+    "headroom": 0.716,
     "smooth": false
   },
   {
@@ -1775,9 +1762,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.884,
-    "startupMs": 941,
-    "headroom": 0.337,
+    "mbps": 0.856,
+    "startupMs": 2023,
+    "headroom": 0.311,
     "smooth": false
   },
   {
@@ -1788,9 +1775,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.136,
-    "startupMs": 1644,
-    "headroom": 0.335,
+    "mbps": 0.834,
+    "startupMs": 5200,
+    "headroom": 0.253,
     "smooth": false
   },
   {
@@ -1801,22 +1788,35 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.584,
-    "startupMs": 6181,
-    "headroom": 0.619,
+    "mbps": 1.356,
+    "startupMs": 5923,
+    "headroom": 0.53,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "诸暨新闻综合",
     "rank": 1,
+    "id": "0957f45e7dd242ec",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.595,
+    "startupMs": 2481,
+    "headroom": 0.585,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "诸暨新闻综合",
+    "rank": 2,
     "id": "6c99ea17c9f0f515",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.543,
-    "startupMs": 2425,
-    "headroom": 0.56,
+    "mbps": 1.215,
+    "startupMs": 3537,
+    "headroom": 0.443,
     "smooth": false
   },
   {
@@ -1827,9 +1827,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.646,
-    "startupMs": 910,
-    "headroom": 0.921,
+    "mbps": 1.011,
+    "startupMs": 2952,
+    "headroom": 0.56,
     "smooth": false
   },
   {
@@ -1840,9 +1840,9 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.337,
-    "startupMs": 1069,
-    "headroom": 2.031,
+    "mbps": 0.924,
+    "startupMs": 1835,
+    "headroom": 2.836,
     "smooth": true
   },
   {
@@ -1853,10 +1853,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.056,
-    "startupMs": 947,
-    "headroom": 2.346,
-    "smooth": true
+    "mbps": 0.987,
+    "startupMs": 3006,
+    "headroom": 1.126,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -1866,9 +1866,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.209,
-    "startupMs": 2199,
-    "headroom": 1.158,
+    "mbps": 0.63,
+    "startupMs": 1876,
+    "headroom": 0.605,
     "smooth": false
   },
   {
@@ -1879,9 +1879,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.466,
-    "startupMs": 2194,
-    "headroom": 0.233,
+    "mbps": 1.313,
+    "startupMs": 2509,
+    "headroom": 0.646,
     "smooth": false
   },
   {
@@ -1892,10 +1892,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.129,
-    "startupMs": 3460,
-    "headroom": 0.87,
-    "smooth": false
+    "mbps": 1.686,
+    "startupMs": 2993,
+    "headroom": 3.05,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -1905,9 +1905,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.614,
-    "startupMs": 2231,
-    "headroom": 2.83,
+    "mbps": 1.618,
+    "startupMs": 2057,
+    "headroom": 1.784,
     "smooth": true
   },
   {
@@ -1918,9 +1918,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.523,
-    "startupMs": 2061,
-    "headroom": 2.393,
+    "mbps": 2.009,
+    "startupMs": 1871,
+    "headroom": 2.261,
     "smooth": true
   },
   {
@@ -1931,9 +1931,9 @@
     "format": "HLS",
     "width": 1024,
     "height": 576,
-    "mbps": 0.975,
-    "startupMs": 1613,
-    "headroom": 0.472,
+    "mbps": 1.257,
+    "startupMs": 3917,
+    "headroom": 0.545,
     "smooth": false
   },
   {
@@ -1944,9 +1944,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.182,
-    "startupMs": 1670,
-    "headroom": 0.897,
+    "mbps": 2.002,
+    "startupMs": 1881,
+    "headroom": 1.611,
+    "smooth": true
+  },
+  {
+    "group": "地方频道",
+    "name": "铜梁综合",
+    "rank": 1,
+    "id": "700c86345253789a",
+    "format": "HLS",
+    "width": 720,
+    "height": 576,
+    "mbps": 1.451,
+    "startupMs": 1244,
+    "headroom": 0.671,
     "smooth": false
   },
   {
@@ -1957,9 +1970,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.054,
-    "startupMs": 1585,
-    "headroom": 0.255,
+    "mbps": 1.395,
+    "startupMs": 2865,
+    "headroom": 0.315,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "镇江新闻综合",
+    "rank": 1,
+    "id": "fa102a4f0b51d2d5",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 2.031,
+    "startupMs": 2693,
+    "headroom": 0.48,
     "smooth": false
   },
   {
@@ -1970,9 +1996,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.122,
-    "startupMs": 2300,
-    "headroom": 0.133,
+    "mbps": 1.234,
+    "startupMs": 2552,
+    "headroom": 0.147,
     "smooth": false
   },
   {
@@ -1983,9 +2009,9 @@
     "format": "HLS",
     "width": 320,
     "height": 240,
-    "mbps": 0.48,
-    "startupMs": 1061,
-    "headroom": 4.591,
+    "mbps": 0.518,
+    "startupMs": 1798,
+    "headroom": 4.954,
     "smooth": true
   },
   {
@@ -1996,9 +2022,9 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.293,
-    "startupMs": 5640,
-    "headroom": 1.503,
+    "mbps": 1.443,
+    "startupMs": 6452,
+    "headroom": 1.826,
     "smooth": false
   },
   {
@@ -2009,9 +2035,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.798,
-    "startupMs": 4763,
-    "headroom": 0.345,
+    "mbps": 0.939,
+    "startupMs": 6939,
+    "headroom": 0.419,
     "smooth": false
   },
   {
@@ -2022,10 +2048,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.926,
-    "startupMs": 1337,
-    "headroom": 0.758,
-    "smooth": false
+    "mbps": 1.806,
+    "startupMs": 1138,
+    "headroom": 1.344,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -2035,10 +2061,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.053,
-    "startupMs": 2020,
-    "headroom": 0.7,
-    "smooth": false
+    "mbps": 1.682,
+    "startupMs": 1496,
+    "headroom": 2.514,
+    "smooth": true
   },
   {
     "group": "地方频道",
@@ -2048,10 +2074,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.339,
-    "startupMs": 1947,
-    "headroom": 1.395,
-    "smooth": true
+    "mbps": 0.634,
+    "startupMs": 5292,
+    "headroom": 0.386,
+    "smooth": false
   },
   {
     "group": "地方频道",
@@ -2061,23 +2087,49 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.508,
-    "startupMs": 1049,
-    "headroom": 0.541,
+    "mbps": 0.979,
+    "startupMs": 9417,
+    "headroom": 0.533,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "龙游新闻综合",
+    "rank": 2,
+    "id": "b4e0d02631b8bd01",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 0.536,
+    "startupMs": 5290,
+    "headroom": 0.561,
     "smooth": false
   },
   {
     "group": "地方频道",
     "name": "龙游生活娱乐",
     "rank": 1,
+    "id": "bc4e3d85f15b63d6",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 0.625,
+    "startupMs": 2895,
+    "headroom": 0.371,
+    "smooth": false
+  },
+  {
+    "group": "地方频道",
+    "name": "龙游生活娱乐",
+    "rank": 2,
     "id": "a0e3b690967426fc",
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.351,
-    "startupMs": 1993,
-    "headroom": 1.399,
-    "smooth": true
+    "mbps": 0.587,
+    "startupMs": 8039,
+    "headroom": 0.349,
+    "smooth": false
   },
   {
     "group": "地方",
@@ -2087,9 +2139,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.931,
-    "startupMs": 980,
-    "headroom": 0.244,
+    "mbps": 0.55,
+    "startupMs": 1737,
+    "headroom": 0.154,
     "smooth": false
   },
   {
@@ -2100,9 +2152,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.5,
-    "startupMs": 1024,
-    "headroom": 0.68,
+    "mbps": 0.496,
+    "startupMs": 5930,
+    "headroom": 0.145,
     "smooth": false
   },
   {
@@ -2113,9 +2165,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.946,
-    "startupMs": 861,
-    "headroom": 1.106,
+    "mbps": 1.675,
+    "startupMs": 1904,
+    "headroom": 0.952,
     "smooth": false
   },
   {
@@ -2126,9 +2178,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.335,
-    "startupMs": 1765,
-    "headroom": 0.446,
+    "mbps": 1.601,
+    "startupMs": 3807,
+    "headroom": 0.535,
     "smooth": false
   },
   {
@@ -2139,10 +2191,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.219,
-    "startupMs": 975,
-    "headroom": 1.808,
-    "smooth": true
+    "mbps": 1.011,
+    "startupMs": 2615,
+    "headroom": 0.89,
+    "smooth": false
   },
   {
     "group": "地方",
@@ -2152,10 +2204,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.195,
-    "startupMs": 988,
-    "headroom": 1.253,
-    "smooth": true
+    "mbps": 2.481,
+    "startupMs": 5675,
+    "headroom": 1.417,
+    "smooth": false
   },
   {
     "group": "地方",
@@ -2165,9 +2217,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.982,
-    "startupMs": 2045,
-    "headroom": 0.237,
+    "mbps": 0.534,
+    "startupMs": 1454,
+    "headroom": 0.064,
     "smooth": false
   },
   {
@@ -2178,9 +2230,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.2,
-    "startupMs": 2038,
-    "headroom": 0.839,
+    "mbps": 0.373,
+    "startupMs": 7966,
+    "headroom": 0.138,
     "smooth": false
   },
   {
@@ -2191,9 +2243,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.568,
-    "startupMs": 1592,
-    "headroom": 0.716,
+    "mbps": 0.863,
+    "startupMs": 6158,
+    "headroom": 0.383,
     "smooth": false
   },
   {
@@ -2204,9 +2256,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 86.876,
-    "startupMs": 75,
-    "headroom": 19.874,
+    "mbps": 11.866,
+    "startupMs": 757,
+    "headroom": 2.708,
     "smooth": true
   },
   {
@@ -2217,9 +2269,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.42,
-    "startupMs": 3589,
-    "headroom": 0.709,
+    "mbps": 1.378,
+    "startupMs": 2681,
+    "headroom": 0.698,
     "smooth": false
   },
   {
@@ -2230,9 +2282,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 99.518,
-    "startupMs": 97,
-    "headroom": 22.483,
+    "mbps": 17.215,
+    "startupMs": 552,
+    "headroom": 3.914,
     "smooth": true
   },
   {
@@ -2243,9 +2295,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 101.393,
-    "startupMs": 111,
-    "headroom": 22.987,
+    "mbps": 17.53,
+    "startupMs": 374,
+    "headroom": 3.749,
     "smooth": true
   },
   {
@@ -2256,9 +2308,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 81.665,
-    "startupMs": 134,
-    "headroom": 18.156,
+    "mbps": 17.149,
+    "startupMs": 351,
+    "headroom": 3.93,
     "smooth": true
   },
   {
@@ -2269,9 +2321,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 24.54,
-    "startupMs": 421,
-    "headroom": 5.624,
+    "mbps": 11.992,
+    "startupMs": 625,
+    "headroom": 2.668,
     "smooth": true
   },
   {
@@ -2282,9 +2334,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 24.624,
-    "startupMs": 403,
-    "headroom": 5.474,
+    "mbps": 11.821,
+    "startupMs": 578,
+    "headroom": 2.697,
     "smooth": true
   },
   {
@@ -2295,10 +2347,23 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 16.561,
-    "startupMs": 386,
-    "headroom": 3.44,
+    "mbps": 11.03,
+    "startupMs": 585,
+    "headroom": 2.336,
     "smooth": true
+  },
+  {
+    "group": "Entertainment",
+    "name": "Discovery Channel Southeast Asia (720p)",
+    "rank": 1,
+    "id": "1b261fb1c6cd8413",
+    "format": "mpegts",
+    "width": 720,
+    "height": 406,
+    "mbps": 1.593,
+    "startupMs": 441,
+    "headroom": 0.831,
+    "smooth": false
   },
   {
     "group": "Entertainment",
@@ -2308,9 +2373,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 6.491,
-    "startupMs": 204,
-    "headroom": 3.044,
+    "mbps": 5.807,
+    "startupMs": 183,
+    "headroom": 2.679,
     "smooth": true
   },
   {
@@ -2321,9 +2386,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.438,
-    "startupMs": 5732,
-    "headroom": 0.265,
+    "mbps": 1.709,
+    "startupMs": 7119,
+    "headroom": 0.302,
     "smooth": false
   },
   {
@@ -2334,10 +2399,23 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.157,
-    "startupMs": 2929,
-    "headroom": 1.836,
+    "mbps": 15.916,
+    "startupMs": 195,
+    "headroom": 5.757,
     "smooth": true
+  },
+  {
+    "group": "Entertainment",
+    "name": "meWATCH LIVE 1 (1080p)",
+    "rank": 1,
+    "id": "4747e4e6593370e4",
+    "format": "DASH",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.67,
+    "startupMs": 2160,
+    "headroom": 0.322,
+    "smooth": false
   },
   {
     "group": "General",
@@ -2347,9 +2425,9 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.049,
-    "startupMs": 3083,
-    "headroom": 1.492,
+    "mbps": 1.085,
+    "startupMs": 3729,
+    "headroom": 2.57,
     "smooth": true
   },
   {
@@ -2360,10 +2438,10 @@
     "format": "HLS",
     "width": 544,
     "height": 480,
-    "mbps": 4.396,
-    "startupMs": 1090,
-    "headroom": 1.334,
-    "smooth": true
+    "mbps": 3.034,
+    "startupMs": 1672,
+    "headroom": 0.936,
+    "smooth": false
   },
   {
     "group": "General",
@@ -2373,10 +2451,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.001,
-    "startupMs": 227,
-    "headroom": 0.583,
-    "smooth": false
+    "mbps": 3.165,
+    "startupMs": 195,
+    "headroom": 1.85,
+    "smooth": true
   },
   {
     "group": "General",
@@ -2386,9 +2464,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 4.354,
-    "startupMs": 1515,
-    "headroom": 0.803,
+    "mbps": 2.722,
+    "startupMs": 2484,
+    "headroom": 0.494,
     "smooth": false
   },
   {
@@ -2399,9 +2477,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 16.959,
-    "startupMs": 357,
-    "headroom": 3.443,
+    "mbps": 12.58,
+    "startupMs": 501,
+    "headroom": 2.683,
     "smooth": true
   },
   {
@@ -2412,9 +2490,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 4.082,
-    "startupMs": 768,
-    "headroom": 1.41,
+    "mbps": 9.368,
+    "startupMs": 415,
+    "headroom": 3.388,
     "smooth": true
   },
   {
@@ -2425,9 +2503,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 0.987,
-    "startupMs": 4616,
-    "headroom": 0.722,
+    "mbps": 1.461,
+    "startupMs": 2561,
+    "headroom": 0.789,
     "smooth": false
   },
   {
@@ -2438,9 +2516,9 @@
     "format": "HLS",
     "width": 3840,
     "height": 2160,
-    "mbps": 1.512,
-    "startupMs": 3932,
-    "headroom": 0.216,
+    "mbps": 0.804,
+    "startupMs": 5913,
+    "headroom": 0.112,
     "smooth": false
   },
   {
@@ -2451,10 +2529,23 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.713,
-    "startupMs": 1798,
-    "headroom": 1.331,
-    "smooth": true
+    "mbps": 2.934,
+    "startupMs": 1924,
+    "headroom": 1.049,
+    "smooth": false
+  },
+  {
+    "group": "General",
+    "name": "Kangba TV",
+    "rank": 1,
+    "id": "92049c1a59f66287",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.896,
+    "startupMs": 924,
+    "headroom": 0.234,
+    "smooth": false
   },
   {
     "group": "General",
@@ -2464,9 +2555,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 11.211,
-    "startupMs": 281,
-    "headroom": 2.93,
+    "mbps": 6.316,
+    "startupMs": 1060,
+    "headroom": 1.948,
     "smooth": true
   },
   {
@@ -2477,9 +2568,9 @@
     "format": "HLS",
     "width": 854,
     "height": 480,
-    "mbps": 3.753,
-    "startupMs": 524,
-    "headroom": 6.559,
+    "mbps": 5.131,
+    "startupMs": 1009,
+    "headroom": 8.352,
     "smooth": true
   },
   {
@@ -2490,9 +2581,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 3.913,
-    "startupMs": 681,
-    "headroom": 3.78,
+    "mbps": 5.179,
+    "startupMs": 875,
+    "headroom": 5.398,
     "smooth": true
   },
   {
@@ -2503,9 +2594,9 @@
     "format": "HLS",
     "width": 320,
     "height": 216,
-    "mbps": 4.036,
-    "startupMs": 884,
-    "headroom": 11.758,
+    "mbps": 4.877,
+    "startupMs": 926,
+    "headroom": 14.158,
     "smooth": true
   },
   {
@@ -2516,9 +2607,9 @@
     "format": "HLS",
     "width": 864,
     "height": 486,
-    "mbps": 4.756,
-    "startupMs": 569,
-    "headroom": 4.794,
+    "mbps": 5.323,
+    "startupMs": 580,
+    "headroom": 4.021,
     "smooth": true
   },
   {
@@ -2529,9 +2620,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 7.718,
-    "startupMs": 296,
-    "headroom": 2.56,
+    "mbps": 5.953,
+    "startupMs": 1293,
+    "headroom": 2.064,
     "smooth": true
   },
   {
@@ -2542,9 +2633,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.366,
-    "startupMs": 1987,
-    "headroom": 0.617,
+    "mbps": 2.066,
+    "startupMs": 3367,
+    "headroom": 0.324,
     "smooth": false
   },
   {
@@ -2555,9 +2646,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.878,
-    "startupMs": 768,
-    "headroom": 1.428,
+    "mbps": 9.604,
+    "startupMs": 419,
+    "headroom": 3.401,
     "smooth": true
   },
   {
@@ -2568,9 +2659,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.003,
-    "startupMs": 2324,
-    "headroom": 0.825,
+    "mbps": 1.397,
+    "startupMs": 3420,
+    "headroom": 0.974,
     "smooth": false
   },
   {
@@ -2581,9 +2672,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 97.816,
-    "startupMs": 125,
-    "headroom": 57.659,
+    "mbps": 4.859,
+    "startupMs": 721,
+    "headroom": 12.403,
     "smooth": true
   },
   {
@@ -2594,9 +2685,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.518,
-    "startupMs": 1300,
-    "headroom": 0.392,
+    "mbps": 1.618,
+    "startupMs": 1817,
+    "headroom": 0.405,
     "smooth": false
   },
   {
@@ -2607,9 +2698,22 @@
     "format": "HLS",
     "width": 640,
     "height": 480,
-    "mbps": 1.221,
-    "startupMs": 3717,
-    "headroom": 1.806,
+    "mbps": 1.01,
+    "startupMs": 3895,
+    "headroom": 1.443,
+    "smooth": true
+  },
+  {
+    "group": "News",
+    "name": "CCTV+ 1 (600p) [Not 24/7]",
+    "rank": 1,
+    "id": "1ef1a9402f5b3ed8",
+    "format": "HLS",
+    "width": 640,
+    "height": 360,
+    "mbps": 3.889,
+    "startupMs": 3092,
+    "headroom": 3.203,
     "smooth": true
   },
   {
@@ -2620,9 +2724,9 @@
     "format": "HLS",
     "width": 1066,
     "height": 600,
-    "mbps": 4.273,
-    "startupMs": 1158,
-    "headroom": 3.499,
+    "mbps": 4.303,
+    "startupMs": 1771,
+    "headroom": 3.449,
     "smooth": true
   },
   {
@@ -2633,9 +2737,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 105.003,
-    "startupMs": 555,
-    "headroom": 20.782,
+    "mbps": 17.269,
+    "startupMs": 751,
+    "headroom": 3.106,
     "smooth": true
   },
   {
@@ -2646,9 +2750,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.545,
-    "startupMs": 2092,
-    "headroom": 0.738,
+    "mbps": 0.851,
+    "startupMs": 4127,
+    "headroom": 0.251,
     "smooth": false
   },
   {
@@ -2659,9 +2763,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 2.541,
-    "startupMs": 1514,
-    "headroom": 1.611,
+    "mbps": 2.344,
+    "startupMs": 2125,
+    "headroom": 1.504,
     "smooth": true
   },
   {
@@ -2672,9 +2776,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.199,
-    "startupMs": 708,
-    "headroom": 2.374,
+    "mbps": 1.887,
+    "startupMs": 998,
+    "headroom": 2.128,
     "smooth": true
   },
   {
@@ -2685,9 +2789,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.418,
-    "startupMs": 2481,
-    "headroom": 1.215,
+    "mbps": 1.399,
+    "startupMs": 2901,
+    "headroom": 1.122,
     "smooth": false
   },
   {
@@ -2698,9 +2802,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.632,
-    "startupMs": 3960,
-    "headroom": 0.138,
+    "mbps": 1.444,
+    "startupMs": 3206,
+    "headroom": 0.348,
     "smooth": false
   },
   {
@@ -2711,9 +2815,9 @@
     "format": "HLS",
     "width": 640,
     "height": 360,
-    "mbps": 50.319,
-    "startupMs": 119,
-    "headroom": 94.824,
+    "mbps": 6.539,
+    "startupMs": 549,
+    "headroom": 12.621,
     "smooth": true
   },
   {
@@ -2724,9 +2828,9 @@
     "format": "HLS",
     "width": 720,
     "height": 576,
-    "mbps": 1.683,
-    "startupMs": 2494,
-    "headroom": 1.602,
+    "mbps": 1.92,
+    "startupMs": 2018,
+    "headroom": 1.778,
     "smooth": true
   },
   {
@@ -2737,10 +2841,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.293,
-    "startupMs": 2443,
-    "headroom": 0.571,
-    "smooth": false
+    "mbps": 15.82,
+    "startupMs": 1794,
+    "headroom": 8.283,
+    "smooth": true
   },
   {
     "group": "Religious",
@@ -2750,9 +2854,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.112,
-    "startupMs": 3621,
-    "headroom": 0.494,
+    "mbps": 1.428,
+    "startupMs": 2967,
+    "headroom": 0.634,
     "smooth": false
   },
   {
@@ -2763,10 +2867,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.512,
-    "startupMs": 1563,
-    "headroom": 0.577,
-    "smooth": false
+    "mbps": 2.406,
+    "startupMs": 776,
+    "headroom": 1.453,
+    "smooth": true
   },
   {
     "group": "Religious",
@@ -2776,10 +2880,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.596,
-    "startupMs": 2272,
-    "headroom": 0.799,
-    "smooth": false
+    "mbps": 1.805,
+    "startupMs": 2004,
+    "headroom": 1.613,
+    "smooth": true
   },
   {
     "group": "Religious",
@@ -2789,9 +2893,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.573,
-    "startupMs": 2182,
-    "headroom": 0.265,
+    "mbps": 0.727,
+    "startupMs": 3798,
+    "headroom": 0.126,
     "smooth": false
   },
   {
@@ -2802,10 +2906,23 @@
     "format": "HLS",
     "width": 854,
     "height": 480,
-    "mbps": 1.509,
-    "startupMs": 2052,
-    "headroom": 2.663,
+    "mbps": 1.828,
+    "startupMs": 1893,
+    "headroom": 2.793,
     "smooth": true
+  },
+  {
+    "group": "Travel",
+    "name": "Yichang Sanxia Travel & Life Channel",
+    "rank": 1,
+    "id": "34e39179e47b2e86",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.498,
+    "startupMs": 2800,
+    "headroom": 0.761,
+    "smooth": false
   },
   {
     "group": "Undefined",
@@ -2815,9 +2932,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 0.844,
-    "startupMs": 5791,
-    "headroom": 0.199,
+    "mbps": 1.706,
+    "startupMs": 3878,
+    "headroom": 0.522,
     "smooth": false
   },
   {
@@ -2828,9 +2945,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 13.026,
-    "startupMs": 196,
-    "headroom": 3.133,
+    "mbps": 14.075,
+    "startupMs": 189,
+    "headroom": 3.34,
     "smooth": true
   },
   {
@@ -2841,9 +2958,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.069,
-    "startupMs": 1919,
-    "headroom": 0.284,
+    "mbps": 2.356,
+    "startupMs": 939,
+    "headroom": 0.631,
     "smooth": false
   },
   {
@@ -2854,10 +2971,10 @@
     "format": "HLS",
     "width": 3840,
     "height": 2160,
-    "mbps": 1.256,
-    "startupMs": 2034,
-    "headroom": 0.855,
-    "smooth": false
+    "mbps": 4.857,
+    "startupMs": 985,
+    "headroom": 3.323,
+    "smooth": true
   },
   {
     "group": "Undefined",
@@ -2867,9 +2984,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 12.875,
-    "startupMs": 2172,
-    "headroom": 2.727,
+    "mbps": 16.658,
+    "startupMs": 959,
+    "headroom": 3.63,
     "smooth": true
   },
   {
@@ -2880,10 +2997,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 53.722,
-    "startupMs": 283,
-    "headroom": 9.414,
-    "smooth": true
+    "mbps": 2.598,
+    "startupMs": 1585,
+    "headroom": 0.446,
+    "smooth": false
   },
   {
     "group": "Undefined",
@@ -2893,9 +3010,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.764,
-    "startupMs": 1044,
-    "headroom": 0.469,
+    "mbps": 1.566,
+    "startupMs": 1677,
+    "headroom": 0.415,
     "smooth": false
   },
   {
@@ -2906,9 +3023,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.33,
-    "startupMs": 3780,
-    "headroom": 0.333,
+    "mbps": 1.447,
+    "startupMs": 3629,
+    "headroom": 0.334,
     "smooth": false
   },
   {
@@ -2919,10 +3036,23 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.429,
-    "startupMs": 2173,
-    "headroom": 1.333,
+    "mbps": 1.925,
+    "startupMs": 1919,
+    "headroom": 1.845,
     "smooth": true
+  },
+  {
+    "group": "世界",
+    "name": "Astrakhan24(Opt-2)",
+    "rank": 1,
+    "id": "a22e8100fbf9edac",
+    "format": "HLS",
+    "width": 1280,
+    "height": 720,
+    "mbps": 2.299,
+    "startupMs": 1539,
+    "headroom": 0.537,
+    "smooth": false
   },
   {
     "group": "世界",
@@ -2932,9 +3062,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.263,
-    "startupMs": 2129,
-    "headroom": 0.572,
+    "mbps": 1.012,
+    "startupMs": 3768,
+    "headroom": 0.464,
     "smooth": false
   },
   {
@@ -2945,9 +3075,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 26.12,
-    "startupMs": 105,
-    "headroom": 11.737,
+    "mbps": 8.465,
+    "startupMs": 409,
+    "headroom": 3.497,
     "smooth": true
   },
   {
@@ -2958,9 +3088,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 542.026,
-    "startupMs": 11,
-    "headroom": 116.405,
+    "mbps": 24.876,
+    "startupMs": 367,
+    "headroom": 5.151,
     "smooth": true
   },
   {
@@ -2971,10 +3101,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 5.999,
-    "startupMs": 411,
-    "headroom": 1.323,
-    "smooth": true
+    "mbps": 5.681,
+    "startupMs": 1130,
+    "headroom": 1.231,
+    "smooth": false
   },
   {
     "group": "世界",
@@ -2984,9 +3114,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 143.243,
-    "startupMs": 58,
-    "headroom": 32.564,
+    "mbps": 23.92,
+    "startupMs": 435,
+    "headroom": 5.512,
     "smooth": true
   },
   {
@@ -2997,9 +3127,22 @@
     "format": "HLS",
     "width": 854,
     "height": 480,
-    "mbps": 3.625,
-    "startupMs": 195,
-    "headroom": 5.757,
+    "mbps": 8.063,
+    "startupMs": 358,
+    "headroom": 17.679,
+    "smooth": true
+  },
+  {
+    "group": "世界",
+    "name": "TVBS-Asia",
+    "rank": 1,
+    "id": "4493ed0b1bc9efbe",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 13.786,
+    "startupMs": 131,
+    "headroom": 4.928,
     "smooth": true
   },
   {
@@ -3010,35 +3153,48 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.214,
-    "startupMs": 260,
-    "headroom": 2.677,
+    "mbps": 4.987,
+    "startupMs": 232,
+    "headroom": 4.013,
     "smooth": true
   },
   {
     "group": "世界",
     "name": "TVBS亞洲",
     "rank": 1,
-    "id": "d59f216eec49996b",
+    "id": "16b985456b458b88",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 6.804,
-    "startupMs": 256,
-    "headroom": 5.8,
+    "mbps": 5.986,
+    "startupMs": 515,
+    "headroom": 2.257,
     "smooth": true
   },
   {
     "group": "世界",
     "name": "TVBS亞洲",
     "rank": 2,
-    "id": "16b985456b458b88",
+    "id": "8d3fefdcd09b8089",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.613,
-    "startupMs": 986,
-    "headroom": 3.027,
+    "mbps": 4.022,
+    "startupMs": 482,
+    "headroom": 1.438,
+    "smooth": true
+  },
+  {
+    "group": "世界",
+    "name": "TVBS亞洲",
+    "rank": 3,
+    "id": "d59f216eec49996b",
+    "format": "HLS",
+    "width": 1920,
+    "height": 1080,
+    "mbps": 4.244,
+    "startupMs": 1230,
+    "headroom": 3.575,
     "smooth": true
   },
   {
@@ -3049,23 +3205,10 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.06,
-    "startupMs": 255,
-    "headroom": 2.577,
+    "mbps": 5.171,
+    "startupMs": 129,
+    "headroom": 4.398,
     "smooth": true
-  },
-  {
-    "group": "世界",
-    "name": "TW台视新闻",
-    "rank": 2,
-    "id": "f1b77d790332d3e9",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 3.341,
-    "startupMs": 372,
-    "headroom": 1.208,
-    "smooth": false
   },
   {
     "group": "世界",
@@ -3075,9 +3218,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 3.427,
-    "startupMs": 967,
-    "headroom": 2.117,
+    "mbps": 2.205,
+    "startupMs": 1554,
+    "headroom": 1.372,
     "smooth": true
   },
   {
@@ -3088,9 +3231,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 331.619,
-    "startupMs": 237,
-    "headroom": 106.197,
+    "mbps": 24.33,
+    "startupMs": 363,
+    "headroom": 7.738,
     "smooth": true
   },
   {
@@ -3101,9 +3244,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.324,
-    "startupMs": 976,
-    "headroom": 0.595,
+    "mbps": 1.748,
+    "startupMs": 750,
+    "headroom": 0.767,
     "smooth": false
   },
   {
@@ -3114,9 +3257,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 4.55,
-    "startupMs": 669,
-    "headroom": 5.486,
+    "mbps": 2.785,
+    "startupMs": 1115,
+    "headroom": 3.348,
     "smooth": true
   },
   {
@@ -3127,9 +3270,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 16.413,
-    "startupMs": 952,
-    "headroom": 4.591,
+    "mbps": 12.818,
+    "startupMs": 2048,
+    "headroom": 3.63,
     "smooth": true
   },
   {
@@ -3140,75 +3283,36 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 137.282,
-    "startupMs": 65,
-    "headroom": 44.424,
-    "smooth": true
+    "mbps": 2.51,
+    "startupMs": 1130,
+    "headroom": 0.79,
+    "smooth": false
   },
   {
     "group": "世界",
     "name": "台視新聞",
     "rank": 1,
-    "id": "0fc9b25eaeaf64a8",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 5.543,
-    "startupMs": 255,
-    "headroom": 2.095,
-    "smooth": true
-  },
-  {
-    "group": "世界",
-    "name": "台視新聞",
-    "rank": 2,
     "id": "c5bf409aaa390353",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 4.012,
-    "startupMs": 915,
-    "headroom": 3.463,
+    "mbps": 15.994,
+    "startupMs": 129,
+    "headroom": 13.642,
     "smooth": true
   },
   {
     "group": "世界",
     "name": "台视新闻",
     "rank": 1,
-    "id": "d02666f11817ebe1",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 4.574,
-    "startupMs": 896,
-    "headroom": 1.684,
-    "smooth": true
-  },
-  {
-    "group": "世界",
-    "name": "台视新闻",
-    "rank": 2,
     "id": "7485c22b92cf7c34",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 4.558,
-    "startupMs": 1308,
-    "headroom": 1.666,
+    "mbps": 15.942,
+    "startupMs": 739,
+    "headroom": 13.367,
     "smooth": true
-  },
-  {
-    "group": "世界",
-    "name": "好消息综合台",
-    "rank": 1,
-    "id": "d91277be861eaf6d",
-    "format": "HLS",
-    "width": 1280,
-    "height": 720,
-    "mbps": 2.268,
-    "startupMs": 667,
-    "headroom": 0.987,
-    "smooth": false
   },
   {
     "group": "世界",
@@ -3218,9 +3322,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 68.365,
-    "startupMs": 141,
-    "headroom": 22.206,
+    "mbps": 18.976,
+    "startupMs": 475,
+    "headroom": 6.069,
     "smooth": true
   },
   {
@@ -3231,9 +3335,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 12.589,
-    "startupMs": 273,
-    "headroom": 4.105,
+    "mbps": 17.745,
+    "startupMs": 439,
+    "headroom": 5.819,
     "smooth": true
   },
   {
@@ -3244,9 +3348,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.488,
-    "startupMs": 1690,
-    "headroom": 4.836,
+    "mbps": 1.919,
+    "startupMs": 1294,
+    "headroom": 6.237,
     "smooth": true
   },
   {
@@ -3257,9 +3361,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.441,
-    "startupMs": 1727,
-    "headroom": 4.673,
+    "mbps": 2.127,
+    "startupMs": 1296,
+    "headroom": 6.912,
     "smooth": true
   },
   {
@@ -3270,9 +3374,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.383,
-    "startupMs": 957,
-    "headroom": 0.334,
+    "mbps": 1.963,
+    "startupMs": 785,
+    "headroom": 0.478,
     "smooth": false
   },
   {
@@ -3283,9 +3387,9 @@
     "format": "HLS",
     "width": 720,
     "height": 480,
-    "mbps": 2.721,
-    "startupMs": 259,
-    "headroom": 2.357,
+    "mbps": 2.339,
+    "startupMs": 133,
+    "headroom": 1.994,
     "smooth": true
   },
   {
@@ -3296,35 +3400,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.951,
-    "startupMs": 257,
-    "headroom": 2.505,
+    "mbps": 2.096,
+    "startupMs": 128,
+    "headroom": 1.765,
     "smooth": true
   },
   {
     "group": "世界",
     "name": "民視新聞",
     "rank": 1,
-    "id": "8f41377d25bea102",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 7.11,
-    "startupMs": 255,
-    "headroom": 2.626,
-    "smooth": true
-  },
-  {
-    "group": "世界",
-    "name": "民視新聞",
-    "rank": 2,
     "id": "06a90d872e026d1d",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.947,
-    "startupMs": 258,
-    "headroom": 1.617,
+    "mbps": 7.361,
+    "startupMs": 152,
+    "headroom": 6.512,
     "smooth": true
   },
   {
@@ -3335,35 +3426,22 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.469,
-    "startupMs": 739,
-    "headroom": 0.968,
-    "smooth": false
-  },
-  {
-    "group": "世界",
-    "name": "民视新闻台",
-    "rank": 1,
-    "id": "9fa61ec3ce821abe",
-    "format": "HLS",
-    "width": 1920,
-    "height": 1080,
-    "mbps": 6.942,
-    "startupMs": 256,
-    "headroom": 2.615,
+    "mbps": 15.912,
+    "startupMs": 617,
+    "headroom": 13.157,
     "smooth": true
   },
   {
     "group": "世界",
     "name": "民视新闻台",
-    "rank": 2,
+    "rank": 1,
     "id": "d5d776f1d10e1d68",
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.805,
-    "startupMs": 633,
-    "headroom": 3.242,
+    "mbps": 5.747,
+    "startupMs": 131,
+    "headroom": 4.775,
     "smooth": true
   },
   {
@@ -3374,9 +3452,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.152,
-    "startupMs": 1796,
-    "headroom": 4.253,
+    "mbps": 2.778,
+    "startupMs": 2231,
+    "headroom": 4.885,
     "smooth": true
   },
   {
@@ -3387,9 +3465,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 139.677,
-    "startupMs": 47,
-    "headroom": 152.175,
+    "mbps": 7.336,
+    "startupMs": 835,
+    "headroom": 13.463,
     "smooth": true
   },
   {
@@ -3400,9 +3478,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 6.003,
-    "startupMs": 89,
-    "headroom": 5.097,
+    "mbps": 10.12,
+    "startupMs": 211,
+    "headroom": 11.495,
     "smooth": true
   },
   {
@@ -3413,9 +3491,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.562,
-    "startupMs": 1079,
-    "headroom": 0.434,
+    "mbps": 1.437,
+    "startupMs": 1338,
+    "headroom": 0.397,
     "smooth": false
   },
   {
@@ -3426,10 +3504,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.778,
-    "startupMs": 3873,
-    "headroom": 3.548,
-    "smooth": true
+    "mbps": 1.87,
+    "startupMs": 5444,
+    "headroom": 3.787,
+    "smooth": false
   },
   {
     "group": "电影频道",
@@ -3439,9 +3517,9 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.312,
-    "startupMs": 1996,
-    "headroom": 0.361,
+    "mbps": 0.5,
+    "startupMs": 2722,
+    "headroom": 0.212,
     "smooth": false
   },
   {
@@ -3452,9 +3530,9 @@
     "format": "flv",
     "width": 640,
     "height": 480,
-    "mbps": 2.142,
-    "startupMs": 1369,
-    "headroom": 2.926,
+    "mbps": 1.508,
+    "startupMs": 1927,
+    "headroom": 2.429,
     "smooth": true
   },
   {
@@ -3465,9 +3543,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.772,
-    "startupMs": 1674,
-    "headroom": 1.44,
+    "mbps": 1.791,
+    "startupMs": 1647,
+    "headroom": 1.272,
     "smooth": true
   },
   {
@@ -3478,9 +3556,9 @@
     "format": "flv",
     "width": 860,
     "height": 480,
-    "mbps": 1.741,
-    "startupMs": 1692,
-    "headroom": 2.465,
+    "mbps": 2.127,
+    "startupMs": 1381,
+    "headroom": 3.135,
     "smooth": true
   },
   {
@@ -3491,9 +3569,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.729,
-    "startupMs": 764,
-    "headroom": 2.742,
+    "mbps": 2.154,
+    "startupMs": 1348,
+    "headroom": 1.565,
     "smooth": true
   },
   {
@@ -3504,9 +3582,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.088,
-    "startupMs": 1341,
-    "headroom": 2.189,
+    "mbps": 2.494,
+    "startupMs": 1100,
+    "headroom": 2.883,
     "smooth": true
   },
   {
@@ -3517,10 +3595,10 @@
     "format": "HLS",
     "width": 1280,
     "height": 720,
-    "mbps": 1.357,
-    "startupMs": 8575,
-    "headroom": 0.53,
-    "smooth": false
+    "mbps": 2.676,
+    "startupMs": 3387,
+    "headroom": 2.14,
+    "smooth": true
   },
   {
     "group": "电影频道",
@@ -3530,9 +3608,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 1.954,
-    "startupMs": 1551,
-    "headroom": 2.34,
+    "mbps": 1.89,
+    "startupMs": 1556,
+    "headroom": 2.307,
     "smooth": true
   },
   {
@@ -3543,22 +3621,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.331,
-    "startupMs": 938,
-    "headroom": 4.49,
-    "smooth": true
-  },
-  {
-    "group": "电影频道",
-    "name": "哈尔滨影视",
-    "rank": 1,
-    "id": "07aa611d661e2df5",
-    "format": "HLS",
-    "width": 640,
-    "height": 480,
-    "mbps": 1.289,
-    "startupMs": 1033,
-    "headroom": 1.907,
+    "mbps": 3.121,
+    "startupMs": 903,
+    "headroom": 4.253,
     "smooth": true
   },
   {
@@ -3569,9 +3634,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.539,
-    "startupMs": 1804,
-    "headroom": 1.017,
+    "mbps": 2.472,
+    "startupMs": 1163,
+    "headroom": 1.919,
     "smooth": true
   },
   {
@@ -3582,9 +3647,9 @@
     "format": "flv",
     "width": 1920,
     "height": 960,
-    "mbps": 1.967,
-    "startupMs": 1560,
-    "headroom": 1.581,
+    "mbps": 2.998,
+    "startupMs": 952,
+    "headroom": 2.318,
     "smooth": true
   },
   {
@@ -3595,9 +3660,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.644,
-    "startupMs": 1183,
-    "headroom": 2.381,
+    "mbps": 3.205,
+    "startupMs": 885,
+    "headroom": 2.723,
     "smooth": true
   },
   {
@@ -3608,9 +3673,9 @@
     "format": "flv",
     "width": 720,
     "height": 400,
-    "mbps": 1.769,
-    "startupMs": 1593,
-    "headroom": 2.714,
+    "mbps": 2.137,
+    "startupMs": 1321,
+    "headroom": 3.151,
     "smooth": true
   },
   {
@@ -3621,9 +3686,9 @@
     "format": "flv",
     "width": 1024,
     "height": 768,
-    "mbps": 2.588,
-    "startupMs": 1031,
-    "headroom": 2.805,
+    "mbps": 2.736,
+    "startupMs": 977,
+    "headroom": 2.848,
     "smooth": true
   },
   {
@@ -3634,10 +3699,10 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.274,
-    "startupMs": 2384,
-    "headroom": 0.56,
-    "smooth": false
+    "mbps": 2.617,
+    "startupMs": 1089,
+    "headroom": 1.233,
+    "smooth": true
   },
   {
     "group": "电影频道",
@@ -3647,9 +3712,9 @@
     "format": "flv",
     "width": 1274,
     "height": 670,
-    "mbps": 1.736,
-    "startupMs": 1692,
-    "headroom": 1.051,
+    "mbps": 5.097,
+    "startupMs": 520,
+    "headroom": 2.711,
     "smooth": true
   },
   {
@@ -3660,9 +3725,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.203,
-    "startupMs": 1230,
-    "headroom": 2.627,
+    "mbps": 2.624,
+    "startupMs": 1025,
+    "headroom": 2.79,
     "smooth": true
   },
   {
@@ -3671,11 +3736,11 @@
     "rank": 1,
     "id": "4a23fb34dc97bddb",
     "format": "flv",
-    "width": 1024,
-    "height": 576,
-    "mbps": 3.458,
-    "startupMs": 903,
-    "headroom": 4.336,
+    "width": 1280,
+    "height": 688,
+    "mbps": 2.26,
+    "startupMs": 1201,
+    "headroom": 3.81,
     "smooth": true
   },
   {
@@ -3686,9 +3751,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 4.363,
-    "startupMs": 716,
-    "headroom": 4.962,
+    "mbps": 1.693,
+    "startupMs": 1762,
+    "headroom": 2.045,
     "smooth": true
   },
   {
@@ -3699,9 +3764,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 1.743,
-    "startupMs": 1605,
-    "headroom": 2.015,
+    "mbps": 1.718,
+    "startupMs": 1652,
+    "headroom": 2.046,
     "smooth": true
   },
   {
@@ -3712,9 +3777,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.967,
-    "startupMs": 921,
-    "headroom": 3.706,
+    "mbps": 2.295,
+    "startupMs": 1261,
+    "headroom": 3.196,
     "smooth": true
   },
   {
@@ -3725,9 +3790,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.096,
-    "startupMs": 881,
-    "headroom": 3.85,
+    "mbps": 2.09,
+    "startupMs": 1395,
+    "headroom": 2.564,
     "smooth": true
   },
   {
@@ -3738,10 +3803,10 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 0.945,
-    "startupMs": 2720,
-    "headroom": 0.74,
-    "smooth": false
+    "mbps": 1.14,
+    "startupMs": 2069,
+    "headroom": 1.044,
+    "smooth": true
   },
   {
     "group": "电影频道",
@@ -3751,9 +3816,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.134,
-    "startupMs": 809,
-    "headroom": 6.802,
+    "mbps": 2.626,
+    "startupMs": 1062,
+    "headroom": 3.39,
     "smooth": true
   },
   {
@@ -3764,9 +3829,9 @@
     "format": "flv",
     "width": 1916,
     "height": 1020,
-    "mbps": 3.432,
-    "startupMs": 796,
-    "headroom": 2.649,
+    "mbps": 2.028,
+    "startupMs": 1455,
+    "headroom": 1.928,
     "smooth": true
   },
   {
@@ -3775,11 +3840,11 @@
     "rank": 1,
     "id": "0b33fe889f7221c3",
     "format": "flv",
-    "width": 1920,
-    "height": 804,
-    "mbps": 2.248,
-    "startupMs": 1220,
-    "headroom": 1.305,
+    "width": 1280,
+    "height": 720,
+    "mbps": 1.593,
+    "startupMs": 1752,
+    "headroom": 1.622,
     "smooth": true
   },
   {
@@ -3790,10 +3855,10 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.795,
-    "startupMs": 1047,
-    "headroom": 1.328,
-    "smooth": true
+    "mbps": 1.708,
+    "startupMs": 1737,
+    "headroom": 0.594,
+    "smooth": false
   },
   {
     "group": "电影频道",
@@ -3803,9 +3868,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 7.804,
-    "startupMs": 397,
-    "headroom": 13.972,
+    "mbps": 1.422,
+    "startupMs": 1743,
+    "headroom": 1.849,
     "smooth": true
   },
   {
@@ -3816,9 +3881,9 @@
     "format": "flv",
     "width": 1078,
     "height": 606,
-    "mbps": 3.1,
-    "startupMs": 895,
-    "headroom": 4.343,
+    "mbps": 2.265,
+    "startupMs": 1053,
+    "headroom": 4.191,
     "smooth": true
   },
   {
@@ -3827,11 +3892,11 @@
     "rank": 1,
     "id": "8a807367cd867ceb",
     "format": "flv",
-    "width": 1280,
-    "height": 720,
-    "mbps": 3.36,
-    "startupMs": 839,
-    "headroom": 3.321,
+    "width": 1920,
+    "height": 1080,
+    "mbps": 1.7,
+    "startupMs": 1687,
+    "headroom": 1.017,
     "smooth": true
   },
   {
@@ -3842,9 +3907,9 @@
     "format": "HLS",
     "width": 1920,
     "height": 1080,
-    "mbps": 1.463,
-    "startupMs": 2338,
-    "headroom": 0.891,
+    "mbps": 1.759,
+    "startupMs": 1900,
+    "headroom": 1.081,
     "smooth": false
   },
   {
@@ -3854,10 +3919,10 @@
     "id": "0f6c8d172414b0ac",
     "format": "flv",
     "width": 1920,
-    "height": 1080,
-    "mbps": 2.401,
-    "startupMs": 1150,
-    "headroom": 1.88,
+    "height": 818,
+    "mbps": 1.663,
+    "startupMs": 1787,
+    "headroom": 1.252,
     "smooth": true
   },
   {
@@ -3866,11 +3931,11 @@
     "rank": 1,
     "id": "3e7394e77dd9d9a8",
     "format": "flv",
-    "width": 1280,
-    "height": 720,
-    "mbps": 2.904,
-    "startupMs": 844,
-    "headroom": 3.387,
+    "width": 1920,
+    "height": 1080,
+    "mbps": 2.237,
+    "startupMs": 1303,
+    "headroom": 1.432,
     "smooth": true
   },
   {
@@ -3881,9 +3946,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.18,
-    "startupMs": 1439,
-    "headroom": 2.472,
+    "mbps": 2.535,
+    "startupMs": 1129,
+    "headroom": 2.703,
     "smooth": true
   },
   {
@@ -3892,11 +3957,11 @@
     "rank": 1,
     "id": "5cb27c59e9b6f545",
     "format": "flv",
-    "width": 1024,
-    "height": 432,
-    "mbps": 3.271,
-    "startupMs": 860,
-    "headroom": 3.734,
+    "width": 1280,
+    "height": 720,
+    "mbps": 2.559,
+    "startupMs": 1125,
+    "headroom": 2.614,
     "smooth": true
   },
   {
@@ -3907,9 +3972,9 @@
     "format": "flv",
     "width": 1280,
     "height": 714,
-    "mbps": 3.323,
-    "startupMs": 847,
-    "headroom": 3.579,
+    "mbps": 2.43,
+    "startupMs": 1197,
+    "headroom": 2.713,
     "smooth": true
   },
   {
@@ -3919,10 +3984,10 @@
     "id": "9aaf18def4578d42",
     "format": "flv",
     "width": 1920,
-    "height": 1080,
-    "mbps": 4.508,
-    "startupMs": 693,
-    "headroom": 2.916,
+    "height": 748,
+    "mbps": 2.917,
+    "startupMs": 972,
+    "headroom": 3.354,
     "smooth": true
   },
   {
@@ -3933,9 +3998,9 @@
     "format": "flv",
     "width": 860,
     "height": 480,
-    "mbps": 3.234,
-    "startupMs": 809,
-    "headroom": 4.886,
+    "mbps": 2.587,
+    "startupMs": 1049,
+    "headroom": 3.537,
     "smooth": true
   },
   {
@@ -3946,9 +4011,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.992,
-    "startupMs": 911,
-    "headroom": 3.221,
+    "mbps": 2.305,
+    "startupMs": 1174,
+    "headroom": 2.442,
     "smooth": true
   },
   {
@@ -3959,9 +4024,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.844,
-    "startupMs": 986,
-    "headroom": 3.062,
+    "mbps": 2.959,
+    "startupMs": 955,
+    "headroom": 2.878,
     "smooth": true
   },
   {
@@ -3972,9 +4037,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.495,
-    "startupMs": 781,
-    "headroom": 3.476,
+    "mbps": 3.511,
+    "startupMs": 787,
+    "headroom": 4.227,
     "smooth": true
   },
   {
@@ -3985,9 +4050,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 1.112,
-    "startupMs": 2216,
-    "headroom": 1.346,
+    "mbps": 1.603,
+    "startupMs": 1413,
+    "headroom": 1.968,
     "smooth": true
   },
   {
@@ -3998,9 +4063,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1036,
-    "mbps": 2.213,
-    "startupMs": 1260,
-    "headroom": 2.644,
+    "mbps": 1.8,
+    "startupMs": 1652,
+    "headroom": 1.351,
     "smooth": true
   },
   {
@@ -4011,9 +4076,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.944,
-    "startupMs": 902,
-    "headroom": 3.191,
+    "mbps": 2.122,
+    "startupMs": 1184,
+    "headroom": 2.608,
     "smooth": true
   },
   {
@@ -4024,9 +4089,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 1.987,
-    "startupMs": 1364,
-    "headroom": 2.161,
+    "mbps": 2.102,
+    "startupMs": 1322,
+    "headroom": 2.74,
     "smooth": true
   },
   {
@@ -4037,9 +4102,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.143,
-    "startupMs": 878,
-    "headroom": 4.339,
+    "mbps": 2.289,
+    "startupMs": 1172,
+    "headroom": 2.873,
     "smooth": true
   },
   {
@@ -4050,9 +4115,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.939,
-    "startupMs": 992,
-    "headroom": 2.984,
+    "mbps": 2.518,
+    "startupMs": 1115,
+    "headroom": 2.733,
     "smooth": true
   },
   {
@@ -4063,9 +4128,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.498,
-    "startupMs": 843,
-    "headroom": 3.385,
+    "mbps": 1.77,
+    "startupMs": 1623,
+    "headroom": 2.02,
     "smooth": true
   },
   {
@@ -4076,9 +4141,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.456,
-    "startupMs": 790,
-    "headroom": 3.441,
+    "mbps": 1.923,
+    "startupMs": 1471,
+    "headroom": 2.169,
     "smooth": true
   },
   {
@@ -4089,9 +4154,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.709,
-    "startupMs": 1101,
-    "headroom": 1.494,
+    "mbps": 1.589,
+    "startupMs": 1773,
+    "headroom": 0.962,
     "smooth": true
   },
   {
@@ -4100,11 +4165,11 @@
     "rank": 1,
     "id": "a776e717ae821651",
     "format": "flv",
-    "width": 1280,
-    "height": 720,
-    "mbps": 2.782,
-    "startupMs": 907,
-    "headroom": 3.141,
+    "width": 1136,
+    "height": 610,
+    "mbps": 3.237,
+    "startupMs": 848,
+    "headroom": 4.76,
     "smooth": true
   },
   {
@@ -4115,9 +4180,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.155,
-    "startupMs": 881,
-    "headroom": 3.163,
+    "mbps": 2.133,
+    "startupMs": 1213,
+    "headroom": 2.556,
     "smooth": true
   },
   {
@@ -4128,9 +4193,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 4.861,
-    "startupMs": 641,
-    "headroom": 4.678,
+    "mbps": 2.488,
+    "startupMs": 1039,
+    "headroom": 2.838,
     "smooth": true
   },
   {
@@ -4141,9 +4206,9 @@
     "format": "flv",
     "width": 848,
     "height": 476,
-    "mbps": 3.174,
-    "startupMs": 788,
-    "headroom": 4.696,
+    "mbps": 2.119,
+    "startupMs": 1273,
+    "headroom": 3.474,
     "smooth": true
   },
   {
@@ -4154,9 +4219,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 5.337,
-    "startupMs": 582,
-    "headroom": 6.647,
+    "mbps": 3.636,
+    "startupMs": 732,
+    "headroom": 4.047,
     "smooth": true
   },
   {
@@ -4167,9 +4232,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.646,
-    "startupMs": 785,
-    "headroom": 5.597,
+    "mbps": 2.103,
+    "startupMs": 1271,
+    "headroom": 1.673,
     "smooth": true
   },
   {
@@ -4180,9 +4245,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.011,
-    "startupMs": 984,
-    "headroom": 1.508,
+    "mbps": 2.144,
+    "startupMs": 1346,
+    "headroom": 1.306,
     "smooth": true
   },
   {
@@ -4191,11 +4256,11 @@
     "rank": 1,
     "id": "dc65db4dba3ef282",
     "format": "flv",
-    "width": 1920,
-    "height": 1072,
-    "mbps": 2.966,
-    "startupMs": 961,
-    "headroom": 1.816,
+    "width": 1280,
+    "height": 720,
+    "mbps": 3.391,
+    "startupMs": 822,
+    "headroom": 3.468,
     "smooth": true
   },
   {
@@ -4206,9 +4271,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 3.657,
-    "startupMs": 822,
-    "headroom": 1.979,
+    "mbps": 2.265,
+    "startupMs": 1162,
+    "headroom": 1.801,
     "smooth": true
   },
   {
@@ -4219,9 +4284,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 3.753,
-    "startupMs": 759,
-    "headroom": 6.417,
+    "mbps": 2.709,
+    "startupMs": 988,
+    "headroom": 3.796,
     "smooth": true
   },
   {
@@ -4232,9 +4297,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.097,
-    "startupMs": 1242,
-    "headroom": 3.06,
+    "mbps": 1.814,
+    "startupMs": 1552,
+    "headroom": 2.309,
     "smooth": true
   },
   {
@@ -4245,9 +4310,9 @@
     "format": "flv",
     "width": 1920,
     "height": 1080,
-    "mbps": 2.984,
-    "startupMs": 936,
-    "headroom": 2.446,
+    "mbps": 2.168,
+    "startupMs": 1345,
+    "headroom": 1.607,
     "smooth": true
   },
   {
@@ -4258,9 +4323,9 @@
     "format": "flv",
     "width": 1280,
     "height": 720,
-    "mbps": 2.227,
-    "startupMs": 1301,
-    "headroom": 2.579,
+    "mbps": 3.345,
+    "startupMs": 814,
+    "headroom": 3.891,
     "smooth": true
   }
 ]

@@ -10,6 +10,13 @@
       "filterable": 1
     },
     {
+      "name": "影视 • 暴風[直连]",
+      "type": 1,
+      "key": "暴風",
+      "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
+      "searchable": 1
+    },
+    {
       "name": "影视 • 星光4K[直连]",
       "type": 1,
       "key": "xkyk_4k_pan",
