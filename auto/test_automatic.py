@@ -36,11 +36,11 @@ class Publish(unittest.TestCase):
         with patch("sys.argv", ["update.py", "--repository", self.target, *map(str, args)]):
             update.main()
 
-    def check(self, part):
+    def check(self, part, *, flat=False):
         counts = {field: self.old[field] for field in update.FIELDS[part]}
         counts[part+"Check"] = dict(counts[part+"Check"], checkedAt="today")
         files = {name: "fresh\n" for name in update.FILES[part]}
-        dest = self.folder / ("checked-" + part)
+        dest = self.folder if flat else self.folder / ("checked-" + part)
         with patch("update.build_part", return_value=(counts, files)):
             self.cli("--part", part, "--previous", self.out, "--output", dest)
         return dest
@@ -49,9 +49,9 @@ class Publish(unittest.TestCase):
         self.cli("--assemble", self.folder, "--output", self.out)
         return json.loads((self.out/"status.json").read_text(encoding="utf8"))
 
-    def verify(self, fresh):
+    def verify(self, fresh, *, flat=False):
         for part in fresh:
-            self.check(part)
+            self.check(part, flat=flat)
         state = self.assemble()
         self.assertEqual(state["update"]["checked"], sorted(fresh))
         self.assertEqual(state["update"]["kept"], sorted(update.FILES.keys()-set(fresh)))
@@ -70,6 +70,18 @@ class Publish(unittest.TestCase):
 
     def test_no_live_artifact(self):
         self.verify(["vod"])
+
+    def test_single_artifact_download_live(self):
+        self.verify(["live"], flat=True)
+
+    def test_single_artifact_download_vod(self):
+        self.verify(["vod"], flat=True)
+
+    def test_reject_mixed_layout(self):
+        self.check("live", flat=True)
+        self.check("vod")
+        with self.assertRaisesRegex(ValueError, "目录结构"):
+            self.assemble()
 
     def test_both_failed(self):
         with self.assertRaises(ValueError):

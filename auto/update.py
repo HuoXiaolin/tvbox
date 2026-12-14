@@ -285,8 +285,16 @@ def baseline(path):
 def gather(folder, out, target):
     expected = baseline(out)
     parts = {}
+    locations = {k: folder / ("checked-" + k) for k in FILES}
+    # download-artifact v8 extracts a single match straight into the destination.
+    single = folder / "result.json"
+    if single.is_file():
+        key = json.loads(single.read_text(encoding="utf8")).get("part")
+        if key not in FILES or any(path.exists() for path in locations.values()):
+            raise ValueError("检测文件目录结构异常")
+        locations[key] = folder
     for part, names in FILES.items():
-        source = folder / ("checked-" + part)
+        source = locations[part]
         if not source.exists():
             for name in names:
                 if not (out/name).is_file() or (out/name).is_symlink() or not (out/name).stat().st_size:
