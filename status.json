@@ -1,10 +1,46 @@
 {
   "repository": "HuoXiaolin/tvbox",
   "upstream": "qist/tvbox",
-  "revision": "3385af8f08231a9c6c2f60f749e2158a94603c85",
-  "jarSha256": "0bbbded6ca367b663dbccfda522d30bdba239dc61b6b6624c0c34653c5ac6108",
-  "sites": 28,
-  "cms": 4,
+  "liveRevision": "43da871d18255267a6d550bfb7175cb1182a1f8a",
+  "channels": 317,
+  "lines": 328,
+  "playlists": {
+    "央视卫视": 256,
+    "中文频道": 202,
+    "仓库 M3U": 514,
+    "仓库 TXT": 202,
+    "地区频道": 430
+  },
+  "customLines": 0,
+  "liveCheck": {
+    "mode": "full",
+    "candidates": 1555,
+    "checked": 1555,
+    "passed": 328,
+    "rejected": 1227,
+    "overLimit": 0,
+    "reasons": {
+      "encrypted": 1,
+      "http4xx": 206,
+      "http5xx": 8,
+      "network": 547,
+      "noFrames": 8,
+      "nonPublic": 3,
+      "notMedia": 4,
+      "notVideo": 3,
+      "recorded": 2,
+      "timeout": 438,
+      "tls": 7
+    },
+    "hd": 279,
+    "smoothHd": 151,
+    "checkedAt": "2026-12-14T19:44:00+08:00",
+    "runId": "49277509553"
+  },
+  "revision": "43da871d18255267a6d550bfb7175cb1182a1f8a",
+  "jarSha256": "3a7bf7f194395410c705d2a2158482daaad17407cd3fd25bb54b927dafeeb7ce",
+  "sites": 21,
+  "cms": 3,
   "vodCheck": {
     "mode": "playback",
     "candidates": 152,
@@ -16,73 +52,43 @@
       "JS": 15,
       "XML": 1
     },
-    "tested": 60,
-    "passed": 28,
+    "tested": 52,
+    "passed": 21,
     "audio": 1,
-    "rejected": 32,
-    "unverified": 92,
-    "hd": 23,
-    "smoothHd": 15,
-    "titlesTested": 177,
-    "titlesDecoded": 80,
-    "titlesRetried": 18,
+    "rejected": 31,
+    "unverified": 100,
+    "hd": 19,
+    "smoothHd": 12,
+    "titlesTested": 154,
+    "titlesDecoded": 59,
+    "titlesRetried": 25,
     "reasons": {
-      "noEpisodes": 8,
+      "noCatalog": 34,
       "clientTool": 3,
       "emptyCategory": 18,
-      "noCatalog": 19,
-      "needsParser": 11,
-      "timeout": 1,
+      "needsParser": 5,
       "localPlayer": 2,
+      "noPlayback": 28,
       "sensitiveConfig": 2,
-      "noPlayback": 31,
       "noDetails": 16,
+      "noEpisodes": 6,
       "emptyPlayer": 3,
-      "unstable": 1,
+      "unstable": 3,
       "nonHttp": 1,
-      "accountRequired": 8
+      "accountRequired": 8,
+      "folderOnly": 1,
+      "http4xx": 1
     },
-    "recheck": {
-      "entries": 100,
-      "tested": 8,
-      "recovered": 8,
-      "rejected": 0,
-      "unverified": 92,
-      "localRecovered": 1
-    }
+    "checkedAt": "2026-12-14T19:46:39+08:00",
+    "runId": "49277509553"
   },
-  "channels": 317,
-  "lines": 329,
-  "customLines": 0,
-  "liveCheck": {
-    "mode": "full",
-    "candidates": 1573,
-    "checked": 1573,
-    "passed": 329,
-    "rejected": 1244,
-    "overLimit": 0,
-    "reasons": {
-      "encrypted": 1,
-      "http4xx": 194,
-      "http5xx": 8,
-      "network": 546,
-      "noFrames": 9,
-      "nonPublic": 3,
-      "notMedia": 32,
-      "notVideo": 2,
-      "shortRead": 2,
-      "timeout": 440,
-      "tls": 7
-    },
-    "hd": 279,
-    "smoothHd": 154
-  },
-  "playlists": {
-    "央视卫视": 271,
-    "中文频道": 202,
-    "仓库 M3U": 514,
-    "仓库 TXT": 202,
-    "地区频道": 430
-  },
-  "liveRevision": "a374d1244fe803ba4f6bc873b5157a8d90285bfe"
+  "update": {
+    "checked": [
+      "live",
+      "vod"
+    ],
+    "kept": [],
+    "runId": "49277509553",
+    "event": "workflow_dispatch"
+  }
 }
