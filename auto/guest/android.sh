@@ -10,29 +10,10 @@ android=$(find "$sdk/platforms" -name android.jar | sort -V | tail -1)
 export PATH="$JAVA_HOME/bin:$tools:$sdk/emulator:$sdk/platform-tools:$sdk/cmdline-tools/latest/bin:$PATH"
 export ANDROID_AVD_HOME="$PWD/avd"
 mkdir -p deps cls apk avd
-curl -fsSL --retry 2 --max-time 35 -o deps/sdk.jar \
-  https://raw.githubusercontent.com/FongMi/CatVodSpider/fc5c71e6853c92c399bd3655937d8b15924f5cf0/app/libs/catvod-api.jar
-echo '71d7a1d6038edf5b19e8806dc769526037d4568b9a4b757ddbf96c4ee20623cd  deps/sdk.jar' | sha256sum -c -
+python3 -u "$src/deps.py"
 # The compile-only SDK omits Decoder$Content. The guest consumes plain JSON
 # supplied by the driver, so it never needs the optional config decoder.
 zip -qd deps/sdk.jar com/github/catvod/utils/Decoder.class
-lib() {
-    curl -fsSL --retry 2 --max-time 40 -o "deps/$2.jar" "https://repo.maven.apache.org/maven2/$1/$2/$3/$2-$3.jar"
-}
-lib com/squareup/okhttp3 okhttp 4.12.0
-lib com/squareup/okio okio-jvm 3.9.1
-lib org/jetbrains/kotlin kotlin-stdlib 1.9.25
-lib com/google/code/gson gson 2.12.1
-lib com/google/guava guava 33.4.0-android
-lib com/google/guava failureaccess 1.0.2
-lib com/google/zxing core 3.5.3
-lib com/google/re2j re2j 1.8
-lib org/brotli dec 0.1.2
-lib org/jsoup jsoup 1.18.3
-lib org/slf4j slf4j-api 2.0.16
-curl -fsSL --retry 2 --max-time 35 -o logger.aar \
-  https://repo.maven.apache.org/maven2/com/orhanobut/logger/2.2.0/logger-2.2.0.aar
-echo '1c45993d39d899c14055c5b182d760583d1167dbb10aed4e4c12f20c1fdb53db  logger.aar' | sha256sum -c -
 unzip -p logger.aar classes.jar > deps/logger.jar
 javac -proc:none --release 17 -encoding UTF-8 -d cls -cp "$android:deps/*" "$src"/*.java
 jar cf probe.jar -C cls .

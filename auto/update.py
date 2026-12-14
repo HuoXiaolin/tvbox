@@ -1,6 +1,7 @@
 """Build the TVBox feeds with the Python standard library and FFprobe."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -116,9 +117,11 @@ def get_lines(source):
         return []
 
 
-def check_counts(status, settings, previous=None):
+def check_counts(status, settings, previous=None, *, part=None):
     for field, minimum in (("cms", settings["minCms"]), ("channels", settings["minChannels"]),
                            ("sites", settings["minCms"]), ("lines", settings["minChannels"])):
+        if part and field not in FIELDS[part]:
+            continue
         # Pre-migration counts included untested URLs and cannot be used as a baseline.
         if field in ("cms", "sites"):
             comparable = previous and previous.get("vodCheck", {}).get("mode") == "playback"
@@ -155,9 +158,7 @@ def build_live(settings, base, tree):
     return counts, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
 
 
-def build(settings, target, previous, *, vod_only=False, retry=None):
-    if not re.fullmatch(REPO, target):
-        raise ValueError("目标仓库格式无效")
+def build_vod(settings, target, previous, retry):
     upstream = settings["upstream"]
     branch = settings["branch"]
     if retry is not None:
@@ -166,7 +167,6 @@ def build(settings, target, previous, *, vod_only=False, retry=None):
                 not re.fullmatch("[a-f0-9]{40}", previous.get("revision", ""))):
             raise ValueError("无法确认上次点播检测版本，请运行全检")
         branch = previous["revision"]
-        vod_only = True
     sha, tree = snapshot(upstream, branch)
     base = f"{RAW}{upstream}/{sha}/"
     dest = f"{RAW}{target}/{FEED_BRANCH}/"
@@ -186,23 +186,8 @@ def build(settings, target, previous, *, vod_only=False, retry=None):
     cms = [s for s in retained if s["type"] in (0, 1)]
     if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
         raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
-    if vod_only:
-        if not previous or previous.get("liveCheck", {}).get("mode") != "full":
-            raise ValueError("没有已验证的直播版本，请先完整运行")
-        counts = {field: previous[field] for field in ("channels", "lines", "customLines",
-                                                        "liveCheck", "playlists")}
-        counts["liveRevision"] = previous.get("liveRevision", previous["revision"])
-        files = {}
-    else:
-        counts, files = build_live(settings, base, tree)
-        counts["liveRevision"] = sha
-    status = {
-        "repository": target, "upstream": upstream, "revision": sha,
-        "jarSha256": hashlib.sha256(jar).hexdigest(), "sites": len(retained),
-        "cms": len(cms), "vodCheck": stats, **counts
-    }
-    print(dumps(status))
-    check_counts(status, settings, previous)
+    counts = {"revision": sha, "jarSha256": hashlib.sha256(jar).hexdigest(),
+              "sites": len(retained), "cms": len(cms), "vodCheck": stats}
     lives = [{"name": "自动更新 · 电视直播", "type": 0, "url": dest + "live.txt",
               "playerType": 1, "timeout": 15}]
     config.update(sites=retained, lives=lives)
@@ -219,16 +204,115 @@ def build(settings, target, previous, *, vod_only=False, retry=None):
             dest_site["header"] = headers
     if [s["key"] for s in retained] != [r["key"] for r in report if r["state"] == "passed"]:
         raise ValueError("点播排序不一致")
-    files.update({"config.json": dumps(config), "lite.json": dumps(lite),
-                  "vod-quality.json": dumps(report), "status.json": dumps(status)})
+    return counts, {"config.json": dumps(config), "lite.json": dumps(lite),
+                    "vod-quality.json": dumps(report)}
+
+
+FILES = {"live": ("live.m3u", "live.txt", "quality.json"),
+         "vod": ("config.json", "lite.json", "vod-quality.json")}
+FIELDS = {"live": ("liveRevision", "channels", "lines", "playlists", "customLines", "liveCheck"),
+          "vod": ("revision", "jarSha256", "sites", "cms", "vodCheck")}
+
+
+def timestamp():
+    return datetime.now(timezone(timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def check_files(files):
     for data in files.values():
-        if len(data.encode()) > 8*MiB or "\x00" in data:
+        if not data.strip() or len(data.encode()) > 8*MiB or "\x00" in data:
             raise ValueError("生成文件无效")
-    return files
+
+
+def build_part(part, settings, target, previous, retry=None):
+    if not re.fullmatch(REPO, target):
+        raise ValueError("目标仓库格式无效")
+    if part == "live":
+        upstream = settings["upstream"]
+        sha, tree = snapshot(upstream, settings["branch"])
+        counts, files = build_live(settings, f"{RAW}{upstream}/{sha}/", tree)
+        counts["liveRevision"] = sha
+    else:
+        counts, files = build_vod(settings, target, previous, retry)
+    check_counts(counts, settings, previous, part=part)
+    check_files(files)
+    counts[part+"Check"]["checkedAt"] = timestamp()
+    counts[part+"Check"]["runId"] = os.getenv("GITHUB_RUN_ID")
+    return counts, files
+
+
+def combine(settings, target, previous, parts):
+    """Publish complete validated halves only, preserving other files verbatim."""
+    if not parts or not parts.keys() <= FILES.keys():
+        raise ValueError("没有通过检查的订阅，保留已有版本")
+    status = {"repository": target, "upstream": settings["upstream"]}
+    result = {}
+    for part, fields in FIELDS.items():
+        if part in parts:
+            counts, files = parts[part]
+            if set(counts) != set(fields) or set(files) != set(FILES[part]):
+                raise ValueError("检测结果不完整")
+            result.update(files)
+        else:
+            mode = "full" if part == "live" else "playback"
+            if (not previous or previous.get("repository") != target or
+                    previous.get("upstream") != settings["upstream"] or
+                    previous.get(part+"Check", {}).get("mode") != mode):
+                raise ValueError("找不到已验证的历史版本，需要两边均通过")
+            counts = previous.copy()
+            counts.setdefault("liveRevision", previous["revision"])
+        status.update({k: counts[k] for k in fields})
+    check_counts(status, settings, previous)
+    status["update"] = {"checked": sorted(parts), "kept": sorted(FILES.keys()-parts.keys()),
+                        "runId": os.getenv("GITHUB_RUN_ID"), "event": os.getenv("GITHUB_EVENT_NAME")}
+    result["status.json"] = dumps(status)
+    check_files(result)
+    return result
+
+
+def build(settings, target, previous, *, vod_only=False, retry=None):
+    kinds = ("vod",) if vod_only or retry is not None else ("live", "vod")
+    parts = {k: build_part(k, settings, target, previous, retry) for k in kinds}
+    return combine(settings, target, previous, parts)
+
+
+def baseline(path):
+    if not (path / ".git").exists():
+        return ""
+    return subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip()
+
+
+def gather(folder, out, target):
+    expected = baseline(out)
+    parts = {}
+    for part, names in FILES.items():
+        source = folder / ("checked-" + part)
+        if not source.exists():
+            for name in names:
+                if not (out/name).is_file() or (out/name).is_symlink() or not (out/name).stat().st_size:
+                    raise ValueError("缺少上次发布的文件")
+            continue
+        meta = json.loads((source / "result.json").read_text(encoding="utf8"))
+        if (meta["part"] != part or meta["repository"] != target or meta["base"] != expected or
+                meta["run"] != os.getenv("GITHUB_RUN_ID")):
+            raise ValueError("检测期间订阅版本发生变化，停止发布")
+        files = {name: (source/name).read_text(encoding="utf8") for name in names}
+        if meta["checksums"] != checksums(files):
+            raise ValueError("检测结果的文件摘要不匹配")
+        parts[part] = meta["counts"], files
+    return parts
+
+
+def checksums(files):
+    return {name: hashlib.sha256(data.encode()).hexdigest() for name, data in files.items()}
 
 
 def main():
     parser = argparse.ArgumentParser(description="更新 TVBox 双端订阅")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--part", choices=tuple(FILES))
+    group.add_argument("--assemble", type=Path)
+    parser.add_argument("--previous", type=Path)
     parser.add_argument("--vod-only", action="store_true")
     parser.add_argument("--retry-unverified", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
@@ -236,17 +320,29 @@ def main():
     args = parser.parse_args()
     settings = json.loads((HERE / "settings.json").read_text(encoding="utf-8-sig"))
     out = args.output
-    state = out / "status.json"
+    source = args.previous or out
+    state = source / "status.json"
     previous = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     if previous and previous["repository"] != args.repository:
         raise ValueError("已有成品属于其他仓库")
     retry = None
     if args.retry_unverified:
-        retry = (json.loads((out / "vod-quality.json").read_text(encoding="utf8")),
-                 json.loads((out / "config.json").read_text(encoding="utf8"))["sites"])
-    files = build(settings, args.repository, previous, vod_only=args.vod_only, retry=retry)
+        retry = (json.loads((source / "vod-quality.json").read_text(encoding="utf8")),
+                 json.loads((source / "config.json").read_text(encoding="utf8"))["sites"])
+    if args.part:
+        counts, files = build_part(args.part, settings, args.repository, previous, retry)
+        files["result.json"] = dumps({"part": args.part, "repository": args.repository,
+                                     "base": baseline(source), "run": os.getenv("GITHUB_RUN_ID"),
+                                     "counts": counts, "checksums": checksums(files)})
+    elif args.assemble:
+        parts = gather(args.assemble, out, args.repository)
+        files = combine(settings, args.repository, previous, parts)
+    else:
+        files = build(settings, args.repository, previous, vod_only=args.vod_only, retry=retry)
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
+        if (out / name).is_symlink():
+            raise ValueError("拒绝覆盖符号链接")
         (out / name).write_text(data, encoding="utf-8", newline="\n")
     print("已生成", ", ".join(files))
 
