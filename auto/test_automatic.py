@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 from urllib.error import HTTPError
 
 from guest import deps
@@ -36,14 +36,30 @@ class Publish(unittest.TestCase):
         with patch("sys.argv", ["update.py", "--repository", self.target, *map(str, args)]):
             update.main()
 
-    def check(self, part, *, flat=False):
+    def measurement(self, part, data="fresh\n", **changes):
         counts = {field: self.old[field] for field in update.FIELDS[part]}
         counts[part+"Check"] = dict(counts[part+"Check"], checkedAt="today")
-        files = {name: "fresh\n" for name in update.FILES[part]}
+        counts.update(changes)
+        return counts, {name: data for name in update.FILES[part]}
+
+    def check(self, part, *, flat=False):
         dest = self.folder if flat else self.folder / ("checked-" + part)
-        with patch("update.build_part", return_value=(counts, files)):
+        with patch("update.build_part", return_value=self.measurement(part)):
             self.cli("--part", part, "--previous", self.out, "--output", dest)
         return dest
+
+    def run_rounds(self, part, *measurements):
+        dest = self.folder / ("checked-" + part)
+        with patch("update.Library") as library, \
+                patch("update.measure_part", side_effect=measurements) as measure:
+            library.return_value.status.return_value = {"backupRevision": "a"*40}
+            self.cli("--part", part, "--library", self.folder / "backup",
+                     "--previous", self.out, "--output", dest)
+            self.assertEqual(measure.call_count, len(measurements))
+            for attempt in measure.call_args_list:
+                self.assertEqual(attempt.args[0], part)
+                self.assertEqual(attempt.args[3], self.old)
+                self.assertIs(attempt.args[-1], library.return_value)
 
     def assemble(self):
         self.cli("--assemble", self.folder, "--output", self.out)
@@ -118,6 +134,53 @@ class Publish(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update.check_counts(dict(self.old, **{field: 5}), {"minCms": 1, "minChannels": 2},
                                     self.old, part=part)
+
+    @patch("update.time.sleep")
+    def test_cms_recovers_and_publishes_both_parts(self, sleep):
+        self.run_rounds("live", self.measurement("live"))
+        self.run_rounds("vod", self.measurement("vod", "discard", cms=1, sites=21),
+                        self.measurement("vod", cms=3, sites=22))
+        sleep.assert_called_once_with(60)
+        state = self.assemble()
+        self.assertEqual(state["update"]["checked"], ["live", "vod"])
+        self.assertEqual((state["cms"], state["sites"]), (3, 22))
+        self.assertEqual(state["liveCheck"]["countRetries"], [])
+        self.assertEqual(state["vodCheck"]["countRetries"], [
+            {"field": "cms", "actual": 1, "previous": 4, "delaySeconds": 60}])
+        for name in update.FILES["vod"]:
+            self.assertEqual((self.out/name).read_bytes(), b"fresh\n")
+
+    @patch("update.time.sleep")
+    def test_live_recovers_after_two_different_count_failures(self, sleep):
+        self.run_rounds("live", self.measurement("live", "discard", channels=0, lines=0),
+                        self.measurement("live", "discard", channels=190, lines=191),
+                        self.measurement("live", channels=300, lines=315))
+        self.assertEqual(sleep.call_args_list, [call(60), call(180)])
+        state = self.assemble()
+        self.assertEqual(state["update"]["kept"], ["vod"])
+        self.assertEqual([r["field"] for r in state["liveCheck"]["countRetries"]], ["channels", "lines"])
+        self.assertEqual((self.out/"live.txt").read_bytes(), b"fresh\n")
+        self.assertEqual((self.out/"config.json").read_bytes(), b"old")
+
+    @patch("update.time.sleep")
+    def test_persistent_drop_never_replaces_previous_or_blocks_live(self, sleep):
+        self.check("live")
+        with self.assertRaises(update.CountGuardError):
+            self.run_rounds("vod", *(self.measurement("vod", sites=10) for _ in range(3)))
+        self.assertEqual(sleep.call_args_list, [call(60), call(180)])
+        self.assertFalse((self.folder/"checked-vod").exists())
+        state = self.assemble()
+        self.assertEqual(state["update"]["kept"], ["vod"])
+        self.assertEqual(state["vodCheck"], self.old["vodCheck"])
+        for name in update.FILES["vod"]:
+            self.assertEqual((self.out/name).read_bytes(), b"old")
+
+    @patch("update.time.sleep")
+    def test_invalid_file_is_not_a_count_retry(self, sleep):
+        with self.assertRaisesRegex(ValueError, "生成文件无效"):
+            self.run_rounds("vod", self.measurement("vod", ""))
+        sleep.assert_not_called()
+        self.assertFalse((self.folder/"checked-vod").exists())
 
 
 class Dependencies(unittest.TestCase):

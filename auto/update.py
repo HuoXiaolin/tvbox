@@ -26,6 +26,17 @@ FEED_BRANCH = "tvbox-feed"
 RAW = "https://raw.githubusercontent.com/"
 REPO = r"[\w.-]+/[\w.-]+"
 MiB = 1024 * 1024
+COUNT_RETRY_DELAYS = (60, 180)
+
+
+class CountGuardError(ValueError):
+    """Only a completed measurement below the publication threshold is retryable."""
+
+    def __init__(self, field, actual, previous):
+        self.field = field
+        self.actual = actual
+        self.previous = previous
+        super().__init__(f"{field} 数量异常，本次 {actual}，上次 {previous if previous is not None else '无'}")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -133,7 +144,7 @@ def check_counts(status, settings, previous=None, *, part=None):
         if field == "cms" and comparable and previous[field] - status[field] <= 2:
             comparable = False
         if status[field] < minimum or (comparable and status[field] < 0.6 * previous[field]):
-            raise ValueError(f"{field} 数量异常 ({status[field]})，保留已发布版本")
+            raise CountGuardError(field, status[field], previous.get(field) if previous else None)
 
 
 def dumps(doc):
@@ -207,8 +218,8 @@ def build_vod(settings, target, previous, retry, library=None):
     stats["loginEntries"] = len(logins)
     stats["toolEntries"] = len(tools)
     cms = [s for s in retained if s["type"] in (0, 1)]
-    if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
-        raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
+    if stats["evaluated"] != stats["candidates"]:
+        raise ValueError("点播全检未完成，保留已发布版本")
     if library:
         stats["historyOnly"] = archived
     counts = {"revision": sha, "jarSha256": hashlib.sha256(jar).hexdigest(),
@@ -256,9 +267,7 @@ def check_files(files):
             raise ValueError("生成文件无效")
 
 
-def build_part(part, settings, target, previous, retry=None, library=None):
-    if not re.fullmatch(REPO, target):
-        raise ValueError("目标仓库格式无效")
+def measure_part(part, settings, target, previous, retry, library):
     if part == "live":
         upstream = settings["upstream"]
         if library:
@@ -270,12 +279,36 @@ def build_part(part, settings, target, previous, retry=None, library=None):
         counts["liveRevision"] = sha
     else:
         counts, files = build_vod(settings, target, previous, retry, library)
-    if library:
-        counts[part+"Check"].update(library.status())
-    check_counts(counts, settings, previous, part=part)
+    return counts, files
+
+
+def build_part(part, settings, target, previous, retry=None, library=None):
+    if not re.fullmatch(REPO, target):
+        raise ValueError("目标仓库格式无效")
+    # Only retry a pinned set of candidates. Never use a rejected round as the baseline.
+    delays = COUNT_RETRY_DELAYS if library else ()
+    history = []
+    for attempt in range(len(delays) + 1):
+        counts, files = measure_part(part, settings, target, previous, retry, library)
+        try:
+            check_counts(counts, settings, previous, part=part)
+            break
+        except CountGuardError as exc:
+            if attempt == len(delays):
+                print(f"{part} {exc}，不发布该侧结果，保留已发布版本", flush=True)
+                raise
+            delay = delays[attempt]
+            history.append({"field": exc.field, "actual": exc.actual, "previous": exc.previous,
+                            "delaySeconds": delay})
+            print(f"{part} {exc}，{delay} 秒后自动复测 ({len(history)}/{len(delays)})", flush=True)
+            time.sleep(delay)
     check_files(files)
-    counts[part+"Check"]["checkedAt"] = timestamp()
-    counts[part+"Check"]["runId"] = os.getenv("GITHUB_RUN_ID")
+    stats = counts[part+"Check"]
+    if library:
+        stats.update(library.status())
+    stats.update(checkedAt=timestamp(), runId=os.getenv("GITHUB_RUN_ID"), countRetries=history)
+    if history:
+        print(f"{part} 第 {len(history)} 次自动复测通过，交付本轮结果", flush=True)
     return counts, files
 
 

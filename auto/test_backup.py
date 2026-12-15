@@ -121,6 +121,22 @@ class ArchiveTests(unittest.TestCase):
         with patch("backup.Source", side_effect=AssertionError), patch("backup.get_lines", side_effect=AssertionError):
             self.assertEqual(backup.refresh(self.root, None, self.opts, self.target, None, offline=True), "backup-only")
 
+    def test_zero_cms_repeats_playback_from_same_archive(self):
+        lib = self.load()
+        sample = [[{"url": "https://media.example/film"}]]
+        good = streamcheck.Result(1280, 720, 6, 500, 2, "HLS")
+        with patch("update.time.sleep") as sleep, patch("update.snapshot", side_effect=AssertionError), \
+                patch("guests.collect", return_value={}) as collect, \
+                patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", return_value=sample), \
+                patch("vod.check_url", side_effect=["noFrames", "noFrames", good, good]):
+            counts, files = update.build_part("vod", self.opts, self.target, None, library=lib)
+        sleep.assert_called_once_with(60)
+        self.assertEqual(collect.call_count, 2)
+        self.assertEqual(counts["vodCheck"]["backupRevision"], lib.sha)
+        self.assertEqual(counts["vodCheck"]["countRetries"][0]["actual"], 0)
+        self.assertEqual(len(json.loads(files["lite.json"])["sites"]), 2)
+
     def test_login_group_is_preserved_and_new_entries_are_discovered(self):
         snap = Fixture()
         cfg = json.loads(snap.files["jsm.json"])

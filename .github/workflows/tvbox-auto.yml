@@ -118,7 +118,8 @@ jobs:
       matrix:
         part: ${{ fromJSON((inputs.vod_only || inputs.retry_unverified) && '["vod"]' || '["live","vod"]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    # Allow the affected part to complete up to two count-guard retries.
+    timeout-minutes: 120
     env:
       PYTHONDONTWRITEBYTECODE: '1'
       FEED: tvbox-feed
@@ -177,7 +178,7 @@ jobs:
           git -C "$dest" checkout -q --detach "$REVISION"
           test "$(git -C "$dest" rev-parse HEAD)" = "$REVISION"
 
-      - name: 试播、排序并检查数量
+      - name: 试播、排序并在触发数量保护时自动复测
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
           PART: ${{ matrix.part }}
