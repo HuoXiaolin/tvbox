@@ -1,0 +1,43 @@
+{
+  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/jar/spider.jar;md5;8deffa678a240a19633bc959339da188",
+  "parses": [],
+  "flags": [],
+  "ads": [],
+  "sites": [
+    {
+      "key": "配置中心",
+      "name": "【客户端工具】配置中心",
+      "type": 3,
+      "api": "csp_Config",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "indexs": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.597
+      }
+    },
+    {
+      "key": "本地",
+      "name": "【客户端工具】本地视频",
+      "type": 3,
+      "api": "csp_LocalFile",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "push_agent",
+      "name": "【客户端工具】手机推送",
+      "type": 3,
+      "api": "csp_Push",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    }
+  ]
+}

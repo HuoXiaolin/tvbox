@@ -10,29 +10,6 @@
       "filterable": 1
     },
     {
-      "name": "影视 • 暴風[直连]",
-      "type": 1,
-      "key": "暴風",
-      "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
-      "searchable": 1
-    },
-    {
-      "name": "影视 • 星光4K[直连]",
-      "type": 1,
-      "key": "xkyk_4k_pan",
-      "api": "https://xkykmovie.com/api/maccms",
-      "categories": [
-        "电影",
-        "电视剧",
-        "动漫",
-        "综艺",
-        "纪录片"
-      ],
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "name": "影视 • 量子[直连]",
       "type": 1,
       "key": "量子",
@@ -65,6 +42,22 @@
         "海外动漫"
       ],
       "searchable": 1
+    },
+    {
+      "name": "影视 • 星光4K[直连]",
+      "type": 1,
+      "key": "xkyk_4k_pan",
+      "api": "https://xkykmovie.com/api/maccms",
+      "categories": [
+        "电影",
+        "电视剧",
+        "动漫",
+        "综艺",
+        "纪录片"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1
     }
   ],
   "lives": [

@@ -43,65 +43,65 @@
     "checkedAt": "2026-12-15T19:44:47+08:00",
     "runId": "49531336423"
   },
-  "revision": "43da871d18255267a6d550bfb7175cb1182a1f8a",
-  "jarSha256": "3a7bf7f194395410c705d2a2158482daaad17407cd3fd25bb54b927dafeeb7ce",
-  "sites": 25,
-  "cms": 4,
+  "revision": "3d7463800f723c53235bb6c72b8541ec0b54c211",
+  "jarSha256": "94486fae8395da5016c8704e7bbdd39291269a5d69915d2f6e19155bd876abb1",
+  "sites": 22,
+  "cms": 3,
   "vodCheck": {
     "mode": "playback",
-    "candidates": 154,
-    "evaluated": 154,
+    "candidates": 155,
+    "evaluated": 155,
     "byEngine": {
       "JAR": 111,
       "JSON": 16,
-      "Python": 11,
       "JS": 15,
+      "Python": 12,
       "XML": 1
     },
-    "tested": 56,
-    "passed": 25,
+    "tested": 57,
+    "passed": 22,
     "audio": 1,
-    "rejected": 31,
+    "rejected": 35,
     "unverified": 98,
-    "hd": 20,
+    "hd": 19,
     "smoothHd": 11,
-    "titlesTested": 166,
-    "titlesDecoded": 74,
-    "titlesRetried": 17,
+    "titlesTested": 169,
+    "titlesDecoded": 61,
+    "titlesRetried": 25,
     "reasons": {
-      "noEpisodes": 7,
+      "noEpisodes": 8,
       "clientTool": 3,
-      "emptyCategory": 20,
-      "noCatalog": 20,
-      "needsParser": 10,
-      "timeout": 3,
+      "emptyCategory": 22,
+      "noCatalog": 19,
+      "needsParser": 11,
       "localPlayer": 4,
-      "unstable": 4,
+      "noPlayback": 33,
       "sensitiveConfig": 2,
-      "initError": 1,
       "noDetails": 15,
-      "noPlayback": 27,
       "emptyPlayer": 3,
+      "unstable": 2,
       "nonHttp": 1,
       "accountRequired": 8,
+      "folderOnly": 1,
       "http4xx": 1
     },
     "loginEntries": 8,
-    "historyOnly": 2,
-    "backupRevision": "d5de358c2b7755758cef2593e44298226f41f9a6",
-    "backupMode": "synced",
-    "backupPacks": 4,
-    "checkedAt": "2026-12-14T20:28:48+08:00",
-    "runId": "49284687578"
+    "toolEntries": 3,
+    "historyOnly": 3,
+    "backupRevision": "1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d",
+    "backupMode": "backup-only",
+    "backupPacks": 5,
+    "checkedAt": "2026-12-15T19:56:42+08:00",
+    "runId": "49532957742"
   },
   "update": {
     "checked": [
-      "live"
-    ],
-    "kept": [
       "vod"
     ],
-    "runId": "49531336423",
+    "kept": [
+      "live"
+    ],
+    "runId": "49532957742",
     "event": "workflow_dispatch"
   }
 }

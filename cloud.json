@@ -1,5 +1,8 @@
 {
-  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/jar/spider.jar;md5;aa4bef14eaa44d7877930a9be347ccd1",
+  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/jar/spider.jar;md5;8deffa678a240a19633bc959339da188",
+  "parses": [],
+  "flags": [],
+  "ads": [],
   "sites": [
     {
       "key": "阿里云盘",
@@ -81,8 +84,5 @@
       "filterable": 0,
       "changeable": 0
     }
-  ],
-  "parses": [],
-  "flags": [],
-  "ads": []
+  ]
 }

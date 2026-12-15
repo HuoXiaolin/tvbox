@@ -1,5 +1,5 @@
 {
-  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/jar/spider.jar;md5;aa4bef14eaa44d7877930a9be347ccd1",
+  "spider": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/jar/spider.jar;md5;8deffa678a240a19633bc959339da188",
   "wallpaper": "https://wallpaper-1tg.pages.dev/",
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
@@ -27,16 +27,6 @@
       "changeable": 1
     },
     {
-      "key": "Ncat",
-      "name": "网飞猫",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/py/Ncat.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1
-    },
-    {
       "key": "急救教学",
       "name": "急救 • 教学",
       "type": 3,
@@ -51,16 +41,6 @@
       "gridview": "0-0-4.1"
     },
     {
-      "key": "OleLive",
-      "name": "欧乐影院 • 外",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/py/OleLive.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
       "key": "好看短剧",
       "name": "好看 • 短剧",
       "type": 3,
@@ -68,24 +48,45 @@
       "genre": "shortdrama"
     },
     {
-      "key": "漫国动漫",
-      "name": "漫国 • 动漫",
+      "key": "河马短剧",
+      "name": "河马 • 短剧",
       "type": 3,
-      "api": "csp_AnimeGHG"
-    },
-    {
-      "key": "星芽短剧",
-      "name": "星芽 • 短剧",
-      "type": 3,
-      "api": "csp_ShortXingya",
+      "api": "csp_ShortHema",
       "genre": "shortdrama"
     },
     {
-      "key": "围观短剧",
-      "name": "围观 • 短剧",
-      "type": 3,
-      "api": "csp_ShortWeiguan",
-      "genre": "shortdrama"
+      "key": "量子",
+      "name": "影视 • 量子[直连]",
+      "type": 1,
+      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "categories": [
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "国产剧",
+        "香港剧",
+        "韩国剧",
+        "欧美剧",
+        "记录片",
+        "台湾剧",
+        "日本剧",
+        "海外剧",
+        "泰国剧",
+        "大陆综艺",
+        "港台综艺",
+        "日韩综艺",
+        "欧美综艺",
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "海外动漫"
+      ]
     },
     {
       "key": "兔小贝",
@@ -101,10 +102,35 @@
       }
     },
     {
+      "key": "围观短剧",
+      "name": "围观 • 短剧",
+      "type": 3,
+      "api": "csp_ShortWeiguan",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "戏曲多多",
+      "name": "戏曲 • 多多",
+      "type": 3,
+      "api": "csp_AppLY",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "style": {
+        "type": "list"
+      }
+    },
+    {
+      "key": "漫国动漫",
+      "name": "漫国 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeGHG"
+    },
+    {
       "key": "drpy_js_网易公版影像",
       "name": "聚合 • 网易公版",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js",
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/%E7%BD%91%E6%98%93%E5%85%AC%E7%89%88%E5%BD%B1%E5%83%8F.js",
       "changeable": 0,
       "style": {
         "type": "rect",
@@ -112,41 +138,24 @@
       }
     },
     {
-      "key": "师兄",
-      "name": "师兄 • APP",
+      "key": "OleLive",
+      "name": "欧乐影院 • 外",
       "type": 3,
-      "api": "csp_AppV7",
-      "ext": {
-        "host": "http://appp.dsx.ac/ndsx.php",
-        "version": "4.0.6",
-        "version_number": "4006",
-        "pk_id": "com.qdsj.zxt.hzjc",
-        "build_time": "1790053427039",
-        "sign_md5": "56a4bb80bd67422e9c5b48f003d445c8",
-        "apk_length": "59954699",
-        "platform": "",
-        "platform_version": "TP1A.220624.014",
-        "user_agent": "Dart/3.11 (dart:io)"
-      }
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/OleLive.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
     },
     {
-      "key": "师兄_bak_98ce14f8e4ae",
-      "name": "师兄 • APP · 备选",
+      "key": "Ncat",
+      "name": "网飞猫",
       "type": 3,
-      "api": "csp_AppV7",
-      "ext": {
-        "host": "http://app2.dsx.ac/ndsx.php",
-        "version": "4.0.6",
-        "version_number": "4006",
-        "pk_id": "com.qdsj.zxt.hzjc",
-        "build_time": "1790053427039",
-        "sign_md5": "56a4bb80bd67422e9c5b48f003d445c8",
-        "apk_length": "59954699",
-        "platform": "",
-        "platform_version": "TP1A.220624.014",
-        "user_agent": "Dart/3.11 (dart:io)"
-      },
-      "jar": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/dbe264fee8069f103fd5be20e399ab72369a357f13d45957f57dde7813a0beeb/jar/spider.jar;md5;8ff7932639139ed592c55aacec6b5bc0"
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/Ncat.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
     },
     {
       "key": "ACFun",
@@ -163,12 +172,10 @@
       }
     },
     {
-      "key": "暴風",
-      "name": "影视 • 暴風[直连]",
-      "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
-      "searchable": 1,
-      "changeable": 1
+      "key": "drpy_js_A8音乐",
+      "name": "音频 • A8音乐",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/A8%E9%9F%B3%E4%B9%90.js"
     },
     {
       "key": "韩圈",
@@ -178,24 +185,6 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
-    },
-    {
-      "key": "drpy_js_A8音乐",
-      "name": "音频 • A8音乐",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/js/A8%E9%9F%B3%E4%B9%90.js"
-    },
-    {
-      "key": "戏曲多多",
-      "name": "戏曲 • 多多",
-      "type": 3,
-      "api": "csp_AppLY",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      }
     },
     {
       "key": "移动",
@@ -210,7 +199,7 @@
       "key": "cupfox_in",
       "name": "茶杯狐 • cupfox.in",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/d5de358c2b7755758cef2593e44298226f41f9a6/packs/e5ad4a9b35586184f1363f905c49d204bd53af8fb1fc7097dccf9d8127e6e1b5/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
@@ -246,40 +235,6 @@
         "动漫",
         "综艺",
         "纪录片"
-      ]
-    },
-    {
-      "key": "量子",
-      "name": "影视 • 量子[直连]",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "categories": [
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "国产剧",
-        "香港剧",
-        "韩国剧",
-        "欧美剧",
-        "记录片",
-        "台湾剧",
-        "日本剧",
-        "海外剧",
-        "泰国剧",
-        "大陆综艺",
-        "港台综艺",
-        "日韩综艺",
-        "欧美综艺",
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
-        "港台动漫",
-        "海外动漫"
       ]
     },
     {
@@ -369,6 +324,41 @@
       "name": "【网盘·需登录】123云盘",
       "type": 3,
       "api": "csp_Pan123",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "配置中心",
+      "name": "【客户端工具】配置中心",
+      "type": 3,
+      "api": "csp_Config",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "indexs": 0,
+      "style": {
+        "type": "rect",
+        "ratio": 1.597
+      }
+    },
+    {
+      "key": "本地",
+      "name": "【客户端工具】本地视频",
+      "type": 3,
+      "api": "csp_LocalFile",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "changeable": 0
+    },
+    {
+      "key": "push_agent",
+      "name": "【客户端工具】手机推送",
+      "type": 3,
+      "api": "csp_Push",
       "searchable": 0,
       "quickSearch": 0,
       "filterable": 0,
