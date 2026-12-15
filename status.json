@@ -1,47 +1,47 @@
 {
   "repository": "HuoXiaolin/tvbox",
   "upstream": "qist/tvbox",
-  "liveRevision": "43da871d18255267a6d550bfb7175cb1182a1f8a",
-  "channels": 315,
-  "lines": 333,
+  "liveRevision": "3d7463800f723c53235bb6c72b8541ec0b54c211",
+  "channels": 324,
+  "lines": 353,
   "playlists": {
     "仓库 M3U": 809,
     "仓库 TXT": 202,
     "地区频道": 1001,
-    "央视卫视": 256,
+    "央视卫视": 250,
     "中文频道": 202
   },
   "customLines": 0,
   "liveCheck": {
     "mode": "full",
-    "candidates": 1602,
-    "checked": 1602,
-    "passed": 333,
-    "rejected": 1269,
+    "candidates": 1610,
+    "checked": 1610,
+    "passed": 353,
+    "rejected": 1257,
     "overLimit": 0,
     "reasons": {
       "encrypted": 1,
-      "http4xx": 206,
+      "http4xx": 202,
       "http5xx": 8,
-      "network": 544,
+      "network": 546,
       "noFrames": 11,
       "nonPublic": 3,
       "notMedia": 32,
       "notVideo": 2,
-      "recorded": 2,
+      "recorded": 1,
       "shortRead": 2,
-      "timeout": 451,
-      "tls": 7
+      "timeout": 443,
+      "tls": 6
     },
-    "hd": 281,
-    "smoothHd": 147,
-    "archivedCandidates": 2457,
-    "historyOnly": 47,
-    "backupRevision": "d5de358c2b7755758cef2593e44298226f41f9a6",
+    "hd": 296,
+    "smoothHd": 151,
+    "archivedCandidates": 2466,
+    "historyOnly": 58,
+    "backupRevision": "1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d",
     "backupMode": "synced",
-    "backupPacks": 4,
-    "checkedAt": "2026-12-14T20:25:52+08:00",
-    "runId": "49284687578"
+    "backupPacks": 5,
+    "checkedAt": "2026-12-15T19:44:47+08:00",
+    "runId": "49531336423"
   },
   "revision": "43da871d18255267a6d550bfb7175cb1182a1f8a",
   "jarSha256": "3a7bf7f194395410c705d2a2158482daaad17407cd3fd25bb54b927dafeeb7ce",
@@ -96,11 +96,12 @@
   },
   "update": {
     "checked": [
-      "live",
+      "live"
+    ],
+    "kept": [
       "vod"
     ],
-    "kept": [],
-    "runId": "49284687578",
+    "runId": "49531336423",
     "event": "workflow_dispatch"
   }
 }
