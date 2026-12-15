@@ -68,6 +68,18 @@ class Publish(unittest.TestCase):
     def test_no_vod_artifact(self):
         self.verify(["live"])
 
+    def test_live_only_handles_legacy_feed_without_tools(self):
+        (self.out/"tools.json").unlink()
+        self.check("live")
+        state = self.assemble()
+        self.assertEqual(state["update"]["kept"], ["vod"])
+        self.assertEqual((self.out/"cloud.json").read_bytes(), b"old")
+        self.assertFalse((self.out/"tools.json").exists())
+        state["vodCheck"]["toolEntries"] = 3
+        (self.out/"status.json").write_text(json.dumps(state))
+        with self.assertRaisesRegex(ValueError, "缺少上次"):
+            self.assemble()
+
     def test_no_live_artifact(self):
         self.verify(["vod"])
 

@@ -194,7 +194,8 @@ def build_vod(settings, target, previous, retry, library=None):
         jar = verify_jar(config, base)
     items = vod.classify(config["sites"], settings, contains_credentials)
     logins = vod.account_entries(items, base)
-    cloud = {"spider": config["spider"], "sites": logins, "parses": [], "flags": [], "ads": []}
+    tools = vod.tool_entries(items, base)
+    separate = {"spider": config["spider"], "parses": [], "flags": [], "ads": []}
     pending = items
     if retry is not None:
         if sha != branch or hashlib.sha256(jar).hexdigest() != previous["jarSha256"]:
@@ -204,6 +205,7 @@ def build_vod(settings, target, previous, retry, library=None):
     runtime = guests.collect(pending, base, tree, jar, read, flags)
     retained, stats, report = vod.assess(items, settings, runtime, pending=pending)
     stats["loginEntries"] = len(logins)
+    stats["toolEntries"] = len(tools)
     cms = [s for s in retained if s["type"] in (0, 1)]
     if stats["evaluated"] != stats["candidates"] or len(cms) < settings["minCms"]:
         raise ValueError("点播全检未完成或没有足够可播放的 CMS，保留已发布版本")
@@ -213,10 +215,10 @@ def build_vod(settings, target, previous, retry, library=None):
               "sites": len(retained), "cms": len(cms), "vodCheck": stats}
     lives = [{"name": "自动更新 · 电视直播", "type": 0, "url": dest + "live.txt",
               "playerType": 1, "timeout": 15}]
-    config.update(sites=retained + logins, lives=lives)
+    config.update(sites=retained + logins + tools, lives=lives)
     if len({s["key"] for s in config["sites"]}) != len(config["sites"]):
-        raise ValueError("点播或网盘入口重名")
-    if not logins and not any(s["type"] == 3 for s in retained):
+        raise ValueError("点播、登录或客户端工具入口重名")
+    if not any(s["type"] == 3 for s in config["sites"]):
         config.pop("spider", None)
     if library and upstream.lower() in dumps(config).lower():
         raise ValueError("发布结果仍包含原仓库依赖")
@@ -231,12 +233,15 @@ def build_vod(settings, target, previous, retry, library=None):
             dest_site["header"] = headers
     if [s["key"] for s in retained] != [r["key"] for r in report if r["state"] == "passed"]:
         raise ValueError("点播排序不一致")
-    return counts, {"config.json": dumps(config), "lite.json": dumps(lite), "cloud.json": dumps(cloud),
+    return counts, {"config.json": dumps(config), "lite.json": dumps(lite),
+                    "cloud.json": dumps(dict(separate, sites=logins)),
+                    "tools.json": dumps(dict(separate, sites=tools)),
                     "vod-quality.json": dumps(report)}
 
 
 FILES = {"live": ("live.m3u", "live.txt", "quality.json"),
-         "vod": ("config.json", "lite.json", "cloud.json", "vod-quality.json")}
+         "vod": ("config.json", "lite.json", "cloud.json", "tools.json", "vod-quality.json")}
+OPTIONAL_LEGACY = {"cloud.json": "loginEntries", "tools.json": "toolEntries"}
 FIELDS = {"live": ("liveRevision", "channels", "lines", "playlists", "customLines", "liveCheck"),
           "vod": ("revision", "jarSha256", "sites", "cms", "vodCheck")}
 
@@ -330,9 +335,9 @@ def gather(folder, out, target):
         source = locations[part]
         if not source.exists():
             for name in names:
-                if name == "cloud.json" and not (out/name).exists() and (out/"status.json").exists():
+                if name in OPTIONAL_LEGACY and not (out/name).exists() and (out/"status.json").exists():
                     prior = json.loads((out/"status.json").read_bytes())
-                    if "loginEntries" not in prior.get("vodCheck", {}):
+                    if OPTIONAL_LEGACY[name] not in prior.get("vodCheck", {}):
                         continue
                 if not (out/name).is_file() or (out/name).is_symlink() or not (out/name).stat().st_size:
                     raise ValueError("缺少上次发布的文件")
@@ -374,9 +379,8 @@ def main():
         raise ValueError("已有成品属于其他仓库")
     retry = None
     if args.retry_unverified:
-        sites = json.loads((source / "config.json").read_text(encoding="utf8"))["sites"]
         retry = (json.loads((source / "vod-quality.json").read_text(encoding="utf8")),
-                 [s for s in sites if not vod.requires_login(s)])
+                 json.loads((source / "config.json").read_text(encoding="utf8"))["sites"])
     if args.part:
         library = (Library(args.library, settings, args.repository, baseline(args.library), args.backup_mode)
                    if args.library else None)

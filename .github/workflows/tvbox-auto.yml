@@ -271,6 +271,7 @@ jobs:
           fi
           git add -- config.json lite.json live.txt live.m3u status.json quality.json vod-quality.json
           if [[ -s cloud.json ]]; then git add -- cloud.json; fi
+          if [[ -s tools.json ]]; then git add -- tools.json; fi
           if git diff --cached --quiet; then
             echo '订阅内容没有变化，保留现有版本。'
             exit 0

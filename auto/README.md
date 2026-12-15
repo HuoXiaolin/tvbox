@@ -1,12 +1,13 @@
 # TVBox 自动订阅
 
-在 TVBox 或 OK影视的「设置 → 配置地址 / 点播」里，选择下面一条订阅。完整版和免插件版内置同一份直播列表，网盘版只列出需要登录的入口。以后刷新配置就能获取更新。
+在 TVBox 或 OK影视的「设置 → 配置地址 / 点播」里，选择下面一条订阅。完整版和免插件版内置同一份直播列表。完整版还包含登录入口和客户端工具，在原地址刷新即可使用。
 
 | 使用场景 | 订阅地址 |
 | --- | --- |
 | 免插件版，适合先试播 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/lite.json |
 | 完整版，允许加入试播通过的 JAR、JS 和 Python 站点 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/config.json |
 | 登录入口单独订阅，当前有 8 个网盘 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/cloud.json |
+| 客户端工具单独订阅，包含配置中心、本地视频和手机推送 | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/tools.json |
 | 只订阅直播（TXT） | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/live.txt |
 | 只订阅直播（M3U） | https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/live.m3u |
 
@@ -32,11 +33,16 @@
 ## 需要登录的入口
 
 - 完整版把【网盘·需登录】入口集中排在测速通过的站点后面。cloud.json 只包含这一组和其他明确要求登录的入口，免插件版不收录它们。已识别的网盘包括阿里、夸克、UC、百度、迅雷、光鸭、天翼和 123 云盘。后续可识别配置中的登录标记、明确要求登录的站名以及符合规则的网盘插件。
-- 每天从当前和历史配置中重新分类。登录入口不使用个人账号试播，不参加速度排序，单独计入 `vodCheck.loginEntries`。报告里的 accountRequired 代表需要用户登录，不能据此判断能否播放。请只在自己的客户端登录，勿将 Cookie、令牌或密码写入公开仓库。含敏感配置的条目和客户端工具仍然排除。
+- 每天从当前和历史配置中重新分类。登录入口不使用个人账号试播，不参加速度排序，单独计入 `vodCheck.loginEntries`。报告里的 accountRequired 代表需要用户登录，不能据此判断能否播放。请只在自己的客户端登录，勿将 Cookie、令牌或密码写入公开仓库。含敏感配置的条目仍然排除。
+
+## 客户端工具
+
+- 完整版的站点列表在登录入口之后依次列出【客户端工具】配置中心、本地视频、手机推送。工具版 `tools.json` 单独提供这三个入口。网盘版和免插件版不包含它们。
+- 每次全检和单独复查都会从当前与历史资源包中按插件接口去重，保留手机推送所用的 `push_agent` 标识。工具不参与影片测速，报告中的 `clientTool` 表示客户端功能，发布数量单独记入 `vodCheck.toolEntries`。设备上的实际使用取决于客户端支持和本机权限。
 
 ## 点播全量检测
 
-1. 每次遍历上游及自定义配置里的所有站点，包含上一轮未通过的站点。JSON、XML 接口依次检查分类、片单、影片详情和选集地址。JAR 插件在临时安卓模拟器内加载，JS、Python 插件在临时容器内运行。插件试播不传入个人账号或仓库密钥。登录入口单独分组。其余不能匿名验证的项目不进入订阅。
+1. 每次遍历上游及自定义配置里的所有站点，包含上一轮未通过的站点。JSON、XML 接口依次检查分类、片单、影片详情和选集地址。JAR 插件在临时安卓模拟器内加载，JS、Python 插件在临时容器内运行。插件试播不传入个人账号或仓库密钥。登录入口和客户端工具分别保留。其余不能匿名验证的项目不进入订阅。
 2. 首页未能提供足够样片时，扩展检测器尝试其他分类、子目录和搜索。逐部检查详情、选集和多个线路分组，支持多清晰度地址数组。每站取最多 3 部不同影片，每部最多试播两条候选线路。对支持的 HLS、DASH 视频分别取开头和中段的两个不同分片，每片最多读取 384 KiB。直连文件最多读取开头 768 KiB。使用 FFprobe 解码视频帧，只有片单或网页响应不能通过。需要额外解析、加密或格式不支持的内容可能无法验证。
 3. 每部样片的候选线路都失败时，遇到超时、网络中断、服务器 5xx 或数据不完整，会选一条临时失败的线路复试一次。复试不增加样片总数。访问被拒绝或视频解码失败不会重复请求。有 2 至 3 部样片时至少 2 部要成功解码，只有 1 部时这 1 部必须通过。分片测速取两段中的较慢值。解码高度至少 720 像素算高清。首个媒体字节耗时不超过 4 秒且分片速度至少达到估算码率的 1.25 倍算流畅。站内超过半数实测影片同时满足两项，才归入流畅高清档。
 4. 流畅高清优先，其次优先流畅，再考虑高清。同档按试播成功率、实测下载速度中位数、首包耗时和画面高度排序。完整版按此顺序输出通过的站点，免插件版只取其中的 JSON、XML 接口。试播失败和未能验证的条目不进入测速排名。
@@ -75,7 +81,7 @@ CMS 片单和详情请求单次等待最多 10 秒，批量详情未提供足够
 - excludeSites 按 key 排除站点。extraSites 可添加自有站点。vodCheck 中 titles 设置每站抽测影片数，minDecoded 设置通过所需的成功数，timeoutSeconds 设置单条媒体地址的试播超时。
 - [extra.txt](extra.txt) 支持 TVBox 分组 TXT 或 M3U。playlists 可增加公开 HTTPS 列表。excludeGroups 控制不收录的分组。
 - settings.json 的 liveCheck 控制并发数、同一源主机的并发数和单线路超时。maxLinesPerChannel 控制每个频道最多保留几条线路。
-- status.json 中 sites 是通过试播的完整版站点数，不含登录入口，cms 是免插件版站点数，channels 按分组与台名统计，lines 是已发布线路数。liveCheck 下的 checked、passed、rejected、overLimit 分别为已检、通过、剔除和超过每频道上限的数量。hd、smoothHd 统计最终保留的高清、流畅高清线路。
+- status.json 中 sites 是通过试播的完整版站点数，不含登录入口和客户端工具，cms 是免插件版站点数，channels 按分组与台名统计，lines 是已发布线路数。liveCheck 下的 checked、passed、rejected、overLimit 分别为已检、通过、剔除和超过每频道上限的数量。hd、smoothHd 统计最终保留的高清、流畅高清线路。
 - quality.json 中 mbps 为实际下载速度（Mbps），startupMs 为请求开始到首个媒体字节的毫秒数，headroom 为相对实时播放速度的倍数，id 对应原始播放地址 SHA-256 的前 16 位。检测时间见 Actions。
 
 ## 本地运行

@@ -158,11 +158,63 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(json.loads(files["cloud.json"])["sites"], entries)
             self.assertFalse(any(vod.requires_login(s) for s in lite["sites"]))
             prev = dict(counts, upstream=self.opts["upstream"])
-            retry = (json.loads(files["vod-quality.json"]),
-                     [s for s in full["sites"] if not vod.requires_login(s)])
+            retry = (json.loads(files["vod-quality.json"]), full["sites"])
             _, updated = update.build_part("vod", self.opts, self.target, prev, retry=retry, library=lib)
             self.assertEqual(updated["cloud.json"], files["cloud.json"])
             self.assertEqual(json.loads(updated["config.json"])["sites"][-len(entries):], entries)
+
+    def test_client_tools_survive_removal_full_check_and_recheck(self):
+        snap = Fixture()
+        cfg = json.loads(snap.files["jsm.json"])
+        cfg["sites"] += [
+            dict(type=3, key="push_agent", name="推送", api="csp_Push"),
+            dict(type=3, key="本地", name="视频", api="csp_LocalFile"),
+            dict(type=3, key="配置中心", name="配置", api="csp_Config"),
+            dict(type=3, key="push2", name="另一个推送", api="csp_Push"),
+            dict(type=3, key="阿里云盘", name="阿里", api="csp_PanAli"),
+        ]
+        snap.files["jsm.json"] = json.dumps(cfg).encode()
+        self.refresh(snap)
+        self.refresh(Fixture(2))
+        lib = self.load()
+        with patch("guests.collect", return_value={}) as collect, \
+                patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", return_value=[[{"url": "https://media.example/film"}]]), \
+                patch("vod.check_url", return_value=streamcheck.Result(1280, 720, 6, 500, 2, "HLS")):
+            counts, files = update.build_part("vod", self.opts, self.target, None, library=lib)
+            full = json.loads(files["config.json"])
+            tools = json.loads(files["tools.json"])
+            logins = json.loads(files["cloud.json"])["sites"]
+            self.assertEqual(len(logins), 1)
+            self.assertEqual([e["api"] for e in tools["sites"]], list(vod.TOOLS))
+            self.assertEqual([e["key"] for e in tools["sites"]], ["配置中心", "本地", "push_agent"])
+            self.assertEqual(tools["spider"], full["spider"])
+            self.assertEqual(counts["vodCheck"]["toolEntries"], 3)
+            self.assertEqual(counts["sites"], counts["vodCheck"]["passed"])
+            self.assertEqual(full["sites"][counts["sites"]:], logins + tools["sites"])
+            self.assertFalse(any(e["api"] in vod.TOOLS for e in json.loads(files["lite.json"])["sites"]))
+            for entry in tools["sites"]:
+                self.assertTrue(entry["name"].startswith("【客户端工具】"))
+                self.assertEqual(lib.read(entry["jar"].split(";")[0]), b"PK-mock-1")
+            for row, site in collect.call_args.args[0]:
+                if site["api"] in vod.TOOLS:
+                    self.assertEqual(row["reason"], "clientTool")
+                    self.assertEqual(row["tested"], 0)
+            prev = dict(counts, upstream=self.opts["upstream"])
+            retry = (json.loads(files["vod-quality.json"]), full["sites"])
+            _, updated = update.build_part("vod", self.opts, self.target, prev, retry=retry, library=lib)
+            self.assertEqual(updated["tools.json"], files["tools.json"])
+            self.assertEqual(json.loads(updated["config.json"])["sites"][-3:], tools["sites"])
+
+    def test_tools_never_copy_untrusted_fields(self):
+        sites = [dict(key="push", name="push", type=3, api="csp_Push", ext="unused",
+                      jar="https://foreign.example/other.jar"),
+                 dict(key="private", name="config", type=3, api="csp_Config", header={"cookie": "private"}),
+                 dict(key="wrong", name="local", type=1, api="csp_LocalFile")]
+        items = vod.classify(sites, self.opts, update.contains_credentials)
+        tools = vod.tool_entries(items, "https://example.org/")
+        self.assertEqual([s["key"] for s in tools], ["push_agent"])
+        self.assertFalse({"ext", "jar", "header"} & tools[0].keys())
 
     def test_no_duplicate_or_older_active_pack(self):
         for i in (1, 2, 2, 1):

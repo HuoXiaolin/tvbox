@@ -15,7 +15,11 @@ from channels import usable_url
 from media_http import Rejected, fetch
 from streamcheck import Result, check_url
 
-TOOLS = {"csp_Config", "csp_LocalFile", "csp_Push"}
+TOOLS = {
+    "csp_Config": ("配置中心", "配置中心"),
+    "csp_LocalFile": ("本地", "本地视频"),
+    "csp_Push": ("push_agent", "手机推送"),
+}
 ACCOUNT = {
     "csp_PanAli": "阿里云盘", "csp_PanQuark": "夸克网盘", "csp_PanUC": "UC网盘",
     "csp_PanBaidu": "百度网盘", "csp_PanXunlei": "迅雷云盘", "csp_PanGuangya": "光鸭云盘",
@@ -41,6 +45,32 @@ def requires_login(site):
              and not api.startswith(("csp_PanWebShare", "csp_PanSou"))))
 
 
+def attach_archived_jar(entry, site, base):
+    jar = site.get("jar")
+    if isinstance(jar, str) and re.fullmatch(
+            re.escape(base) + r"packs/[0-9a-f]{64}/jar/spider\.jar;md5;[0-9a-fA-F]{32}", jar):
+        entry["jar"] = jar
+
+
+def tool_entries(items, base):
+    """Keep one entry per client API, including TVBox's special push_agent key."""
+    entries = {}
+    for row, site in items:
+        if row.get("reason") != "clientTool" or site.get("type") != 3 or site.get("backupBlocked"):
+            continue
+        api = site["api"]
+        if api not in TOOLS or api in entries:
+            continue
+        key, name = TOOLS[api]
+        entry = {"key": key, "name": "【客户端工具】" + name, "type": 3, "api": api,
+                 "searchable": 0, "quickSearch": 0, "filterable": 0, "changeable": 0}
+        if api == "csp_Config":
+            entry.update(indexs=0, style={"type": "rect", "ratio": 1.597})
+        attach_archived_jar(entry, site, base)
+        entries[api] = entry
+    return [entries[api] for api in TOOLS if api in entries]
+
+
 def account_entries(items, base):
     """Keep login entry points apart from anonymous results. Never export session data."""
     entries = {}
@@ -60,9 +90,7 @@ def account_entries(items, base):
         label = "【网盘·需登录】" if api in ACCOUNT or re.search("网盘|云盘", name) else "【需登录】"
         entry = {"key": key, "name": label + name, "type": kind,
                  "api": api, "searchable": 0, "quickSearch": 0, "filterable": 0, "changeable": 0}
-        jar = site.get("jar")
-        if jar and re.fullmatch(re.escape(base) + r"packs/[0-9a-f]{64}/jar/spider\.jar;md5;[0-9a-fA-F]{32}", jar):
-            entry["jar"] = jar
+        attach_archived_jar(entry, site, base)
         entries.setdefault(key, entry)
     order = {name: i for i, name in enumerate(ACCOUNT.values())}
     return sorted(entries.values(), key=lambda s: (order.get(s["key"], len(order)), s["key"]))
@@ -291,10 +319,10 @@ def classify(sites, settings, has_credentials):
             reason = "invalidConfig"
         elif key in seen or key in settings["excludeSites"]:
             reason = "excluded"
-        elif api in TOOLS:
-            reason = "clientTool"
         elif site.get("backupBlocked") or has_credentials(site):
             reason = "sensitiveConfig"
+        elif api in TOOLS:
+            reason = "clientTool"
         elif requires_login(site):
             reason = "accountRequired"
         elif kind in (0, 1):
@@ -312,7 +340,8 @@ def classify(sites, settings, has_credentials):
 def prepare_retry(items, report, published, counts):
     """Only reuse a measured result for an unchanged site in the same snapshot."""
     before = {r["key"]: r for r in report}
-    accepted = {s["key"]: s for s in published}
+    accepted = {s["key"]: s for s in published
+                if s.get("api") not in TOOLS and not requires_login(s)}
     if (len(before) != len(report) or len(items) != len(report) or
             set(before) != {r["key"] for r, _ in items} or len(items) != counts["evaluated"] or
             len(accepted) != counts["passed"] or
