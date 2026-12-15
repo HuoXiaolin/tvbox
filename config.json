@@ -4,29 +4,6 @@
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
     {
-      "key": "独播影视",
-      "name": "独播 • 影视",
-      "type": 3,
-      "api": "csp_Duboku"
-    },
-    {
-      "key": "金牌影视",
-      "name": "金牌 • 影视",
-      "type": 3,
-      "api": "csp_Jpys",
-      "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
-    },
-    {
-      "key": "modu",
-      "name": "影视 • 魔都",
-      "type": 1,
-      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1
-    },
-    {
       "key": "急救教学",
       "name": "急救 • 教学",
       "type": 3,
@@ -41,65 +18,58 @@
       "gridview": "0-0-4.1"
     },
     {
-      "key": "好看短剧",
-      "name": "好看 • 短剧",
+      "key": "独播影视",
+      "name": "独播 • 影视",
       "type": 3,
-      "api": "csp_ShortHaokan",
-      "genre": "shortdrama"
+      "api": "csp_Duboku"
     },
     {
-      "key": "河马短剧",
-      "name": "河马 • 短剧",
+      "key": "金牌影视",
+      "name": "金牌 • 影视",
       "type": 3,
-      "api": "csp_ShortHema",
-      "genre": "shortdrama"
+      "api": "csp_Jpys",
+      "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
     },
     {
-      "key": "量子",
-      "name": "影视 • 量子[直连]",
+      "key": "一起影视",
+      "name": "一起 • APP",
+      "type": 3,
+      "api": "csp_AppYQK",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0
+    },
+    {
+      "key": "OleLive",
+      "name": "欧乐影院 • 外",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/OleLive.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "modu",
+      "name": "影视 • 魔都",
       "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
       "searchable": 1,
-      "categories": [
-        "动作片",
-        "喜剧片",
-        "爱情片",
-        "科幻片",
-        "恐怖片",
-        "剧情片",
-        "战争片",
-        "国产剧",
-        "香港剧",
-        "韩国剧",
-        "欧美剧",
-        "记录片",
-        "台湾剧",
-        "日本剧",
-        "海外剧",
-        "泰国剧",
-        "大陆综艺",
-        "港台综艺",
-        "日韩综艺",
-        "欧美综艺",
-        "国产动漫",
-        "日韩动漫",
-        "欧美动漫",
-        "港台动漫",
-        "海外动漫"
-      ]
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
     },
     {
-      "key": "兔小贝",
-      "name": "兔小贝 • 儿童",
+      "key": "漫国动漫",
+      "name": "漫国 • 动漫",
       "type": 3,
-      "api": "csp_TuXiaoBei",
-      "searchable": 1,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "rect",
-        "ratio": 1.618
-      }
+      "api": "csp_AnimeGHG"
+    },
+    {
+      "key": "巴士动漫",
+      "name": "巴士 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeBashi"
     },
     {
       "key": "围观短剧",
@@ -109,22 +79,11 @@
       "genre": "shortdrama"
     },
     {
-      "key": "戏曲多多",
-      "name": "戏曲 • 多多",
+      "key": "河马短剧",
+      "name": "河马 • 短剧",
       "type": 3,
-      "api": "csp_AppLY",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      }
-    },
-    {
-      "key": "漫国动漫",
-      "name": "漫国 • 动漫",
-      "type": 3,
-      "api": "csp_AnimeGHG"
+      "api": "csp_ShortHema",
+      "genre": "shortdrama"
     },
     {
       "key": "drpy_js_网易公版影像",
@@ -138,24 +97,30 @@
       }
     },
     {
-      "key": "OleLive",
-      "name": "欧乐影院 • 外",
+      "key": "jsdb",
+      "name": "金陵 • 影视",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/OleLive.py",
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/jsdb.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
       "changeable": 1
     },
     {
-      "key": "Ncat",
-      "name": "网飞猫",
+      "key": "韩圈",
+      "name": "韩圈 • APP",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/py/Ncat.py",
+      "api": "csp_Hxq",
       "searchable": 1,
       "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1
+      "filterable": 1
+    },
+    {
+      "key": "好看短剧",
+      "name": "好看 • 短剧",
+      "type": 3,
+      "api": "csp_ShortHaokan",
+      "genre": "shortdrama"
     },
     {
       "key": "ACFun",
@@ -172,21 +137,6 @@
       }
     },
     {
-      "key": "drpy_js_A8音乐",
-      "name": "音频 • A8音乐",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/A8%E9%9F%B3%E4%B9%90.js"
-    },
-    {
-      "key": "韩圈",
-      "name": "韩圈 • APP",
-      "type": 3,
-      "api": "csp_Hxq",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1
-    },
-    {
       "key": "移动",
       "name": "移动 • 4K",
       "type": 3,
@@ -196,57 +146,22 @@
       "timeout": 60
     },
     {
-      "key": "cupfox_in",
-      "name": "茶杯狐 • cupfox.in",
+      "key": "drpy_js_A8音乐",
+      "name": "音频 • A8音乐",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "header": {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
-      }
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/1c0e9b713af1dd5a96cfa5cb6fd0c32dd0157a9d/packs/86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c/js/A8%E9%9F%B3%E4%B9%90.js"
     },
     {
-      "key": "瓜子体育",
-      "name": "瓜子 • 体育",
+      "key": "兔小贝",
+      "name": "兔小贝 • 儿童",
       "type": 3,
-      "api": "csp_SportsGuazi",
-      "searchable": 0,
-      "quickSearch": 0,
-      "changeable": 0,
-      "style": {
-        "type": "list"
-      }
-    },
-    {
-      "key": "xkyk_4k_pan",
-      "name": "影视 • 星光4K[直连]",
-      "type": 1,
-      "api": "https://xkykmovie.com/api/maccms",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 1,
-      "changeable": 1,
-      "categories": [
-        "电影",
-        "电视剧",
-        "动漫",
-        "综艺",
-        "纪录片"
-      ]
-    },
-    {
-      "key": "呦呦DJ",
-      "name": "呦呦 • DJ",
-      "type": 3,
-      "api": "csp_Djuu",
+      "api": "csp_TuXiaoBei",
       "searchable": 1,
       "quickSearch": 0,
       "changeable": 0,
       "style": {
-        "type": "list"
+        "type": "rect",
+        "ratio": 1.618
       }
     },
     {
