@@ -2,8 +2,50 @@
   "version": 1,
   "repository": "HuoXiaolin/tvbox",
   "upstream": "qist/tvbox",
-  "liveRevision": "3d7463800f723c53235bb6c72b8541ec0b54c211",
+  "liveRevision": "3fe8f7e474c348b8cb86a2029374592fe4ca8b88",
   "packs": [
+    {
+      "revision": "3fe8f7e474c348b8cb86a2029374592fe4ca8b88",
+      "id": "7c1921e73db4f4eb28e822e4728e3e7716d893918077eabe4fb682b95a34c656",
+      "files": {
+        "jar/spider.jar": "41eab139f2997c0c83fc9ace0aca58dccfb6020dfee8ed293943ba17ab9b816f",
+        "js/360影视.js": "6b2e8156f64ace4671bf703c714e0d2da3eca9622816536b2e91887a3210767e",
+        "js/A8音乐.js": "79e386a823fffd1d8972fe207aaf75d00d6175058e62194b1a9a66d7224935a9",
+        "js/DJ音乐.js": "a7e1ec943691464ed8a63c14434b83fe786b7672679578a8a92bb68c3fa47fd1",
+        "js/_shanglei.js": "3698bf63a618c8ba2f3f36e09ac8abea372e0e574fe22540a26bc0d3076d2bf2",
+        "js/优酷.js": "d80055cbbec5afab225f7de720a8dc6fee10b78aa9b80e1bdf7b0f05a5f49635",
+        "js/博看听书.js": "b2273db714545d91734c7d394d4ba210f4ecc4c672c73b1c49c30ca1ba48c50f",
+        "js/去看吧.js": "9b1f53763e015126e9f89cb89a9a483e3e719dc13def23a439d307ebe49a7d73",
+        "js/奇珍异兽.js": "5c382b60b9498bf2bafce504acb52f981e4567693700d6ace2d29f935479ad96",
+        "js/新闪雷.js": "6dd2acf862c8cd44929491a857a47949653c1f833280f6e0c7ddd175e73987c2",
+        "js/百忙无果.js": "4b0fa6290879303c43262232bff30a87f8b2832b234567ea645fdda3a40609e6",
+        "js/网易公版影像.js": "6e3b40478745ee32b9d7d70e1e3e4ec84ecfc98000efc68e8ca0d747a83b480e",
+        "js/腾云驾雾.js": "a358ffba317b90b41cc8cb7f5ba582866b1c808a54958d20c3685bc33dc80693",
+        "js/茶杯狐.js": "ef63dfcac3360192b5af80451cd4938a14946b77e593eb5b7df63a441ee8dc23",
+        "js/蜻蜓FM.js": "5a72a05e2259451e05db0e17c2802214abff1cc6fea2bf32f5abe5b1567352fe",
+        "js/豆瓣.js": "7cc31b264d0de1505434c80c59a32bfd6a4110e94017f64e604bebcbe55b83a9",
+        "js/酷6网.js": "3cd13028c6aa6d1acaacbf0b8033aa01ea6a49d94175724843a48c5faf19add2",
+        "jsm.json": "3aa48fbaffb53c16c81ded95a587ebbedb0557b6e80bc8994f4709d911a51196",
+        "json/CZKT.json": "2a66c0f6f72eddf3be0617f647ed5498dc37d0aa391e69fd3f55b04014c96c1d",
+        "json/GZKT.json": "696eac8f55eb7954ff06792736165625476eb17385f24f0ec802ffd8f1c27ff0",
+        "json/SEJY.json": "457e8550665081309699a96b1b2a529e9e2f85250776d026d3043b541c1de4f0",
+        "json/XXKT.json": "50f7d84e962d1ae53f321c25638ff239e3aef0f70f2a36d2879a894203ffe635",
+        "json/ky4kbgq7b273.json": "5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b",
+        "lib/catvod.js": "293b5fee547ce6538ffe2ff1847c865ce13837a8151035394de3bde478210e18",
+        "lib/dual.js": "a7308486411cd30a634d61e135d7cb503d52881a76ad2ce610109344c56d5fea",
+        "lib/gbk.js": "753fa7adf153d3f853116324d76ccced3a6617d9a1841e2e817687fd5c45cdbd",
+        "py/Didahd.py": "8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7",
+        "py/ITalkBBTV.py": "b1582caa207bb40996244b7df3f46f0d08a57bacec37ce7190599d80046bceaa",
+        "py/Ncat.py": "106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34",
+        "py/OleLive.py": "6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a",
+        "py/TVB云播.py": "cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3",
+        "py/jsdb.py": "af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8",
+        "py/世界听书.py": "2788c0ff82f813a653f6dbc36bae73a1000a0a9779af311d0aaeda2d14fa5486",
+        "py/华数.py": "f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee",
+        "py/华谊影视.py": "1e17f36c853631b7d95a60af2c011c422a71023790176b1441480243ace21daa",
+        "py/红果短剧.py": "27f06b75e3cbece6d9d26db163f2df628da5d34eecf71edd90b5c99826f6b465"
+      }
+    },
     {
       "revision": "3d7463800f723c53235bb6c72b8541ec0b54c211",
       "id": "86e09ae589f054f1a77e8517adc1ce323ba2da87601eb4ae6a6a8a7fb517d41c",
@@ -215,13 +257,18 @@
   "live": [
     [
       "央视",
+      "CCTV5",
+      "http://gmxw.7766.org:808/hls/93/index.m3u8"
+    ],
+    [
+      "央视",
       "CCTV13",
       "http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8"
     ],
     [
       "央视",
       "CGTN",
-      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8"
+      "https://0472.org/hls/cgtn.m3u8"
     ],
     [
       "央视",
@@ -260,23 +307,13 @@
     ],
     [
       "卫视",
-      "山西卫视",
-      "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8"
-    ],
-    [
-      "卫视",
-      "深圳卫视",
-      "http://gmxw.7766.org:808/hls/45/index.m3u8"
-    ],
-    [
-      "卫视",
       "延边卫视",
       "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8"
     ],
     [
       "卫视",
       "浙江卫视",
-      "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8"
     ],
     [
       "卫视",
@@ -366,7 +403,7 @@
     [
       "地方频道",
       "云霄综合",
-      "http://live.zzyxxw.com:85/live/xwzh.m3u8"
+      "https://live.zzyxxw.com:2443/live/xwzh.m3u8"
     ],
     [
       "地方频道",
@@ -430,6 +467,11 @@
     ],
     [
       "地方频道",
+      "剑阁综合",
+      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8"
+    ],
+    [
+      "地方频道",
       "南京教科",
       "http://nklive.nbs.cn/hls/75b3c462-b831-4de7-a34b-5d3221db2069/index.m3u8"
     ],
@@ -452,11 +494,6 @@
       "地方频道",
       "句容影院",
       "http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd"
-    ],
-    [
-      "地方频道",
-      "句容生活",
-      "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]"
     ],
     [
       "地方频道",
@@ -491,7 +528,7 @@
     [
       "地方频道",
       "嘉兴新闻综合",
-      "http://tvfile.jyrmt.cn:80/nmip-media/channellive/channel104452/playlist.m3u8"
+      "http://live.zohi.tv/video/s10001-fztv-1/index.m3u8"
     ],
     [
       "地方频道",
@@ -512,6 +549,11 @@
       "地方频道",
       "太谷新闻综合",
       "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&amp;amp;tpid=1516989100&amp;amp;type=0"
+    ],
+    [
+      "地方频道",
+      "夹江新闻综合",
+      "http://tvfile.jjrm.org.cn/nmip-media/channellive/channel106282/playlist.m3u8?zsicd"
     ],
     [
       "地方频道",
@@ -556,17 +598,27 @@
     [
       "地方频道",
       "平湖民生休闲",
-      "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8?zzhed"
     ],
     [
       "地方频道",
-      "平遥新闻综合",
-      "https://tntgjhjb.live.sxmty.com/live/hls/3a4585ac11ec4e1bb07b419101b370c3/baf63e2b313440c2a25d7859f9b73b05-1.m3u8?zshanxd"
+      "广元公共",
+      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel101257/playlist.m3u8"
+    ],
+    [
+      "地方频道",
+      "广元综合",
+      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel100999/playlist.m3u8"
     ],
     [
       "地方频道",
       "广安公共",
       "http://live1.gatv.com.cn:85/live/GGPD.m3u8"
+    ],
+    [
+      "地方频道",
+      "广州综合",
+      "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
     ],
     [
       "地方频道",
@@ -596,7 +648,7 @@
     [
       "地方频道",
       "开化国家公园",
-      "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8zzhed"
     ],
     [
       "地方频道",
@@ -676,7 +728,12 @@
     [
       "地方频道",
       "普陀电视台",
-      "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "朝天综合",
+      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel104601/playlist.m3u8"
     ],
     [
       "地方频道",
@@ -696,17 +753,7 @@
     [
       "地方频道",
       "武义新闻综合",
-      "http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8"
-    ],
-    [
-      "地方频道",
-      "武进新闻",
-      "https://live.wjyanghu.com/live/CH1.m3u8"
-    ],
-    [
-      "地方频道",
-      "武进生活",
-      "http://live.wjyanghu.com/live/CH2.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8?zzhed"
     ],
     [
       "地方频道",
@@ -751,12 +798,17 @@
     [
       "地方频道",
       "泸县新闻综合",
-      "http://lxfile.lxxcb.cn/nmip-media/channellive/channel103799/playlist.m3u8?zsicd"
+      "http://lxfile.lxxcb.cn:80/nmip-media/channellive/channel103799/playlist.m3u8"
     ],
     [
       "地方频道",
       "洞头综合",
-      "http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8?zzhed?"
+    ],
+    [
+      "地方频道",
+      "津南一套",
+      "http://play.jinnantv.top/live/JNTV1.m3u8?ztianjd"
     ],
     [
       "地方频道",
@@ -766,12 +818,12 @@
     [
       "地方频道",
       "浙江公共新闻",
-      "http://ali-m-l.cztv.com/channels/lantian/channel07/1080p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel007/1080p.m3u8"
     ],
     [
       "地方频道",
       "浙江国际",
-      "http://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"
     ],
     [
       "地方频道",
@@ -796,7 +848,7 @@
     [
       "地方频道",
       "浙江民生",
-      "http://ali-m-l.cztv.com/channels/lantian/channel06/720p.m3u8"
+      "http://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8"
     ],
     [
       "地方频道",
@@ -811,7 +863,7 @@
     [
       "地方频道",
       "浙江经济",
-      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?"
+      "http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"
     ],
     [
       "地方频道",
@@ -821,7 +873,7 @@
     [
       "地方频道",
       "浙江经视",
-      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"
+      "http://ali-m-l.cztv.com/channels/lantian/channel003/720p.m3u8"
     ],
     [
       "地方频道",
@@ -831,7 +883,7 @@
     [
       "地方频道",
       "浙江钱江",
-      "http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8"
+      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?"
     ],
     [
       "地方频道",
@@ -921,7 +973,7 @@
     [
       "地方频道",
       "缙云综合",
-      "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed"
+      "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed?"
     ],
     [
       "地方频道",
@@ -950,11 +1002,6 @@
     ],
     [
       "地方频道",
-      "荆门新闻综合",
-      "http://stream.jmtv.com.cn/xwzh/sd/live.m3u8"
-    ],
-    [
-      "地方频道",
       "荥经综合",
       "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8"
     ],
@@ -976,7 +1023,7 @@
     [
       "地方频道",
       "萧山生活",
-      "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed?"
+      "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8"
     ],
     [
       "地方频道",
@@ -996,7 +1043,7 @@
     [
       "地方频道",
       "诸暨新闻综合",
-      "https://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8"
+      "http://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8?zzhed"
     ],
     [
       "地方频道",
@@ -1191,7 +1238,7 @@
     [
       "电影频道",
       "寻秦记",
-      "https://live.metshop.top/huya/30080146"
+      "https://live.metshop.top/huya/29465848"
     ],
     [
       "电影频道",
@@ -1281,7 +1328,7 @@
     [
       "电影频道",
       "浙江教科影视",
-      "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8"
+      "http://ali-m-l.cztv.com/channels/lantian/channel04/1080p.m3u8"
     ],
     [
       "电影频道",
@@ -1892,11 +1939,6 @@
       "General",
       "Guangdong TV America",
       "https://h5cul1yar48um3t.wcetv.com/hls/gdtv.m3u8"
-    ],
-    [
-      "General",
-      "Guangzhou TV",
-      "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8"
     ],
     [
       "General",
@@ -8710,16 +8752,6 @@
     ],
     [
       "地方",
-      "武义新闻综合",
-      "http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8?zzhed"
-    ],
-    [
-      "地方",
-      "平湖民生休闲",
-      "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8?zzhed"
-    ],
-    [
-      "地方",
       "萧山新闻综合",
       "http://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8?zzhed"
     ],
@@ -8762,11 +8794,6 @@
       "地方",
       "嵊州新闻综合",
       "https://hlsv2.quklive.com/live/1626935015913208/index.m3u8?zzhed"
-    ],
-    [
-      "地方",
-      "诸暨新闻综合",
-      "http://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8?zzhed"
     ],
     [
       "地方",
@@ -11469,11 +11496,6 @@
       "http://traffic.jbh.tjbh.com/live/bhtv3/playlist.m3u8?ztianjd"
     ],
     [
-      "纪录片频道",
-      "津南一套",
-      "http://play.jinnantv.top/live/JNTV1.m3u8?ztianjd"
-    ],
-    [
       "直播中国",
       "全国风景总览",
       "https://gcalic.v.myalicdn.com/gc/wgw05_1/index.m3u8?contentid=2820180516001"
@@ -12256,7 +12278,142 @@
     [
       "央视",
       "CGTN",
-      "https://0472.org/hls/cgtn.m3u8"
+      "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8"
+    ],
+    [
+      "卫视",
+      "山西卫视",
+      "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8"
+    ],
+    [
+      "卫视",
+      "深圳卫视",
+      "http://gmxw.7766.org:808/hls/45/index.m3u8"
+    ],
+    [
+      "卫视",
+      "浙江卫视",
+      "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8"
+    ],
+    [
+      "地方频道",
+      "云霄综合",
+      "http://live.zzyxxw.com:85/live/xwzh.m3u8"
+    ],
+    [
+      "地方频道",
+      "句容生活",
+      "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]"
+    ],
+    [
+      "地方频道",
+      "嘉兴新闻综合",
+      "http://tvfile.jyrmt.cn:80/nmip-media/channellive/channel104452/playlist.m3u8"
+    ],
+    [
+      "地方频道",
+      "平湖民生休闲",
+      "http://l.cztvcloud.com/channels/lantian/SXpinghu2/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "平遥新闻综合",
+      "https://tntgjhjb.live.sxmty.com/live/hls/3a4585ac11ec4e1bb07b419101b370c3/baf63e2b313440c2a25d7859f9b73b05-1.m3u8?zshanxd"
+    ],
+    [
+      "地方频道",
+      "开化国家公园",
+      "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "普陀电视台",
+      "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "武义新闻综合",
+      "http://l.cztvcloud.com/channels/lantian/SXwuyi1/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "武进新闻",
+      "https://live.wjyanghu.com/live/CH1.m3u8"
+    ],
+    [
+      "地方频道",
+      "武进生活",
+      "http://live.wjyanghu.com/live/CH2.m3u8"
+    ],
+    [
+      "地方频道",
+      "泸县新闻综合",
+      "http://lxfile.lxxcb.cn/nmip-media/channellive/channel103799/playlist.m3u8?zsicd"
+    ],
+    [
+      "地方频道",
+      "洞头综合",
+      "http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "浙江公共新闻",
+      "http://ali-m-l.cztv.com/channels/lantian/channel07/1080p.m3u8"
+    ],
+    [
+      "地方频道",
+      "浙江国际",
+      "http://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"
+    ],
+    [
+      "地方频道",
+      "浙江民生",
+      "http://ali-m-l.cztv.com/channels/lantian/channel06/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "浙江经济",
+      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8?"
+    ],
+    [
+      "地方频道",
+      "浙江经视",
+      "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"
+    ],
+    [
+      "地方频道",
+      "浙江钱江",
+      "http://l.cztvcloud.com/channels/lantian/SXyuyao2/720p.m3u8"
+    ],
+    [
+      "地方频道",
+      "缙云综合",
+      "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed"
+    ],
+    [
+      "地方频道",
+      "荆门新闻综合",
+      "http://stream.jmtv.com.cn/xwzh/sd/live.m3u8"
+    ],
+    [
+      "地方频道",
+      "萧山生活",
+      "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed?"
+    ],
+    [
+      "地方频道",
+      "诸暨新闻综合",
+      "https://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8"
+    ],
+    [
+      "电影频道",
+      "寻秦记",
+      "https://live.metshop.top/huya/30080146"
+    ],
+    [
+      "电影频道",
+      "浙江教科影视",
+      "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8"
     ],
     [
       "央视",
@@ -12275,33 +12432,8 @@
     ],
     [
       "地方频道",
-      "云霄综合",
-      "https://live.zzyxxw.com:2443/live/xwzh.m3u8"
-    ],
-    [
-      "地方频道",
       "余姚综合",
       "http://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8?"
-    ],
-    [
-      "地方频道",
-      "剑阁综合",
-      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8"
-    ],
-    [
-      "地方频道",
-      "夹江新闻综合",
-      "http://tvfile.jjrm.org.cn/nmip-media/channellive/channel106282/playlist.m3u8?zsicd"
-    ],
-    [
-      "地方频道",
-      "广元公共",
-      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel101257/playlist.m3u8"
-    ],
-    [
-      "地方频道",
-      "广元综合",
-      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel100999/playlist.m3u8"
     ],
     [
       "地方频道",
@@ -12310,33 +12442,13 @@
     ],
     [
       "地方频道",
-      "开化国家公园",
-      "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8zzhed"
-    ],
-    [
-      "地方频道",
       "文成综合",
       "http://l.cztvcloud.com/channels/lantian/SXwencheng1/720p.m3u8?zzhed"
     ],
     [
       "地方频道",
-      "普陀电视台",
-      "http://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8"
-    ],
-    [
-      "地方频道",
-      "朝天综合",
-      "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel104601/playlist.m3u8"
-    ],
-    [
-      "地方频道",
       "松阳综合",
       "http://l.cztvcloud.com/channels/lantian/SXsongyang1/720p.m3u8?zzhed?"
-    ],
-    [
-      "地方频道",
-      "泸县新闻综合",
-      "http://lxfile.lxxcb.cn:80/nmip-media/channellive/channel103799/playlist.m3u8"
     ],
     [
       "地方频道",
@@ -12350,16 +12462,6 @@
     ],
     [
       "地方频道",
-      "浙江经济",
-      "http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8"
-    ],
-    [
-      "地方频道",
-      "萧山生活",
-      "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8"
-    ],
-    [
-      "地方频道",
       "龙游新闻综合",
       "http://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8?zzhed"
     ],
@@ -12369,34 +12471,14 @@
       "http://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8?zzhed"
     ],
     [
-      "卫视",
-      "浙江卫视",
-      "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8"
-    ],
-    [
       "地方频道",
       "余姚新闻综合",
       "http://l.cztvcloud.com/channels/lantian/SXyuyao1/720p.m3u8"
     ],
     [
       "地方频道",
-      "浙江国际",
-      "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8"
-    ],
-    [
-      "地方频道",
       "浙江民生",
       "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8?"
-    ],
-    [
-      "地方频道",
-      "浙江经视",
-      "http://ali-m-l.cztv.com/channels/lantian/channel003/720p.m3u8"
-    ],
-    [
-      "地方频道",
-      "浙江钱江",
-      "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8?"
     ],
     [
       "央视",
@@ -12548,9 +12630,9 @@
     "仓库 M3U": 809,
     "仓库 TXT": 202,
     "地区频道": 1001,
-    "央视卫视": 250,
+    "央视卫视": 251,
     "中文频道": 202
   },
-  "freshLive": 2408,
-  "liveSha256": "38587ebf57037ee97d4602473ab22e1910de255e426123a69303c3d187b05aac"
+  "freshLive": 2404,
+  "liveSha256": "f73a8746ba58b1ca237fb3af3d6fd6e1eb9a1629395e6ebd1e46d8f3c6b936c6"
 }
