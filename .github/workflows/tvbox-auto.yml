@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '23 18 * * *' # 02:23 Asia/Shanghai
+    - cron: '23 18 * * 0' # Monday 02:23 Asia/Shanghai
 
 permissions:
   contents: read
