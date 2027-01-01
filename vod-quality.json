@@ -1,5 +1,52 @@
 [
   {
+    "key": "华数",
+    "name": "华数 • 影视",
+    "engine": "Python",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 20.036,
+    "startupMs": 219,
+    "height": 1080,
+    "headroom": 8.771,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 9.171,
+        "startup_ms": 313,
+        "margin": 5.292,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 22.31,
+        "startup_ms": 219,
+        "margin": 8.771,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 20.036,
+        "startup_ms": 187,
+        "margin": 12.141,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "timeout",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "rank": 1
+  },
+  {
     "key": "金牌影视",
     "name": "金牌 • 影视",
     "engine": "JAR",
@@ -40,7 +87,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 1
+    "rank": 2
   },
   {
     "key": "kkys",
@@ -83,7 +130,93 @@
       }
     ],
     "smoothHd": true,
-    "rank": 2
+    "rank": 3
+  },
+  {
+    "key": "红果短剧",
+    "name": "红果 • 短剧",
+    "engine": "Python",
+    "tested": 2,
+    "decoded": 2,
+    "failures": {},
+    "state": "passed",
+    "mbps": 9.665,
+    "startupMs": 204,
+    "height": 720,
+    "headroom": 12.942,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 8.738,
+        "startup_ms": 235,
+        "margin": 12.164,
+        "kind": "mov"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 10.592,
+        "startup_ms": 172,
+        "margin": 13.72,
+        "kind": "mov"
+      }
+    ],
+    "smoothHd": true,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "localPlayer",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "rank": 4
+  },
+  {
+    "key": "jsdb",
+    "name": "金陵 • 影视",
+    "engine": "Python",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 9.145,
+    "startupMs": 500,
+    "height": 1080,
+    "headroom": 2.06,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 4.375,
+        "startup_ms": 782,
+        "margin": 1.124,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 9.145,
+        "startup_ms": 359,
+        "margin": 2.096,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 9.145,
+        "startup_ms": 500,
+        "margin": 2.06,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "rank": 5
   },
   {
     "key": "Ncat",
@@ -126,7 +259,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 3
+    "rank": 6
   },
   {
     "key": "独播影视",
@@ -169,7 +302,54 @@
       }
     ],
     "smoothHd": true,
-    "rank": 4
+    "rank": 7
+  },
+  {
+    "key": "juliang",
+    "name": "影视 • 巨量",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 7.198,
+    "startupMs": 1563,
+    "height": 1080,
+    "headroom": 2.472,
+    "hd": true,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.844,
+        "startup_ms": 2109,
+        "margin": 0.481,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 7.198,
+        "startup_ms": 1484,
+        "margin": 2.763,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 7.454,
+        "startup_ms": 1563,
+        "margin": 2.472,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": true,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:03:04+08:00",
+    "rank": 8
   },
   {
     "key": "急救教学",
@@ -212,7 +392,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 5
+    "rank": 9
   },
   {
     "key": "dushe",
@@ -255,7 +435,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 6
+    "rank": 10
   },
   {
     "key": "modu",
@@ -298,7 +478,8 @@
       }
     ],
     "smoothHd": true,
-    "rank": 7
+    "rank": 11,
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00"
   },
   {
     "key": "戏曲多多",
@@ -342,7 +523,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 8
+    "rank": 12
   },
   {
     "key": "瓜子影视",
@@ -385,7 +566,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 9
+    "rank": 13
   },
   {
     "key": "好看短剧",
@@ -428,7 +609,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 10
+    "rank": 14
   },
   {
     "key": "漫国动漫",
@@ -471,7 +652,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 11
+    "rank": 15
   },
   {
     "key": "围观短剧",
@@ -514,7 +695,7 @@
       }
     ],
     "smoothHd": true,
-    "rank": 12
+    "rank": 16
   },
   {
     "key": "兔小贝",
@@ -551,7 +732,54 @@
       }
     ],
     "smoothHd": true,
-    "rank": 13
+    "rank": 17
+  },
+  {
+    "key": "1905",
+    "name": "1905 • 影视",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 16.733,
+    "startupMs": 156,
+    "height": 448,
+    "headroom": 27.985,
+    "hd": false,
+    "smooth": true,
+    "samples": [
+      {
+        "width": 720,
+        "height": 302,
+        "mbps": 33.465,
+        "startup_ms": 94,
+        "margin": 59.82,
+        "kind": "HLS"
+      },
+      {
+        "width": 720,
+        "height": 448,
+        "mbps": 9.145,
+        "startup_ms": 234,
+        "margin": 15.103,
+        "kind": "HLS"
+      },
+      {
+        "width": 720,
+        "height": 448,
+        "mbps": 16.733,
+        "startup_ms": 156,
+        "margin": 27.985,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "emptyPlayer",
+    "localVerifiedAt": "2027-01-01T22:27:36+08:00",
+    "rank": 18
   },
   {
     "key": "OleLive",
@@ -594,7 +822,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 14
+    "rank": 19
   },
   {
     "key": "drpy_js_网易公版影像",
@@ -637,7 +865,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 15
+    "rank": 20
   },
   {
     "key": "瓜子体育",
@@ -680,7 +908,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 16
+    "rank": 21
   },
   {
     "key": "球通体育",
@@ -723,7 +951,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 17
+    "rank": 22
   },
   {
     "key": "ACFun",
@@ -768,7 +996,55 @@
       }
     ],
     "smoothHd": false,
-    "rank": 18
+    "rank": 23
+  },
+  {
+    "key": "xkyk_4k_pan",
+    "name": "影视 • 星光4K[直连]",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 1.157,
+    "startupMs": 3000,
+    "height": 852,
+    "headroom": 0.73,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.258,
+        "startup_ms": 3000,
+        "margin": 0.622,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 810,
+        "mbps": 0.457,
+        "startup_ms": 2766,
+        "margin": 0.73,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 852,
+        "mbps": 1.157,
+        "startup_ms": 3547,
+        "margin": 0.999,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00",
+    "catalogRetried": true,
+    "rank": 24
   },
   {
     "key": "韩圈",
@@ -803,7 +1079,196 @@
       }
     ],
     "smoothHd": false,
-    "rank": 19
+    "rank": 25
+  },
+  {
+    "key": "电影天堂",
+    "name": "影视 • 电影天堂",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.802,
+    "startupMs": 3782,
+    "height": 720,
+    "headroom": 0.536,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 1.125,
+        "startup_ms": 3782,
+        "margin": 0.571,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.802,
+        "startup_ms": 4343,
+        "margin": 0.536,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.513,
+        "startup_ms": 2984,
+        "margin": 0.461,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:03:04+08:00",
+    "rank": 26
+  },
+  {
+    "key": "天涯采集",
+    "name": "影视 • 天涯",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.73,
+    "startupMs": 2938,
+    "height": 1080,
+    "headroom": 0.296,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.42,
+        "startup_ms": 7860,
+        "margin": 0.258,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.088,
+        "startup_ms": 2563,
+        "margin": 0.296,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.73,
+        "startup_ms": 2938,
+        "margin": 0.529,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:03:04+08:00",
+    "rank": 27
+  },
+  {
+    "key": "zuidazy",
+    "name": "影视 • 最大",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.716,
+    "startupMs": 6156,
+    "height": 1920,
+    "headroom": 0.377,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 0.716,
+        "startup_ms": 6156,
+        "margin": 0.278,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 0.399,
+        "startup_ms": 5109,
+        "margin": 0.377,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 1920,
+        "mbps": 1.243,
+        "startup_ms": 7032,
+        "margin": 0.639,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00",
+    "rank": 28
+  },
+  {
+    "key": "drpy_js_去看吧",
+    "name": "动漫 • 去看吧",
+    "engine": "JS",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.706,
+    "startupMs": 3547,
+    "height": 720,
+    "headroom": 0.874,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.706,
+        "startup_ms": 3610,
+        "margin": 1.7,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 1.027,
+        "startup_ms": 2906,
+        "margin": 0.874,
+        "kind": "HLS"
+      },
+      {
+        "width": 720,
+        "height": 480,
+        "mbps": 0.358,
+        "startup_ms": 3547,
+        "margin": 0.45,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "retried": 1,
+    "rank": 29
   },
   {
     "key": "drpy_js_A8音乐",
@@ -846,7 +1311,195 @@
       }
     ],
     "smoothHd": false,
-    "rank": 20
+    "rank": 30
+  },
+  {
+    "key": "非凡",
+    "name": "影视 • 非凡[直连]",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.673,
+    "startupMs": 4844,
+    "height": 720,
+    "headroom": 0.412,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.327,
+        "startup_ms": 4844,
+        "margin": 0.558,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.673,
+        "startup_ms": 5344,
+        "margin": 0.304,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.937,
+        "startup_ms": 3844,
+        "margin": 0.412,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "unstable",
+    "localVerifiedAt": "2027-01-01T22:03:04+08:00",
+    "rank": 31
+  },
+  {
+    "key": "星辰影视",
+    "name": "星辰 • 影视",
+    "engine": "JAR",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.508,
+    "startupMs": 4687,
+    "height": 720,
+    "headroom": 1.105,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.508,
+        "startup_ms": 4187,
+        "margin": 0.313,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.872,
+        "startup_ms": 5109,
+        "margin": 1.121,
+        "kind": "HLS"
+      },
+      {
+        "width": 854,
+        "height": 450,
+        "mbps": 0.402,
+        "startup_ms": 4687,
+        "margin": 1.105,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory",
+    "localVerifiedAt": "2027-01-01T22:27:36+08:00",
+    "rank": 32
+  },
+  {
+    "key": "wujin",
+    "name": "影视 • 无尽",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.194,
+    "startupMs": 5844,
+    "height": 720,
+    "headroom": 0.889,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.382,
+        "startup_ms": 5844,
+        "margin": 0.889,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.194,
+        "startup_ms": 4125,
+        "margin": 0.901,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.183,
+        "startup_ms": 6266,
+        "margin": 0.8,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00",
+    "rank": 33
+  },
+  {
+    "key": "U酷资源風",
+    "name": "影视 • 尤酷[直连]",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.142,
+    "startupMs": 5750,
+    "height": 720,
+    "headroom": 0.676,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1280,
+        "height": 536,
+        "mbps": 0.493,
+        "startup_ms": 7938,
+        "margin": 0.676,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.116,
+        "startup_ms": 5750,
+        "margin": 0.622,
+        "kind": "HLS"
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "mbps": 0.142,
+        "startup_ms": 5422,
+        "margin": 0.884,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00",
+    "rank": 34
   },
   {
     "key": "星芽短剧",
@@ -884,7 +1537,220 @@
       }
     ],
     "smoothHd": false,
-    "rank": 21
+    "rank": 35
+  },
+  {
+    "key": "cupfox_in",
+    "name": "茶杯狐 • cupfox.in",
+    "engine": "JS",
+    "tested": 3,
+    "decoded": 2,
+    "failures": {
+      "timeout": 1
+    },
+    "state": "passed",
+    "mbps": 1.208,
+    "startupMs": 3899,
+    "height": 960,
+    "headroom": 0.557,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.038,
+        "startup_ms": 4641,
+        "margin": 0.402,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 960,
+        "mbps": 1.379,
+        "startup_ms": 3157,
+        "margin": 0.713,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "unstable",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "retried": 1,
+    "rank": 36
+  },
+  {
+    "key": "yangguang",
+    "name": "阳光 • 影视",
+    "engine": "Python",
+    "tested": 3,
+    "decoded": 2,
+    "failures": {
+      "tls": 3
+    },
+    "state": "passed",
+    "mbps": 0.83,
+    "startupMs": 4235,
+    "height": 1040,
+    "headroom": 0.611,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 1.151,
+        "startup_ms": 4735,
+        "margin": 0.785,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1040,
+        "mbps": 0.508,
+        "startup_ms": 3735,
+        "margin": 0.437,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "rank": 37
+  },
+  {
+    "key": "暴風",
+    "name": "影视 • 暴風[直连]",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 2,
+    "failures": {
+      "http4xx": 1
+    },
+    "state": "passed",
+    "mbps": 0.494,
+    "startupMs": 2922,
+    "height": 960,
+    "headroom": 0.348,
+    "hd": true,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1920,
+        "height": 960,
+        "mbps": 0.512,
+        "startup_ms": 2859,
+        "margin": 0.547,
+        "kind": "HLS"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "mbps": 0.476,
+        "startup_ms": 2984,
+        "margin": 0.148,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:08:27+08:00",
+    "rank": 38
+  },
+  {
+    "key": "量子",
+    "name": "影视 • 量子[直连]",
+    "engine": "JSON",
+    "tested": 3,
+    "decoded": 3,
+    "failures": {},
+    "state": "passed",
+    "mbps": 0.903,
+    "startupMs": 2391,
+    "height": 606,
+    "headroom": 0.84,
+    "hd": false,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1080,
+        "height": 606,
+        "mbps": 1.179,
+        "startup_ms": 2391,
+        "margin": 1.524,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 606,
+        "mbps": 0.829,
+        "startup_ms": 2141,
+        "margin": 0.84,
+        "kind": "HLS"
+      },
+      {
+        "width": 1080,
+        "height": 606,
+        "mbps": 0.903,
+        "startup_ms": 3266,
+        "margin": 0.329,
+        "kind": "HLS"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback",
+    "localVerifiedAt": "2027-01-01T22:22:12+08:00",
+    "rank": 39
+  },
+  {
+    "key": "drpy_js_酷6网",
+    "name": "聚合 • 酷6网",
+    "engine": "JS",
+    "tested": 3,
+    "decoded": 2,
+    "failures": {
+      "timeout": 1
+    },
+    "state": "passed",
+    "mbps": 0.4,
+    "startupMs": 656,
+    "height": 576,
+    "headroom": 0.032,
+    "hd": false,
+    "smooth": false,
+    "samples": [
+      {
+        "width": 1024,
+        "height": 576,
+        "mbps": 0.4,
+        "startup_ms": 657,
+        "margin": 0.032,
+        "kind": "mov"
+      },
+      {
+        "width": 1024,
+        "height": 576,
+        "mbps": 0.4,
+        "startup_ms": 656,
+        "margin": 0.032,
+        "kind": "mov"
+      }
+    ],
+    "smoothHd": false,
+    "localFallback": true,
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory",
+    "localVerifiedAt": "2027-01-01T22:23:47+08:00",
+    "retried": 3,
+    "rank": 40
   },
   {
     "key": "呦呦DJ",
@@ -920,7 +1786,7 @@
       }
     ],
     "smoothHd": false,
-    "rank": 22
+    "rank": 41
   },
   {
     "key": "drpy_js_豆瓣",
@@ -929,7 +1795,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "配置中心",
@@ -965,7 +1834,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "fyyy",
@@ -977,34 +1849,16 @@
     "reason": "emptyCategory"
   },
   {
-    "key": "cupfox_in",
-    "name": "茶杯狐 • cupfox.in",
-    "engine": "JS",
-    "tested": 3,
-    "decoded": 1,
-    "failures": {
-      "http4xx": 2
-    },
-    "state": "rejected",
-    "reason": "unstable"
-  },
-  {
     "key": "italkbbtv",
     "name": "ITalkBB • 外",
     "engine": "Python",
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
-  },
-  {
-    "key": "华数",
-    "name": "华数 • 影视",
-    "engine": "Python",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "timeout"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "华谊影视",
@@ -1013,7 +1867,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "Didahd",
@@ -1022,7 +1879,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyCategory",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "TVB云播",
@@ -1031,29 +1891,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
-  },
-  {
-    "key": "红果短剧",
-    "name": "红果 • 短剧",
-    "engine": "Python",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "localPlayer"
-  },
-  {
-    "key": "jsdb",
-    "name": "金陵 • 影视",
-    "engine": "Python",
-    "tested": 3,
-    "decoded": 0,
-    "retried": 3,
-    "failures": {
-      "timeout": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "dongpiandi",
@@ -1062,7 +1903,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyPlayer",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "厂长影视",
@@ -1071,16 +1915,26 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyPlayer",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "ikanpp",
     "name": "iKanPP • 外",
     "engine": "Python",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "noEpisodes"
+    "tested": 3,
+    "decoded": 1,
+    "failures": {
+      "decode": 2,
+      "http4xx": 3
+    },
+    "state": "rejected",
+    "reason": "unstable",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "咕噜",
@@ -1089,47 +1943,40 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
-  },
-  {
-    "key": "yangguang",
-    "name": "阳光 • 影视",
-    "engine": "Python",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "encrypted": 3,
-      "http4xx": 2
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "emptyCategory",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "fqdm",
     "name": "番茄 • 动漫",
     "engine": "Python",
     "tested": 3,
-    "decoded": 0,
-    "retried": 3,
+    "decoded": 1,
+    "retried": 1,
     "failures": {
-      "network": 4,
-      "http4xx": 1,
-      "encrypted": 1
+      "encrypted": 3,
+      "tls": 1,
+      "timeout": 1
     },
     "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "unstable",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "fantuansjz",
     "name": "饭团 • 影视",
     "engine": "Python",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 6
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "state": "unverified",
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "热播影视",
@@ -1267,7 +2114,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "快映",
@@ -1276,7 +2126,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "木偶",
@@ -1285,7 +2138,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "闪电",
@@ -1294,7 +2150,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "多多_bak_ca051eee094b",
@@ -1303,7 +2162,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "虎斑",
@@ -1312,7 +2174,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "花卷",
@@ -1321,7 +2186,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "种子",
@@ -1330,7 +2198,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "folderOnly",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "七味",
@@ -1339,7 +2210,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "立播",
@@ -1348,7 +2222,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "指南",
@@ -1357,7 +2234,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "茉莉",
@@ -1366,7 +2246,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "泡沫",
@@ -1375,7 +2258,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "六维",
@@ -1384,7 +2270,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "港湾",
@@ -1393,7 +2282,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "搬运",
@@ -1402,7 +2294,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "爱盼",
@@ -1411,7 +2306,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "移动",
@@ -1420,7 +2318,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "emptyPlayer",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "timeout"
   },
   {
     "key": "即刻",
@@ -1429,7 +2330,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noDetails"
+    "reason": "noDetails",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noDetails"
   },
   {
     "key": "双星",
@@ -1438,7 +2342,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "timeout"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "timeout"
   },
   {
     "key": "卡卡",
@@ -1447,7 +2354,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noDetails"
+    "reason": "noDetails",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noDetails"
   },
   {
     "key": "七猫短剧",
@@ -1459,7 +2369,10 @@
       "encrypted": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "河马短剧",
@@ -1468,25 +2381,25 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "看剧",
     "name": "看剧 • 影视",
     "engine": "JAR",
-    "tested": 0,
+    "tested": 2,
     "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyCategory"
-  },
-  {
-    "key": "星辰影视",
-    "name": "星辰 • 影视",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyCategory"
+    "failures": {
+      "decode": 3
+    },
+    "state": "rejected",
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "旺旺影视",
@@ -1495,7 +2408,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "爱看机器人",
@@ -1503,21 +2419,14 @@
     "engine": "JAR",
     "tested": 3,
     "decoded": 0,
-    "retried": 3,
     "failures": {
-      "network": 6
+      "encrypted": 6
     },
     "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "1905",
-    "name": "1905 • 影视",
-    "engine": "JAR",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyPlayer"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "番社动漫",
@@ -1526,7 +2435,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "稀饭动漫",
@@ -1565,7 +2477,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyPlayer"
+    "reason": "emptyPlayer",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyPlayer"
   },
   {
     "key": "荐片",
@@ -1783,7 +2698,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "堇夏听书",
@@ -1912,126 +2830,58 @@
     "reason": "noPlayback"
   },
   {
-    "key": "电影天堂",
-    "name": "影视 • 电影天堂",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "xkyk_4k_pan",
-    "name": "影视 • 星光4K[直连]",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "天涯采集",
-    "name": "影视 • 天涯",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "retried": 3,
-    "failures": {
-      "timeout": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "量子",
-    "name": "影视 • 量子[直连]",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "非凡",
-    "name": "影视 • 非凡[直连]",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 1,
-    "failures": {
-      "http4xx": 2
-    },
-    "state": "rejected",
-    "reason": "unstable"
-  },
-  {
     "key": "索尼",
     "name": "影视 • 索尼[直连]",
     "engine": "XML",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "U酷资源風",
-    "name": "影视 • 尤酷[直连]",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "极速资源",
     "name": "影视 • 极速[直连]",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "retried": 3,
-    "failures": {
-      "network": 6
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "建安采集",
     "name": "影视 • 建安",
     "engine": "JSON",
-    "tested": 2,
+    "tested": 3,
     "decoded": 0,
     "failures": {
-      "notMedia": 2
+      "notMedia": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "率率",
     "name": "影视 • 率率[直连]",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "百度",
@@ -2039,45 +2889,12 @@
     "engine": "JSON",
     "tested": 0,
     "decoded": 0,
+    "catalogRetried": true,
     "state": "unverified",
-    "reason": "http4xx"
-  },
-  {
-    "key": "暴風",
-    "name": "影视 • 暴風[直连]",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "juliang",
-    "name": "影视 • 巨量",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3,
-      "notMedia": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "wujin",
-    "name": "影视 • 无尽",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "http4xx"
   },
   {
     "key": "zy360",
@@ -2085,25 +2902,14 @@
     "engine": "JSON",
     "tested": 3,
     "decoded": 0,
-    "retried": 1,
     "failures": {
-      "encrypted": 2,
-      "timeout": 1
+      "encrypted": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "zuidazy",
-    "name": "影视 • 最大",
-    "engine": "JSON",
-    "tested": 3,
-    "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T21:57:41+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "drpy_js_360影视",
@@ -2112,7 +2918,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "drpy_js_百忙无果",
@@ -2121,7 +2930,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "drpy_js_腾云驾雾",
@@ -2130,7 +2942,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "drpy_js_奇珍异兽",
@@ -2139,7 +2954,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "drpy_js_优酷",
@@ -2148,16 +2966,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
-  },
-  {
-    "key": "drpy_js_去看吧",
-    "name": "动漫 • 去看吧",
-    "engine": "JS",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "drpy_js_DJ音乐",
@@ -2169,7 +2981,10 @@
       "notMedia": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "drpy_js_蜻蜓FM",
@@ -2182,7 +2997,10 @@
       "timeout": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "drpy_js_博看听书",
@@ -2194,16 +3012,10 @@
       "decode": 3
     },
     "state": "rejected",
-    "reason": "noPlayback"
-  },
-  {
-    "key": "drpy_js_酷6网",
-    "name": "聚合 • 酷6网",
-    "engine": "JS",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "noPlayback",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "push_agent",
@@ -2221,16 +3033,26 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "noEpisodes",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "dongpiandi_bak_5910602d2f7a",
     "name": "懂片帝 • AI · 备选",
     "engine": "Python",
-    "tested": 0,
-    "decoded": 0,
-    "state": "unverified",
-    "reason": "emptyCategory"
+    "tested": 3,
+    "decoded": 1,
+    "failures": {
+      "tls": 1,
+      "encrypted": 1
+    },
+    "state": "rejected",
+    "reason": "unstable",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "厂长影视_bak_794078d9df88",
@@ -2239,7 +3061,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyPlayer",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "快映fox",
@@ -2311,7 +3136,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noEpisodes"
+    "reason": "timeout",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noEpisodes"
   },
   {
     "key": "茉莉_bak_5bf3a3035752",
@@ -2320,7 +3148,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyCategory",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "果果短剧",
@@ -2338,7 +3169,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyCategory",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "New6v",
@@ -2362,73 +3196,78 @@
     "key": "电影天堂_bak_d5c42ede20ba",
     "name": "影视 • 电影天堂 · 备选",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "量子_bak_d43d9c9d7156",
     "name": "影视 • 量子[直连] · 备选",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "索尼_bak_4898d7d27a37",
     "name": "影视 • 索尼[直连] · 备选",
     "engine": "XML",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "U酷资源風_bak_619cc011a46f",
     "name": "影视 • 尤酷[直连] · 备选",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "率率_bak_99742cf2b983",
     "name": "影视 • 率率[直连] · 备选",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "catalogRetried": true,
+    "state": "unverified",
+    "reason": "catalogNetwork",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "暴風_bak_5ebdaf3add03",
     "name": "影视 • 暴風[直连] · 备选",
     "engine": "JSON",
-    "tested": 3,
+    "tested": 0,
     "decoded": 0,
-    "failures": {
-      "http4xx": 3
-    },
-    "state": "rejected",
-    "reason": "noPlayback"
+    "state": "unverified",
+    "reason": "nonPublic",
+    "localCheckedAt": "2027-01-01T22:22:12+08:00",
+    "cloudState": "rejected",
+    "cloudReason": "noPlayback"
   },
   {
     "key": "懂片",
@@ -2437,7 +3276,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "emptyCategory"
+    "reason": "emptyCategory",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "emptyCategory"
   },
   {
     "key": "厂长影视_bak_9dcdfd4e34c9",
@@ -2455,7 +3297,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "noCatalog"
+    "reason": "noCatalog",
+    "localCheckedAt": "2027-01-01T22:27:36+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "noCatalog"
   },
   {
     "key": "红果短剧_bak_d2d58f90c0f1",
@@ -2464,7 +3309,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "红果短剧_bak_328651afe69d",
@@ -2473,7 +3321,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "红果短剧_bak_efeba5bc29fb",
@@ -2482,7 +3333,10 @@
     "tested": 0,
     "decoded": 0,
     "state": "unverified",
-    "reason": "needsParser"
+    "reason": "needsParser",
+    "localCheckedAt": "2027-01-01T22:23:47+08:00",
+    "cloudState": "unverified",
+    "cloudReason": "needsParser"
   },
   {
     "key": "师兄_bak_98ce14f8e4ae",

@@ -4,6 +4,16 @@
   "danmaku": "http://127.0.0.1:9978/proxy?do=danmaku&name={name}&episode={episode}",
   "sites": [
     {
+      "key": "华数",
+      "name": "华数 • 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/py/%E5%8D%8E%E6%95%B0.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
       "key": "金牌影视",
       "name": "金牌 • 影视",
       "type": 3,
@@ -21,6 +31,23 @@
       "changeable": 1
     },
     {
+      "key": "红果短剧",
+      "name": "红果 • 短剧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/py/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "genre": "shortdrama"
+    },
+    {
+      "key": "jsdb",
+      "name": "金陵 • 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/py/jsdb.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
       "key": "Ncat",
       "name": "网飞猫",
       "type": 3,
@@ -35,6 +62,16 @@
       "name": "独播 • 影视",
       "type": 3,
       "api": "csp_Duboku"
+    },
+    {
+      "key": "juliang",
+      "name": "影视 • 巨量",
+      "type": 1,
+      "api": "https://api.juliang.live/api/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
     },
     {
       "key": "急救教学",
@@ -137,6 +174,15 @@
       }
     },
     {
+      "key": "1905",
+      "name": "1905 • 影视",
+      "type": 3,
+      "api": "csp_Web1905",
+      "searchable": 1,
+      "quickSearch": 0,
+      "filterable": 0
+    },
+    {
       "key": "OleLive",
       "name": "欧乐影院 • 外",
       "type": 3,
@@ -196,6 +242,23 @@
       }
     },
     {
+      "key": "xkyk_4k_pan",
+      "name": "影视 • 星光4K[直连]",
+      "type": 1,
+      "api": "https://xkykmovie.com/api/maccms",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "categories": [
+        "电影",
+        "电视剧",
+        "动漫",
+        "综艺",
+        "纪录片"
+      ]
+    },
+    {
       "key": "韩圈",
       "name": "韩圈 • APP",
       "type": 3,
@@ -205,10 +268,135 @@
       "filterable": 1
     },
     {
+      "key": "电影天堂",
+      "name": "影视 • 电影天堂",
+      "type": 1,
+      "api": "https://api.dyttcj.com/api.php/provide/vod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "playerType": 2
+    },
+    {
+      "key": "天涯采集",
+      "name": "影视 • 天涯",
+      "type": 1,
+      "api": "http://tyyszy.com/api.php/provide/vod",
+      "style": {
+        "type": "rect",
+        "ratio": 1.33
+      },
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1,
+      "playerType": 2
+    },
+    {
+      "key": "zuidazy",
+      "name": "影视 • 最大",
+      "type": 1,
+      "api": "https://api.zuidapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "drpy_js_去看吧",
+      "name": "动漫 • 去看吧",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/js/%E5%8E%BB%E7%9C%8B%E5%90%A7.js"
+    },
+    {
       "key": "drpy_js_A8音乐",
       "name": "音频 • A8音乐",
       "type": 3,
       "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/js/A8%E9%9F%B3%E4%B9%90.js"
+    },
+    {
+      "key": "非凡",
+      "name": "影视 • 非凡[直连]",
+      "type": 1,
+      "api": "http://ffzy.tv/api.php/provide/vod/",
+      "searchable": 1,
+      "categories": [
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "国产剧",
+        "香港剧",
+        "韩国剧",
+        "欧美剧",
+        "记录片",
+        "台湾剧",
+        "日本剧",
+        "海外剧",
+        "泰国剧",
+        "大陆综艺",
+        "港台综艺",
+        "日韩综艺",
+        "欧美综艺",
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "海外动漫"
+      ]
+    },
+    {
+      "key": "星辰影视",
+      "name": "星辰 • 影视",
+      "type": 3,
+      "api": "csp_XingChen"
+    },
+    {
+      "key": "wujin",
+      "name": "影视 • 无尽",
+      "type": 1,
+      "api": "https://api.wujinapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "U酷资源風",
+      "name": "影视 • 尤酷[直连]",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+      "searchable": 1,
+      "categories": [
+        "综艺",
+        "动漫",
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "国产剧",
+        "港澳剧",
+        "日剧",
+        "欧美剧",
+        "动漫电影",
+        "台湾剧",
+        "韩剧",
+        "泰剧",
+        "记录片",
+        "短剧",
+        "奇幻片",
+        "犯罪片"
+      ],
+      "header": {
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
+      }
     },
     {
       "key": "星芽短剧",
@@ -216,6 +404,78 @@
       "type": 3,
       "api": "csp_ShortXingya",
       "genre": "shortdrama"
+    },
+    {
+      "key": "cupfox_in",
+      "name": "茶杯狐 • cupfox.in",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/js/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1,
+      "header": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36 Edg/136.0.0.0"
+      }
+    },
+    {
+      "key": "yangguang",
+      "name": "阳光 • 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/py/yangguang.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    },
+    {
+      "key": "暴風",
+      "name": "影视 • 暴風[直连]",
+      "type": 1,
+      "api": "https://apibfzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "量子",
+      "name": "影视 • 量子[直连]",
+      "type": 1,
+      "api": "https://lzzyapi.com/api.php/provide/vod/?ac=list",
+      "searchable": 1,
+      "categories": [
+        "动作片",
+        "喜剧片",
+        "爱情片",
+        "科幻片",
+        "恐怖片",
+        "剧情片",
+        "战争片",
+        "国产剧",
+        "香港剧",
+        "韩国剧",
+        "欧美剧",
+        "记录片",
+        "台湾剧",
+        "日本剧",
+        "海外剧",
+        "泰国剧",
+        "大陆综艺",
+        "港台综艺",
+        "日韩综艺",
+        "欧美综艺",
+        "国产动漫",
+        "日韩动漫",
+        "欧美动漫",
+        "港台动漫",
+        "海外动漫"
+      ]
+    },
+    {
+      "key": "drpy_js_酷6网",
+      "name": "聚合 • 酷6网",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/js/%E9%85%B76%E7%BD%91.js",
+      "changeable": 0
     },
     {
       "key": "呦呦DJ",
