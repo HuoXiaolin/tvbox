@@ -4,7 +4,7 @@
     {
       "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
       "sourceKey": "1905",
-      "checkedAt": "2027-01-01T22:27:36+08:00",
+      "checkedAt": "2027-01-01T22:31:37+08:00",
       "tested": 3,
       "samples": [
         {
@@ -142,6 +142,38 @@
           "startup_ms": 656,
           "margin": 0.032,
           "kind": "mov"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "ikanpp",
+      "checkedAt": "2027-01-01T22:31:26+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.835,
+          "startup_ms": 6063,
+          "margin": 0.6,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.497,
+          "startup_ms": 5110,
+          "margin": 0.748,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.3,
+          "startup_ms": 2922,
+          "margin": 0.892,
+          "kind": "HLS"
         }
       ]
     },
@@ -395,6 +427,30 @@
     },
     {
       "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "厂长影视",
+      "checkedAt": "2027-01-01T22:31:26+08:00",
+      "tested": 2,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 720,
+          "mbps": 16.733,
+          "startup_ms": 484,
+          "margin": 15.076,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 798,
+          "mbps": 11.195,
+          "startup_ms": 484,
+          "margin": 6.563,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
       "sourceKey": "天涯采集",
       "checkedAt": "2027-01-01T22:03:04+08:00",
       "tested": 3,
@@ -427,8 +483,72 @@
     },
     {
       "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "巴士动漫",
+      "checkedAt": "2027-01-01T22:31:37+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 1.1,
+          "startup_ms": 1922,
+          "margin": 0.818,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 606,
+          "mbps": 1.023,
+          "startup_ms": 2016,
+          "margin": 0.427,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.69,
+          "startup_ms": 1844,
+          "margin": 0.483,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "a2039275a942567e09a4c9838f515fff39a1e9bcfb2eb5a8047854e57f17a237",
+      "sourceKey": "快映fox",
+      "checkedAt": "2027-01-01T22:36:14+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.235,
+          "startup_ms": 2469,
+          "margin": 0.524,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.688,
+          "startup_ms": 5016,
+          "margin": 0.561,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.456,
+          "startup_ms": 3266,
+          "margin": 0.149,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
       "sourceKey": "星辰影视",
-      "checkedAt": "2027-01-01T22:27:36+08:00",
+      "checkedAt": "2027-01-01T22:31:37+08:00",
       "tested": 3,
       "samples": [
         {
@@ -477,6 +597,38 @@
           "mbps": 0.476,
           "startup_ms": 2984,
           "margin": 0.148,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "热播影视",
+      "checkedAt": "2027-01-01T22:31:37+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 818,
+          "mbps": 1.398,
+          "startup_ms": 2657,
+          "margin": 0.79,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.473,
+          "startup_ms": 8328,
+          "margin": 0.583,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 804,
+          "mbps": 1.258,
+          "startup_ms": 4891,
+          "margin": 0.714,
           "kind": "HLS"
         }
       ]
