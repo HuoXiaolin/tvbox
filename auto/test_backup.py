@@ -85,6 +85,78 @@ class ArchiveTests(unittest.TestCase):
     def load(self):
         return library.Library(self.root, self.opts, self.target, "a"*40, "fallback")
 
+    def trial(self, key):
+        pack = self.load().index["packs"][0]["id"]
+        sample = dict(width=1920, height=1080, mbps=8.5, startup_ms=220, margin=4, kind="HLS")
+        return dict(pack=pack, sourceKey=key, checkedAt="2027-01-01T00:00:00+08:00",
+                    tested=3, samples=[sample, dict(sample, mbps=9.0)])
+
+    def test_weekly_probe_keeps_only_measured_endpoints(self):
+        saved = [self.trial(k) for k in ("cms", "s")]
+        (self.config/"vod-local.json").write_text(json.dumps(dict(version=1, entries=saved)))
+        self.refresh(Fixture(2))
+        lib = self.load()
+        with patch("guests.collect", return_value={}), patch("vod.shutil.which", return_value="ffprobe"), \
+                patch("vod.cms_examples", side_effect=vod.Rejected("noCatalog")) as probe:
+            counts, files = update.build_part("vod", self.opts, self.target, None, library=lib)
+        self.assertEqual(probe.call_count, 3)
+        self.assertEqual(counts["vodCheck"]["localFallback"], 2)
+        self.assertEqual(counts["vodCheck"]["localVerified"], 2)
+        self.assertEqual(counts["sites"], 2)
+        self.assertEqual(counts["cms"], 2)
+        published = json.loads(files["config.json"])["sites"]
+        self.assertEqual(published, json.loads(files["lite.json"])["sites"])
+        self.assertEqual({x["api"] for x in published}, {"https://api.example/1", "https://api.example/constant"})
+        report = json.loads(files["vod-quality.json"])
+        self.assertEqual(report[0]["cloudReason"], "noCatalog")
+        self.assertTrue(report[0]["smoothHd"])
+        config, _ = lib.catalog(self.opts, update.resolve,
+                                vod.local_profile(self.config/"vod-local.json", self.opts["vodCheck"]))
+        items = vod.classify(config["sites"], self.opts, update.contains_credentials)
+        pending = vod.prepare_retry(items, report, published, counts["vodCheck"])
+        self.assertTrue(all("localVerifiedAt" not in r for r, _ in pending))
+
+    def test_new_plugin_cannot_inherit_old_local_trial(self):
+        saved = self.trial("old")
+        f = Fixture(2)
+        doc = json.loads(f.files["jsm.json"])
+        doc["sites"].append(dict(key="old", name="新版", type=3, api="csp_First"))
+        f.files["jsm.json"] = json.dumps(doc).encode()
+        self.refresh(f)
+        lib = self.load()
+        config, _ = lib.catalog(self.opts, update.resolve, {(saved["pack"], "old"): saved})
+        matches = [s for s in config["sites"] if s["api"] == "csp_First"]
+        self.assertEqual(len(matches), 2)
+        self.assertNotIn(matches[0]["key"], lib.local_records)
+        self.assertIn(matches[1]["key"], lib.local_records)
+        self.assertEqual(lib.read(matches[1]["jar"].split(";")[0]), b"PK-mock-1")
+        self.assertEqual(lib.origins[matches[1]["key"]], (saved["pack"], "old"))
+
+    def test_invalid_local_records_and_absent_backup_stop_publication(self):
+        entry = self.trial("cms")
+        for invalid in (dict(entry, samples=[]), dict(entry, api="https://other.example"),
+                        dict(entry, samples=[dict(s, margin=-1) for s in entry["samples"]])):
+            path = self.config/"vod-local.json"
+            path.write_text(json.dumps(dict(version=1, entries=[invalid])))
+            with self.assertRaises(ValueError):
+                vod.local_profile(path, self.opts["vodCheck"])
+        with self.assertRaises(ValueError):
+            self.load().catalog(self.opts, update.resolve, {("0"*64, "cms"): entry})
+
+    def test_local_measurements_do_not_override_cloud_success_or_exclusions(self):
+        trial = self.trial("s")
+        lib = self.load()
+        config, _ = lib.catalog(dict(self.opts, excludeSites=["s"]), update.resolve, {(trial["pack"], "s"): trial})
+        self.assertNotIn("s", lib.local_records)
+        self.assertFalse(any(site["key"] == "s" for site in config["sites"]))
+        good = dict(state="passed", key="s", mbps=99)
+        denied = dict(state="unverified", key="protected", reason="sensitiveConfig")
+        vod.keep_local([(good, {}), (denied, {})], {"s": trial, "protected": trial}, self.opts["vodCheck"])
+        self.assertEqual(good["mbps"], 99)
+        self.assertNotIn("localFallback", good)
+        self.assertEqual(good["localVerifiedAt"], trial["checkedAt"])
+        self.assertNotIn("localVerifiedAt", denied)
+
     def test_deleted_repo_still_builds_both_from_backup(self):
         with patch("backup.Source", side_effect=OSError("deleted")):
             self.assertEqual(backup.refresh(self.root, None, self.opts, self.target, None), "fallback")

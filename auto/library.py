@@ -91,9 +91,11 @@ class Library:
         return {"backupRevision": self.sha, "backupMode": self.mode,
                 "backupPacks": len(self.index["packs"])}
 
-    def catalog(self, settings, resolve):
+    def catalog(self, settings, resolve, local=None):
         """New definitions take precedence. Different endpoints remain independent trials."""
-        active, sites, seen, keys = None, [], set(), set()
+        active, sites, seen, keys = None, [], {}, set()
+        pins = dict(local or {})
+        self.origins, self.local_records = {}, {}
         archive_count = 0
         for p in self.index["packs"]:
             base = self.base + "packs/" + p["id"] + "/"
@@ -103,23 +105,41 @@ class Library:
                 active = config
             for raw, site in zip(doc["sites"], config["sites"]):
                 key = raw["key"]
+                origin = (p["id"], key)
+                record = pins.pop(origin, None)
                 if key in settings["excludeSites"]:
                     continue
                 script = raw["api"].removeprefix("./")
                 identity = digest(canonical([key, raw.get("type"), raw.get("api"),
                                              raw.get("ext"), raw.get("header"), p["files"].get(script)]))
+                # Only transfer a local trial to the same resolved playback definition.
+                # A replaced JAR or a script from a new pack needs its own trial.
+                binding = digest(canonical([
+                    {k: v for k, v in site.items() if k not in ("name", "key", "style")},
+                    p["files"]["jar/spider.jar"] if raw["api"].startswith("csp_") else None]))
                 if identity in seen:
-                    continue
-                seen.add(identity)
+                    if record is None:
+                        continue
+                    old_binding, old_key = seen[identity]
+                    if binding == old_binding:
+                        self.local_records[old_key] = record
+                        continue
+                    identity = digest(canonical([identity, binding, p["id"]]))
                 if key in keys:
                     site["key"] = key + "_bak_" + identity[:12]
                     site["name"] += " · 备选"
+                seen[identity] = binding, site["key"]
+                self.origins[site["key"]] = origin
+                if record is not None:
+                    self.local_records[site["key"]] = record
                 keys.add(site["key"])
                 if active is not config:
                     archive_count += 1
                     if site["api"].startswith("csp_") and config["spider"].split(";")[-1] != active["spider"].split(";")[-1]:
                         site["jar"] = config["spider"]
                 sites.append(site)
+        if pins:
+            raise ValueError("本机验证过的点播备份缺失，保留上次发布")
         active["sites"] = sites
         if not sites:
             raise ValueError("备份中没有可检测的站点")

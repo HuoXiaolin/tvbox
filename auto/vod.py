@@ -2,8 +2,10 @@
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
+from datetime import datetime
 import http.client
 import json
+import math
 import re
 import shutil
 import statistics
@@ -369,13 +371,69 @@ def prepare_retry(items, report, published, counts):
     return pending
 
 
-def assess(items, settings, results, *, pending=None):
+def local_profile(path, options):
+    """Load measurements only. The verified archive supplies all playback settings."""
+    if not path.is_file():
+        return {}
+    doc = json.loads(path.read_bytes())
+    if doc.get("version") != 1 or not isinstance(doc.get("entries"), list):
+        raise ValueError("本机点播记录格式错误")
+    records = {}
+    for entry in doc["entries"]:
+        origin = entry["pack"], entry["sourceKey"]
+        tested = entry["tested"]
+        samples = [Result(**s) for s in entry["samples"]]
+        if (set(entry) != {"pack", "sourceKey", "checkedAt", "tested", "samples"} or
+                not re.fullmatch("[a-f0-9]{64}", origin[0]) or not origin[1] or origin in records or
+                datetime.fromisoformat(entry["checkedAt"]).tzinfo is None or
+                type(tested) is not int or not 1 <= tested <= options["titles"] or
+                not min(tested, options["minDecoded"]) <= len(samples) <= tested):
+            raise ValueError("本机点播记录不完整或重复")
+        for m in samples:
+            if (m.kind not in ("HLS", "DASH", "mov", "flv", "mpegts", "audio") or
+                    any(type(n) is not int for n in (m.width, m.height, m.startup_ms)) or
+                    (m.kind != "audio" and min(m.width, m.height) < 1) or m.startup_ms < 1 or
+                    not all(type(n) in (int, float) and math.isfinite(n) and n > 0
+                            for n in (m.mbps, m.margin))):
+                raise ValueError("本机点播测量值异常")
+        records[origin] = entry
+    return records
+
+
+def keep_local(items, records, options):
+    """Use the last local success only for this binding, after the regular cloud trials."""
+    for row, site in items:
+        entry = records.get(row["key"])
+        if (not entry or row.get("reason") in {"invalidConfig", "excluded", "sensitiveConfig",
+                "clientTool", "accountRequired", "unsafeUrl", "unsupported"} or
+                site.get("backupBlocked") or requires_login(site) or site.get("api") in TOOLS):
+            continue
+        if row["state"] != "passed":
+            prior = {k: row[k] for k in ("key", "name", "engine", "previousReason") if k in row}
+            samples = [Result(**s) for s in entry["samples"]]
+            audio = entry["sourceKey"] in options.get("audioSites", [])
+            if any((s.kind == "audio") != audio for s in samples):
+                raise ValueError("本机点播记录媒体类型不匹配")
+            if audio:
+                prior["media"] = "audio"
+            finish_trial(prior, entry["tested"], samples, {}, options)
+            if prior["state"] != "passed":
+                raise ValueError("本机点播记录未通过解码门槛")
+            prior.update(localFallback=True, cloudState=row["state"], cloudReason=row["reason"])
+            row.clear()
+            row.update(prior)
+        row["localVerifiedAt"] = entry["checkedAt"]
+
+
+def assess(items, settings, results, *, pending=None, local=None):
     if not shutil.which("ffprobe"):
         raise RuntimeError("未找到 FFprobe")
     if pending is None:
         pending = items
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(lambda item: evaluate(item, settings, results), pending))
+    if local:
+        keep_local(items, local, settings["vodCheck"])
     return summarize(items, pending)
 
 
@@ -402,6 +460,9 @@ def summarize(items, pending):
         "titlesRetried": sum(r.get("retried", 0) for r in rows),
         "reasons": dict(Counter(r["reason"] for r in rows if "reason" in r)),
     }
+    if any("localVerifiedAt" in r for r in rows):
+        stats["localVerified"] = sum("localVerifiedAt" in r for r in rows)
+        stats["localFallback"] = sum(bool(r.get("localFallback")) for r in rows)
     if pending is not items:
         rechecked = [r for r, _ in pending]
         stats["recheck"] = {

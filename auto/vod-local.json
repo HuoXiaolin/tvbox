@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "1905",
+      "checkedAt": "2027-01-01T22:27:36+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 720,
+          "height": 302,
+          "mbps": 33.465,
+          "startup_ms": 94,
+          "margin": 59.82,
+          "kind": "HLS"
+        },
+        {
+          "width": 720,
+          "height": 448,
+          "mbps": 9.145,
+          "startup_ms": 234,
+          "margin": 15.103,
+          "kind": "HLS"
+        },
+        {
+          "width": 720,
+          "height": 448,
+          "mbps": 16.733,
+          "startup_ms": 156,
+          "margin": 27.985,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "U酷资源風",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 536,
+          "mbps": 0.493,
+          "startup_ms": 7938,
+          "margin": 0.676,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.116,
+          "startup_ms": 5750,
+          "margin": 0.622,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.142,
+          "startup_ms": 5422,
+          "margin": 0.884,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "cupfox_in",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 1.038,
+          "startup_ms": 4641,
+          "margin": 0.402,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 960,
+          "mbps": 1.379,
+          "startup_ms": 3157,
+          "margin": 0.713,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "drpy_js_去看吧",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.706,
+          "startup_ms": 3610,
+          "margin": 1.7,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 1.027,
+          "startup_ms": 2906,
+          "margin": 0.874,
+          "kind": "HLS"
+        },
+        {
+          "width": 720,
+          "height": 480,
+          "mbps": 0.358,
+          "startup_ms": 3547,
+          "margin": 0.45,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "drpy_js_酷6网",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1024,
+          "height": 576,
+          "mbps": 0.4,
+          "startup_ms": 657,
+          "margin": 0.032,
+          "kind": "mov"
+        },
+        {
+          "width": 1024,
+          "height": 576,
+          "mbps": 0.4,
+          "startup_ms": 656,
+          "margin": 0.032,
+          "kind": "mov"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "jsdb",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 4.375,
+          "startup_ms": 782,
+          "margin": 1.124,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 9.145,
+          "startup_ms": 359,
+          "margin": 2.096,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 9.145,
+          "startup_ms": 500,
+          "margin": 2.06,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "juliang",
+      "checkedAt": "2027-01-01T22:03:04+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.844,
+          "startup_ms": 2109,
+          "margin": 0.481,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 7.198,
+          "startup_ms": 1484,
+          "margin": 2.763,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 7.454,
+          "startup_ms": 1563,
+          "margin": 2.472,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "modu",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.258,
+          "startup_ms": 3797,
+          "margin": 0.223,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 1.049,
+          "startup_ms": 7188,
+          "margin": 0.561,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.577,
+          "startup_ms": 8516,
+          "margin": 0.249,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "wujin",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.382,
+          "startup_ms": 5844,
+          "margin": 0.889,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.194,
+          "startup_ms": 4125,
+          "margin": 0.901,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.183,
+          "startup_ms": 6266,
+          "margin": 0.8,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "xkyk_4k_pan",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 1.258,
+          "startup_ms": 3000,
+          "margin": 0.622,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 810,
+          "mbps": 0.457,
+          "startup_ms": 2766,
+          "margin": 0.73,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 852,
+          "mbps": 1.157,
+          "startup_ms": 3547,
+          "margin": 0.999,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "yangguang",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 1.151,
+          "startup_ms": 4735,
+          "margin": 0.785,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1040,
+          "mbps": 0.508,
+          "startup_ms": 3735,
+          "margin": 0.437,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "zuidazy",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1080,
+          "height": 1920,
+          "mbps": 0.716,
+          "startup_ms": 6156,
+          "margin": 0.278,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 1920,
+          "mbps": 0.399,
+          "startup_ms": 5109,
+          "margin": 0.377,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 1920,
+          "mbps": 1.243,
+          "startup_ms": 7032,
+          "margin": 0.639,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "华数",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 9.171,
+          "startup_ms": 313,
+          "margin": 5.292,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 22.31,
+          "startup_ms": 219,
+          "margin": 8.771,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 20.036,
+          "startup_ms": 187,
+          "margin": 12.141,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "天涯采集",
+      "checkedAt": "2027-01-01T22:03:04+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.42,
+          "startup_ms": 7860,
+          "margin": 0.258,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 1.088,
+          "startup_ms": 2563,
+          "margin": 0.296,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.73,
+          "startup_ms": 2938,
+          "margin": 0.529,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "星辰影视",
+      "checkedAt": "2027-01-01T22:27:36+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.508,
+          "startup_ms": 4187,
+          "margin": 0.313,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.872,
+          "startup_ms": 5109,
+          "margin": 1.121,
+          "kind": "HLS"
+        },
+        {
+          "width": 854,
+          "height": 450,
+          "mbps": 0.402,
+          "startup_ms": 4687,
+          "margin": 1.105,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "暴風",
+      "checkedAt": "2027-01-01T22:08:27+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 960,
+          "mbps": 0.512,
+          "startup_ms": 2859,
+          "margin": 0.547,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.476,
+          "startup_ms": 2984,
+          "margin": 0.148,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "电影天堂",
+      "checkedAt": "2027-01-01T22:03:04+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 1.125,
+          "startup_ms": 3782,
+          "margin": 0.571,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.802,
+          "startup_ms": 4343,
+          "margin": 0.536,
+          "kind": "HLS"
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.513,
+          "startup_ms": 2984,
+          "margin": 0.461,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "红果短剧",
+      "checkedAt": "2027-01-01T22:23:47+08:00",
+      "tested": 2,
+      "samples": [
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 8.738,
+          "startup_ms": 235,
+          "margin": 12.164,
+          "kind": "mov"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 10.592,
+          "startup_ms": 172,
+          "margin": 13.72,
+          "kind": "mov"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "量子",
+      "checkedAt": "2027-01-01T22:22:12+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1080,
+          "height": 606,
+          "mbps": 1.179,
+          "startup_ms": 2391,
+          "margin": 1.524,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 606,
+          "mbps": 0.829,
+          "startup_ms": 2141,
+          "margin": 0.84,
+          "kind": "HLS"
+        },
+        {
+          "width": 1080,
+          "height": 606,
+          "mbps": 0.903,
+          "startup_ms": 3266,
+          "margin": 0.329,
+          "kind": "HLS"
+        }
+      ]
+    },
+    {
+      "pack": "10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d",
+      "sourceKey": "非凡",
+      "checkedAt": "2027-01-01T22:03:04+08:00",
+      "tested": 3,
+      "samples": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "mbps": 0.327,
+          "startup_ms": 4844,
+          "margin": 0.558,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.673,
+          "startup_ms": 5344,
+          "margin": 0.304,
+          "kind": "HLS"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "mbps": 0.937,
+          "startup_ms": 3844,
+          "margin": 0.412,
+          "kind": "HLS"
+        }
+      ]
+    }
+  ]
+}

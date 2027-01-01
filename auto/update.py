@@ -194,11 +194,13 @@ def build_vod(settings, target, previous, retry, library=None):
                 not re.fullmatch("[a-f0-9]{40}", previous.get("revision", ""))):
             raise ValueError("无法确认上次点播检测版本，请运行全检")
         branch = previous["revision"]
-    dest = f"{RAW}{target}/{FEED_BRANCH}/"
+    archived, records = 0, {}
     if library:
         sha = library.index["packs"][0]["revision"]
         tree, base, read = library.tree, library.base, library.read
-        config, archived = library.catalog(settings, resolve)
+        profile = vod.local_profile(HERE / "vod-local.json", settings["vodCheck"])
+        config, archived = library.catalog(settings, resolve, profile)
+        records = library.local_records
         jar = read(config["spider"].split(";")[0], 12*MiB)
         if retry is not None and previous["vodCheck"].get("backupRevision") != library.sha:
             raise ValueError("复查必须使用上次发布时的备份")
@@ -211,9 +213,6 @@ def build_vod(settings, target, previous, retry, library=None):
         config = resolve(config, base, tree)
         jar = verify_jar(config, base)
     items = vod.classify(config["sites"], settings, contains_credentials)
-    logins = vod.account_entries(items, base)
-    tools = vod.tool_entries(items, base)
-    separate = {"spider": config["spider"], "parses": [], "flags": [], "ads": []}
     pending = items
     if retry is not None:
         if sha != branch or hashlib.sha256(jar).hexdigest() != previous["jarSha256"]:
@@ -221,7 +220,19 @@ def build_vod(settings, target, previous, retry, library=None):
         pending = vod.prepare_retry(items, *retry, previous["vodCheck"])
     flags = [x for x in config.get("flags", []) if isinstance(x, str) and len(x) <= 80]
     runtime = guests.collect(pending, base, tree, jar, read, flags)
-    retained, stats, report = vod.assess(items, settings, runtime, pending=pending)
+    measured = vod.assess(items, settings, runtime, pending=pending, local=records)
+    return render_vod(settings, target, config, items, measured, sha, jar, library, archived)
+
+
+def render_vod(settings, target, config, items, measured, sha, jar, library, archived):
+    """Use the same validation and publishing format for both cloud and local results."""
+    upstream = settings["upstream"]
+    base = library.base if library else f"{RAW}{upstream}/{sha}/"
+    dest = f"{RAW}{target}/{FEED_BRANCH}/"
+    retained, stats, report = measured
+    logins = vod.account_entries(items, base)
+    tools = vod.tool_entries(items, base)
+    separate = {"spider": config["spider"], "parses": [], "flags": [], "ads": []}
     stats["loginEntries"] = len(logins)
     stats["toolEntries"] = len(tools)
     cms = [s for s in retained if s["type"] in (0, 1)]
