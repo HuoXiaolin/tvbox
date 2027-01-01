@@ -185,7 +185,7 @@ def main():
         TVBOX_HOME=str(ROOT),
         GIT_TERMINAL_PROMPT="0",
         GCM_INTERACTIVE="Never",
-        PATH=os.pathsep.join([str(ROOT), os.environ["PATH"], str(alt_git)]),
+        PATH=os.pathsep.join([str(ROOT), os.environ["PATH"], str(alt_git), str(ROOT / "portable-git/cmd")]),
     )
     if opts.agent_run and (ROOT / "last-success.json").exists():
         if weekly.read(ROOT, "last-success.json")["week"] == weekly.week():

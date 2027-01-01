@@ -46,7 +46,7 @@ def assets(folder):
 
 def source_files():
     for p in SOURCE.glob("*"):
-        if p.is_file() and p.suffix in (".py", ".txt", ".json", ".md"):
+        if p.is_file() and p.suffix in (".py", ".txt", ".json", ".md", ".ps1"):
             yield p, "auto/" + p.name
     for p in (SOURCE / "guest").glob("*"):
         if p.is_file() and not p.name.startswith("."):

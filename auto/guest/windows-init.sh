@@ -13,7 +13,8 @@ ip link set eth0 up
 ip addr add 10.0.2.15/24 dev eth0
 ip route add default via 10.0.2.2
 echo SIGNED_PACKAGES
-apk --no-network --no-cache add py3-pycryptodome py3-requests py3-lxml py3-beautifulsoup4 nodejs iptables iptables-legacy su-exec setpriv ca-certificates-bundle >/var/installout || { tail -10 /var/installout; exit 1; }
+# The disposable RAM disk needs no repository after shutdown. Keep package signature checks enabled.
+apk --no-network --no-cache --repositories-file /dev/null --force-non-repository add /packages/*/x86_64/*.apk >/var/installout || { tail -10 /var/installout; exit 1; }
 tail -1 /var/installout
 ipt=iptables
 if command -v iptables-legacy >/dev/null; then ipt=iptables-legacy; fi

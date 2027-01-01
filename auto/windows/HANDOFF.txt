@@ -1,1 +1,1 @@
-请读取压缩包根目录的 AGENTS.md，在这台电脑检查并接管我的 TVBox 本机 Agent 周检。保留 HuoXiaolin/tvbox 和原订阅地址。检查 GitHub 写入权限、环境和已有任务，确认没有重复主机后，在本机 Codex 中设置每周一北京时间 02:23 的主检测。只允许 Agent 启动，禁止创建 Windows 计划任务和登录自启。GitHub 仅作只新增的备用。先验收环境，不要提前发布。
+请读取解压目录里的 AGENTS.md，由你在这台 Windows x64 电脑上运行 auto/agent.ps1 的 Install 和 Check，自动下载、校验并安装缺失依赖。核对 GitHub 授权和已存在的 Agent 自动化，确认旧机已停用后接管每周一北京时间 02:23 的主检测。保持 HuoXiaolin/tvbox 和原订阅不变，只允许 Agent 启动，不建 Windows 任务。GitHub 继续只新增作为备用。不要提前发布。

@@ -13,6 +13,10 @@
 
 [更新记录](https://github.com/HuoXiaolin/tvbox/actions/workflows/tvbox-auto.yml) · [发布统计](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/status.json) · [点播测速](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/vod-quality.json) · [直播测速](https://raw.githubusercontent.com/HuoXiaolin/tvbox/tvbox-feed/quality.json) · [成品历史](https://github.com/HuoXiaolin/tvbox/commits/tvbox-feed/)
 
+## 迁移到另一台 Windows x64 电脑
+
+只需携带 `TVBox-Weekly-Source.zip`。也可以在仓库根目录用 `python -B -X utf8 auto/windows_package.py --output ../TVBox-Weekly-Source.zip` 生成。解压到独立目录，把包内的 HANDOFF.txt 交给本机 Codex Agent。Agent 运行 `.\auto\agent.ps1 -Mode Install` 自动下载并校验缺少的工具，运行 `.\auto\agent.ps1 -Mode Check` 验收。首次安装建议预留 20 GB 磁盘空间。安装和验收都不会发布订阅或新建定时任务。GitHub 写入授权需在新电脑单独确认。
+
 ## 更新逻辑
 
 - 本机 Codex Agent 每周一北京时间 02:23 执行主检测。Windows 不创建计划任务、登录自启或常驻服务。完整迁移和验收步骤见 [Agent 交接说明](windows/AGENTS.md)。
