@@ -71,9 +71,15 @@ CMS 片单和详情请求单次等待最多 10 秒，批量详情未提供足够
 1. 合并三份仓库列表、两份中文列表、自定义列表和历史候选。先过滤非直播分组、设备参数、临时签名和内网地址等，再对每个独立的公开 HTTP(S) 候选地址进行检测。自定义线路同样检测。之前失败的线路在下次构建时重新参与。
 2. 对 HLS 和支持的动态 DASH 清单读取两个不同的近期分片，每片最多取 384 KiB，使用 FFprobe 解码画面。HLS 多清晰度线路优先检查高分辨率版本，失败后尝试下一档，发布时保留原自适应地址。直接传输的 TS、FLV 等最多取 768 KiB。超时、无有效画面、重复分片、加密或格式不支持的线路均不进入新列表。
 3. 分片流按较慢分片的下载速度及相对码率余量评估。两个分片的速度均达到估计码率的 1.25 倍、且首个媒体字节在 4 秒内返回，视作本次检测流畅。连续流按样本可播放时长与耗时之比判断，门槛为 0.95。高清要求实际解码高度至少为 720 像素。
-4. 同一分组和台名下优先流畅，再优先高清，同档结合下载速度、首包耗时和分辨率排序，保留前五条。频道分组顺序不变。TXT 的井号分隔顺序、M3U 的同名线路顺序以及测速表的 rank 一致。
+4. 同一分组和台名下先按本机试播记录排序。每次都通过且流畅高清的在最前，接着是其他每次通过的线路、间歇可播的线路、本机没测过的新线路、仅云端通过的线路。同档根据本轮流畅度、清晰度、下载速度和首包耗时排序，每个频道保留前五条。频道分组顺序不变。TXT、M3U 和测速表的 rank 顺序一致。
 
-检测来自 GitHub 托管运行器。受地区、运营商、IPv6、临时限流和设备解码能力影响，家中可播的线路在云端也可能失败。检测通过仅表示短样本有效，无法保证整天流畅。
+每周扫描在 GitHub 托管运行器上执行，所有线路都要重新试播。本机记录只影响通过后的顺序。上周通过、本周未通过的线路仍在备份里等待下次检测。地区、运营商、IPv6 和解码设备都会影响实际播放，短样本通过无法保证全天流畅。
+
+### 本机试播记录
+
+- `quality.json` 的 `localPlayback` 表示本机通过、间歇可播、未测或失败，`localSmoothHd` 表示本机每次采样均达到流畅高清标准。本机测量时间见 `status.json` 的 `liveCheck.localCheckedAt`。周检只刷新云端结果，无法从 GitHub 测出家里的实时网速。
+- 更换宽带或需要刷新本机结果时，可在有 Python 3.10+ 和 FFprobe 的电脑上运行 `python auto/local_live.py 路径/live.txt`。程序对给定的直播清单和 `extra.txt` 各地址去重后试播两轮，只在本地写入 `auto/live-local.json`。文件只记录测量时间、线路 ID 和分档。提交到 master 后，下次扫描会读取新记录。全网断开、没有一条通过时，程序保留旧记录。
+- 本次新增候选来自 [liao-zc](https://github.com/liao-zc/iptv-live)、[ralph2009](https://github.com/ralph2009/live)、[bluefriendCN](https://github.com/bluefriendCN/set/blob/main/live.txt)、[Free-TV](https://github.com/Free-TV/IPTV/blob/master/playlists/playlist_china.m3u8)、[best-fan](https://github.com/best-fan/iptv-sources/blob/main/cn_all.m3u8)、[iptv-org](https://github.com/iptv-org/iptv/blob/master/streams/th.m3u) 等公开节目单。仅保存通过复核的具体地址，后续从本仓库独立复测。
 
 ## 自定义
 

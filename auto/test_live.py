@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from dash import dash_segments
 from media_http import Rejected, Sample, connect, public_address
+from local_live import profile
 import streamcheck as sc
 
 
@@ -21,6 +22,46 @@ def fake_video(n):
 
 
 class LiveTests(unittest.TestCase):
+    def test_local_order_after_full_probe_before_limit(self):
+        rows = [("央视", "CCTV1", f"https://live.example/{i}") for i in range(7)]
+        urls = [r[2] for r in rows]
+        fast = sc.Result(1920, 1080, 40, 100, 4, "HLS")
+        slow = sc.Result(1280, 720, 5, 900, 1.3, "HLS")
+        local = profile({urls[0]: ["timeout"], urls[2]: [fast, "timeout"],
+                         urls[3]: [slow], urls[4]: [fast], urls[5]: [fast],
+                         urls[6]: [fast]}, "2027-01-01T21:00:00+08:00")
+        checked = dict(zip(urls, [fast, fast, fast, slow, fast, "timeout", "nonPublic"]))
+        options = dict(liveCheck={}, maxLinesPerChannel=4)
+        with patch.object(sc, "inspect_all", return_value=checked) as probe:
+            out, stats, report = sc.rank_sources([rows], options, local)
+        self.assertEqual(set(probe.call_args.args[0]), set(urls))
+        self.assertEqual([r[2] for r in out], [urls[i] for i in (4, 3, 2, 1)])
+        self.assertEqual([r["localPlayback"] for r in report],
+                         ["passed", "passed", "intermittent", "untested"])
+        self.assertEqual((stats["checked"], stats["rejected"], stats["overLimit"]), (7, 2, 1))
+        self.assertEqual(stats["localCheckedAt"], local["checkedAt"])
+        self.assertNotIn("live.example", str(local))
+
+    def test_failed_local_check_preserves_profile(self):
+        with self.assertRaises(ValueError):
+            profile({"https://example.org/a": ["network", "timeout"]}, "now")
+        with self.assertRaises(ValueError):
+            profile({"https://example.org/a": []}, "now")
+
+    def test_local_hd_precedes_faster_cloud_only_hd(self):
+        urls = ["https://example.org/a", "https://example.org/b"]
+        fast = sc.Result(1920, 1080, 40, 60, 5, "HLS")
+        slow = sc.Result(1920, 1080, 2, 3000, 0.4, "HLS")
+        local = profile({urls[0]: [slow, fast], urls[1]: [fast, fast]}, "today")
+        rows = {u: ("央视", "CCTV1") for u in urls}
+        _, _, report = sc.rank_checked(rows, dict(zip(urls, [fast, slow])),
+                                       {"maxLinesPerChannel": 1}, local)
+        self.assertEqual(report[0]["id"], sc.line_id(urls[1]))
+        self.assertTrue(report[0]["localSmoothHd"])
+        local["failed"].append(sc.line_id(urls[1]))
+        with self.assertRaises(ValueError):
+            sc.rank_checked(rows, dict(zip(urls, [fast, slow])), {"maxLinesPerChannel": 1}, local)
+
     def test_all_before_limit(self):
         options = dict(workers=3, perHost=2, timeoutSeconds=8)
         rows = [("央视", "CCTV1", f"http://tv.example/{i}") for i in range(27)]

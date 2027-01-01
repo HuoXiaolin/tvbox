@@ -161,21 +161,28 @@ def build_live(settings, base, tree, library=None):
         with ThreadPoolExecutor(max_workers=6) as pool:
             lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
                      for rows in pool.map(get_lines, sources)]
-    ranked, stats, report = rank_sources([custom] + lists, settings)
-    txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
-    report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
-    rows = list(parse_playlist(txt))
-    if (len(rows) != lines or rows != list(parse_playlist(m3u)) or
-            [hashlib.sha256(url.encode()).hexdigest()[:16] for _, _, url in rows] !=
-            [item["id"] for item in report]):
-        raise ValueError("两种直播格式与测速结果的线路顺序不一致")
+    profile = HERE / "live-local.json"
+    local = json.loads(profile.read_bytes()) if profile.exists() else None
+    ranked, stats, report = rank_sources([custom] + lists, settings, local)
+    channels, lines, files = render_live(settings, ranked, report)
     counts = {"channels": channels, "lines": lines, "customLines": len(custom), "liveCheck": stats,
               "playlists": {src["name"]: len(rows) for src, rows in zip(sources, lists)}}
     if library:
         counts["playlists"] = library.index["playlists"]
         stats["archivedCandidates"] = len(library.index["live"])
         stats["historyOnly"] = len(library.index["live"]) - library.index["freshLive"]
-    return counts, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
+    return counts, files
+
+
+def render_live(settings, ranked, report):
+    txt, m3u, channels, lines = playlists([ranked], settings["maxLinesPerChannel"])
+    report.sort(key=lambda r: (order((r["group"], r["name"])), r["rank"]))
+    rows = list(parse_playlist(txt))
+    if (len(rows) != lines or rows != list(parse_playlist(m3u)) or
+            [(g, n, hashlib.sha256(url.encode()).hexdigest()[:16]) for g, n, url in rows] !=
+            [(item["group"], item["name"], item["id"]) for item in report]):
+        raise ValueError("两种直播格式与测速结果的线路顺序不一致")
+    return channels, lines, {"live.m3u": m3u, "live.txt": txt, "quality.json": dumps(report)}
 
 
 def build_vod(settings, target, previous, retry, library=None):

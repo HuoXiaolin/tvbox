@@ -46,8 +46,36 @@ class ArchiveTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name) / "archive"
+        self.root.mkdir()
+        # The real subscription can change independently of the synthetic archive.
+        self.config = Path(tmp.name) / "auto"
+        self.config.mkdir()
+        (self.config / "extra.txt").write_text("", encoding="utf8")
+        for module in (backup, update):
+            location = patch.object(module, "HERE", self.config)
+            location.start()
+            self.addCleanup(location.stop)
         self.refresh(Fixture())
+
+    def test_custom_line_is_archived_and_ordered_with_local_playback(self):
+        new = "https://media.example/live"
+        old = "https://media.example/1"
+        (self.config / "extra.txt").write_text("Example," + new, encoding="utf8")
+        snapshot = dict(checkedAt="today", passed=[streamcheck.line_id(old)],
+                        intermittent=[], failed=[streamcheck.line_id(new)], smoothHd=[])
+        (self.config / "live-local.json").write_text(json.dumps(snapshot), encoding="utf8")
+        self.refresh(Fixture())
+        lib = self.load()
+        self.assertEqual(sum(row[2] == new for row in lib.index["live"]), 1)
+        def probe(urls, _):
+            return {u: streamcheck.Result(1280, 720, 20 if u == new else 5, 250, 3, "HLS")
+                    for u in urls}
+        with patch("streamcheck.inspect_all", side_effect=probe):
+            counts, files = update.build_live(self.opts, None, None, lib)
+        self.assertEqual(counts["liveCheck"]["checked"], 3)
+        self.assertIn("Example," + old + "#" + new, files["live.txt"])
+        self.assertLess(files["live.m3u"].index(old), files["live.m3u"].index(new))
 
     def refresh(self, snap):
         with patch.object(backup, "Source", return_value=snap), \

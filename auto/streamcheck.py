@@ -282,17 +282,42 @@ def inspect_all(urls, options):
     return results
 
 
-def rank_sources(sources, settings):
+def line_id(url):
+    return hashlib.sha256(url.encode()).hexdigest()[:16]
+
+
+def rank_sources(sources, settings, local=None):
     unique = {}
     for rows in sources:
         for g, n, url in rows:
             unique.setdefault(url, (g, n))
     checked = inspect_all(unique, settings["liveCheck"])
+    return rank_checked(unique, checked, settings, local)
+
+
+def rank_checked(unique, checked, settings, local=None):
+    """Local playback evidence changes order only. Always filter on this run first."""
     if checked.keys() != unique.keys():
         raise RuntimeError("未完成全部线路检测，停止发布")
     failures = Counter(v for v in checked.values() if isinstance(v, str))
     valid = [u for u in unique if isinstance(checked[u], Result)]
-    valid.sort(key=lambda u: checked[u].priority(), reverse=True)
+    if len(valid) + sum(failures.values()) != len(checked):
+        raise RuntimeError("直播检测结果异常，停止发布")
+    # A newly discovered line ranks above a known local failure.
+    tiers = {"passed": 2, "intermittent": 1, "untested": 0, "failed": -1}
+    states = {}
+    if local:
+        for state in ("passed", "intermittent", "failed"):
+            for key in local[state]:
+                if not re.fullmatch(r"[0-9a-f]{16}", key) or key in states:
+                    raise ValueError("本机直播检测记录无效或重复")
+                states[key] = state
+    labels = {u: states.get(line_id(u), "untested") for u in valid}
+    local_hd = set(local["smoothHd"]) if local else set()
+    if any(states.get(key) != "passed" for key in local_hd):
+        raise ValueError("本机高清记录与试播结果不一致")
+    valid.sort(key=lambda u: (tiers[labels[u]], line_id(u) in local_hd,
+                              checked[u].priority()), reverse=True)
     ranks, kept, report = Counter(), [], []
     for url in valid:
         key = unique[url]
@@ -302,10 +327,13 @@ def rank_sources(sources, settings):
         m = checked[url]
         kept.append((*key, url))
         report.append({"group": key[0], "name": key[1], "rank": ranks[key],
-                       "id": hashlib.sha256(url.encode()).hexdigest()[:16],
+                       "id": line_id(url),
                        "format": m.kind, "width": m.width, "height": m.height,
                        "mbps": m.mbps, "startupMs": m.startup_ms,
                        "headroom": m.margin, "smooth": m.smooth})
+        if local:
+            report[-1]["localPlayback"] = labels[url]
+            report[-1]["localSmoothHd"] = line_id(url) in local_hd
     stats = {
         "mode": "full", "candidates": len(unique), "checked": len(checked),
         "passed": len(valid), "rejected": sum(failures.values()),
@@ -313,4 +341,7 @@ def rank_sources(sources, settings):
         "hd": sum(r["height"] >= 720 for r in report),
         "smoothHd": sum(r["height"] >= 720 and r["smooth"] for r in report)
     }
+    if local:
+        stats["localCheckedAt"] = local["checkedAt"]
+        stats["localPlayback"] = dict(Counter(row["localPlayback"] for row in report))
     return kept, stats, report
