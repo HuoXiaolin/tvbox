@@ -130,6 +130,9 @@ def get_lines(source):
 
 
 def check_counts(status, settings, previous=None, *, part=None):
+    if settings.get("localPrimary") and previous and previous.get("beforeCloud"):
+        # A large fallback-only expansion must not prevent the next local ranking.
+        previous = {**previous, **{k: previous["beforeCloud"][k] for k in ("sites", "cms", "channels", "lines")}}
     for field, minimum in (("cms", settings["minCms"]), ("channels", settings["minChannels"]),
                            ("sites", settings["minCms"]), ("lines", settings["minChannels"])):
         if part and field not in FIELDS[part]:
@@ -162,7 +165,7 @@ def build_live(settings, base, tree, library=None):
             lists = [[row for row in rows if row[0] not in settings["excludeGroups"]]
                      for rows in pool.map(get_lines, sources)]
     profile = HERE / "live-local.json"
-    local = json.loads(profile.read_bytes()) if profile.exists() else None
+    local = json.loads(profile.read_bytes()) if profile.exists() and not settings.get("localPrimary") else None
     ranked, stats, report = rank_sources([custom] + lists, settings, local)
     channels, lines, files = render_live(settings, ranked, report)
     counts = {"channels": channels, "lines": lines, "customLines": len(custom), "liveCheck": stats,
@@ -200,7 +203,7 @@ def build_vod(settings, target, previous, retry, library=None):
         tree, base, read = library.tree, library.base, library.read
         profile = vod.local_profile(HERE / "vod-local.json", settings["vodCheck"])
         config, archived = library.catalog(settings, resolve, profile)
-        records = library.local_records
+        records = {} if settings.get("localPrimary") or settings.get("appendOnly") else library.local_records
         jar = read(config["spider"].split(";")[0], 12*MiB)
         if retry is not None and previous["vodCheck"].get("backupRevision") != library.sha:
             raise ValueError("复查必须使用上次发布时的备份")
@@ -219,7 +222,11 @@ def build_vod(settings, target, previous, retry, library=None):
             raise ValueError("上游版本不匹配，请运行全检")
         pending = vod.prepare_retry(items, *retry, previous["vodCheck"])
     flags = [x for x in config.get("flags", []) if isinstance(x, str) and len(x) <= 80]
-    runtime = guests.collect(pending, base, tree, jar, read, flags)
+    if settings.get("localPrimary"):
+        import windows_guests
+        runtime = windows_guests.collect(pending, library, config)
+    else:
+        runtime = guests.collect(pending, base, tree, jar, read, flags)
     measured = vod.assess(items, settings, runtime, pending=pending, local=records)
     return render_vod(settings, target, config, items, measured, sha, jar, library, archived)
 
@@ -308,6 +315,9 @@ def build_part(part, settings, target, previous, retry=None, library=None):
     history = []
     for attempt in range(len(delays) + 1):
         counts, files = measure_part(part, settings, target, previous, retry, library)
+        if settings.get("appendOnly"):
+            # Only the merged total can be compared with the previous local publication.
+            break
         try:
             check_counts(counts, settings, previous, part=part)
             break
@@ -418,10 +428,13 @@ def main():
     parser.add_argument("--backup-mode", choices=("synced", "fallback", "backup-only"), default="backup-only")
     parser.add_argument("--vod-only", action="store_true")
     parser.add_argument("--retry-unverified", action="store_true")
+    parser.add_argument("--append-only", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--repository", default=os.getenv("GITHUB_REPOSITORY", "HuoXiaolin/tvbox"))
     args = parser.parse_args()
     settings = json.loads((HERE / "settings.json").read_text(encoding="utf-8-sig"))
+    if args.append_only:
+        settings.update(appendOnly=True, maxLinesPerChannel=1000000)
     out = args.output
     source = args.previous or out
     state = source / "status.json"
@@ -429,7 +442,7 @@ def main():
     if previous and previous["repository"] != args.repository:
         raise ValueError("已有成品属于其他仓库")
     retry = None
-    if args.retry_unverified:
+    if args.retry_unverified and previous.get("update", {}).get("mode") != "cloud-append":
         retry = (json.loads((source / "vod-quality.json").read_text(encoding="utf8")),
                  json.loads((source / "config.json").read_text(encoding="utf8"))["sites"])
     if args.part:
@@ -441,7 +454,12 @@ def main():
                                      "counts": counts, "checksums": checksums(files)})
     elif args.assemble:
         parts = gather(args.assemble, out, args.repository)
-        files = combine(settings, args.repository, previous, parts)
+        if args.append_only:
+            import weekly
+            files = weekly.assemble(out, parts, previous, settings, args.repository,
+                                    os.getenv("GITHUB_EVENT_NAME") == "schedule")
+        else:
+            files = combine(settings, args.repository, previous, parts)
     else:
         files = build(settings, args.repository, previous, vod_only=args.vod_only, retry=retry)
     out.mkdir(parents=True, exist_ok=True)

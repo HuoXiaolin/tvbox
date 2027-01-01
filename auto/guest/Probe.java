@@ -111,7 +111,7 @@ public final class Probe extends Activity {
                 finally { timer.cancel(false); done.countDown(); Thread.interrupted(); }
             });
         }
-        done.await(8, TimeUnit.MINUTES);
+        done.await(getIntent().getBooleanExtra("localWeekly", false) ? 28 : 8, TimeUnit.MINUTES);
         workers.shutdownNow();
         clock.shutdownNow();
         save("done", "yes");

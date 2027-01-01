@@ -20,7 +20,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '23 18 * * 0' # Monday 02:23 Asia/Shanghai
+    - cron: '23 22 * * 0' # Monday 06:23 Asia/Shanghai, four hours after Windows
 
 permissions:
   contents: read
@@ -30,8 +30,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  backup:
+  decide:
     if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      due: ${{ steps.week.outputs.due }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /auto/
+          sparse-checkout-cone-mode: false
+      - id: week
+        name: 本周本机已发布则跳过云端扫描
+        shell: bash
+        run: |
+          set -euo pipefail
+          due=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            git clone -q --depth=1 --single-branch -b tvbox-feed "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/state"
+            due=$(python3 -B auto/weekly.py "$RUNNER_TEMP/state")
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+
+  backup:
+    needs: decide
+    if: needs.decide.outputs.due == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -189,7 +215,7 @@ jobs:
           set -euo pipefail
           args=()
           if [[ "$RETRY_UNVERIFIED" == true ]]; then args+=(--retry-unverified); fi
-          python3 -u auto/update.py --library "$RUNNER_TEMP/library" --backup-mode "$BACKUP_MODE" \
+          python3 -u auto/update.py --append-only --library "$RUNNER_TEMP/library" --backup-mode "$BACKUP_MODE" \
             --part "$PART" --previous "$RUNNER_TEMP/feed" \
             --output "$RUNNER_TEMP/part" "${args[@]}"
           {
@@ -209,8 +235,8 @@ jobs:
           path: ${{ runner.temp }}/part/
 
   publish:
-    needs: test
-    if: ${{ !cancelled() && !inputs.preview && github.ref == 'refs/heads/master' }}
+    needs: [decide, test]
+    if: ${{ !cancelled() && needs.decide.outputs.due == 'true' && needs.test.result != 'skipped' && !inputs.preview && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -251,7 +277,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -B auto/update.py --assemble "$RUNNER_TEMP/checked" --output "$RUNNER_TEMP/feed"
+          python3 -B auto/update.py --append-only --assemble "$RUNNER_TEMP/checked" --output "$RUNNER_TEMP/feed"
           {
             echo '### 本次发布内容'
             echo '~~~json'
