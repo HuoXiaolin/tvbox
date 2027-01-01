@@ -2,8 +2,8 @@
   "repository": "HuoXiaolin/tvbox",
   "upstream": "qist/tvbox",
   "liveRevision": "906bf8cf4ab881dbafe552138da2ac515d073035",
-  "channels": 323,
-  "lines": 370,
+  "channels": 336,
+  "lines": 426,
   "playlists": {
     "仓库 M3U": 809,
     "仓库 TXT": 202,
@@ -11,36 +11,47 @@
     "央视卫视": 241,
     "中文频道": 215
   },
-  "customLines": 0,
+  "customLines": 43,
   "liveCheck": {
     "mode": "full",
-    "candidates": 1660,
-    "checked": 1660,
-    "passed": 370,
-    "rejected": 1290,
-    "overLimit": 0,
+    "candidates": 970,
+    "checked": 970,
+    "passed": 429,
+    "rejected": 541,
+    "overLimit": 3,
     "reasons": {
-      "encrypted": 2,
-      "http4xx": 209,
-      "http5xx": 9,
-      "network": 554,
-      "noFrames": 16,
-      "nonPublic": 3,
-      "notMedia": 31,
-      "notVideo": 2,
-      "timeout": 457,
-      "tls": 7
+      "http4xx": 46,
+      "http5xx": 1,
+      "network": 82,
+      "nonPublic": 1,
+      "notConfirmed": 4,
+      "notMedia": 5,
+      "timeout": 388,
+      "tls": 11,
+      "unconfirmedChannel": 1,
+      "wrongChannel": 2
     },
-    "hd": 314,
-    "smoothHd": 151,
-    "archivedCandidates": 2520,
-    "historyOnly": 109,
+    "hd": 369,
+    "smoothHd": 169,
+    "localCheckedAt": "2027-01-01T21:31:37+08:00",
+    "localPlayback": {
+      "passed": 333,
+      "intermittent": 37,
+      "failed": 56
+    },
+    "scope": "publishedAndRecoveryCandidates",
+    "checkedAt": "2027-01-01T21:31:37+08:00",
+    "runId": null,
+    "countRetries": [],
+    "previousCloudRunId": "53141188671",
+    "previousCloudCheckedAt": "2027-01-01T20:59:32+08:00",
     "backupRevision": "233835ee1f25a4da08734e4645feb9be3d6e2e3c",
-    "backupMode": "synced",
-    "backupPacks": 10,
-    "checkedAt": "2027-01-01T20:59:32+08:00",
-    "runId": "53141188671",
-    "countRetries": []
+    "backupMode": "localRecheck",
+    "archivedCandidates": 2520,
+    "previousCloudRetained": 57,
+    "localLatestPassed": 369,
+    "localPlayableChannels": 295,
+    "localSmoothHd": 129
   },
   "revision": "906bf8cf4ab881dbafe552138da2ac515d073035",
   "jarSha256": "59493fbc4d790a727391e6a34df9ed603536899c608243dd89f65022b9f321af",
@@ -98,11 +109,12 @@
   },
   "update": {
     "checked": [
-      "live",
+      "live"
+    ],
+    "kept": [
       "vod"
     ],
-    "kept": [],
-    "runId": "53141188671",
-    "event": "workflow_dispatch"
+    "runId": null,
+    "event": "local_recheck"
   }
 }
