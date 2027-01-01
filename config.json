@@ -21,6 +21,16 @@
       "ext": "https://www.sunnafh.com,https://m.sizhengxt.com,https://m.jiabaide.cn"
     },
     {
+      "key": "厂长影视",
+      "name": "厂长 • 影视",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/js/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    },
+    {
       "key": "kkys",
       "name": "可可 • 影视",
       "type": 3,
@@ -242,6 +252,18 @@
       }
     },
     {
+      "key": "热播影视",
+      "name": "热播 • APP",
+      "type": 3,
+      "api": "csp_AppRJ",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "ext": {
+        "url": "http://v.rbotv.cn"
+      }
+    },
+    {
       "key": "xkyk_4k_pan",
       "name": "影视 • 星光4K[直连]",
       "type": 1,
@@ -266,6 +288,14 @@
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1
+    },
+    {
+      "key": "巴士动漫",
+      "name": "巴士 • 动漫",
+      "type": 3,
+      "api": "csp_AnimeBashi",
+      "searchable": 1,
+      "quickSearch": 1
     },
     {
       "key": "电影天堂",
@@ -354,6 +384,27 @@
       "name": "星辰 • 影视",
       "type": 3,
       "api": "csp_XingChen"
+    },
+    {
+      "key": "ikanpp",
+      "name": "iKanPP • 外",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/10befd9f4f254fe17cb8e0821fc95d049b58d2c3bf0606786a34d7eeae88b80d/py/ikanpp.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "changeable": 1
+    },
+    {
+      "key": "快映fox",
+      "name": "快映 • APP",
+      "type": 3,
+      "api": "csp_AppFox",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "ext": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/a2039275a942567e09a4c9838f515fff39a1e9bcfb2eb5a8047854e57f17a237/json/ky4kbgq7b273.json",
+      "jar": "https://raw.githubusercontent.com/HuoXiaolin/tvbox/233835ee1f25a4da08734e4645feb9be3d6e2e3c/packs/a2039275a942567e09a4c9838f515fff39a1e9bcfb2eb5a8047854e57f17a237/jar/spider.jar;md5;443ed322062ff4945c34de48a5b16c35"
     },
     {
       "key": "wujin",
